@@ -31,7 +31,7 @@ export default {
       title: 'Kategori Filter Prestasi',
       description: 'Opsional untuk data lama. Jika kosong, website membaca tingkat dari badge.',
       options: { list: ['Internasional', 'Nasional', 'Regional'] },
-      validation: (Rule: SanityRule) => Rule.valid('Internasional', 'Nasional', 'Regional')
+      validation: (Rule: SanityRule) => Rule.valid(['Internasional', 'Nasional', 'Regional'])
     },
     {
       name: 'info',

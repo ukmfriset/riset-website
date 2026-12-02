@@ -22,8 +22,9 @@ export default defineType({
       title: 'ID Cerpen (Slug)',
       options: { source: 'title', maxLength: 200, slugify: normalizeSlug },
       validation: (Rule) => Rule.required().custom(value => {
-        const current = value?.current;
-        return !current || (current === normalizeSlug(current) && current.length <= 200) ? true : 'Slug wajib huruf kecil, angka, dan tanda hubung. Gunakan Generate.';
+        if (value == null) return true; // Rule.required() handles missing values.
+        const current = typeof value === 'object' && 'current' in value ? value.current : undefined;
+        return typeof current === 'string' && current.length > 0 && current === normalizeSlug(current) && current.length <= 200 ? true : 'Slug wajib huruf kecil, angka, dan tanda hubung. Gunakan Generate.';
       })
     },
     {name:'slugAliases',type:'array',title:'Slug lama (opsional)',description:'Simpan slug sebelumnya sebelum mengganti slug agar tautan lama tetap berfungsi.',of:[{type:'string'}],validation:Rule=>Rule.unique()},
