@@ -1,28 +1,54 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 
 const images = [
-  "/Hero-1.jpeg",
-  "/Hero-2.jpeg",
-  "/Hero-3.jpeg",
-  "/Hero-6.jpg",
+  "/hero-1.webp",
+  "/hero-2.webp",
+  "/hero-3.webp",
+  "/hero-6.webp",
 ];
 
 export default function Hero() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [hidden, setHidden] = useState(false);
   useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(media.matches);
+    const visibility = () => setHidden(document.hidden);
+    sync(); visibility();
+    media.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', visibility);
+    return () => { media.removeEventListener('change', sync); document.removeEventListener('visibilitychange', visibility); };
+  }, []);
+  useEffect(() => {
+    if (paused || reduced || hidden) return;
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 5000); // Ganti gambar setiap 3 detik
+    }, 5000); // Ganti gambar setiap 5 detik
 
     return () => clearInterval(interval);
-  }, []);
+  }, [paused, reduced, hidden]);
 
   return (
     <>
       <style>{`
+        @media (prefers-reduced-motion: reduce) { .animate-stagger, .hero-scroll-line { animation: none !important; } .hover-text-effect { transition: none !important; } }
+        .hero-cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 24px; border-radius:999px; font:inherit; font-weight:700; font-size:15px; text-decoration:none !important; transition:background .2s,transform .2s,box-shadow .2s; }
+        .hero-cta-primary { background:#FF6600; color:#0F172A; border:1px solid #FF6600; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+        .hero-cta-secondary { background:rgba(255,255,255,.09); color:#fff; border:1px solid rgba(255,255,255,.65); }
+        .hero-cta-primary:hover { background:#FB923C; }
+        .hero-cta-secondary:hover { background:rgba(255,255,255,.20); }
+        .hero-cta:hover { transform:translateY(-2px); }
+        .hero-control { position:absolute; top:20px; right:clamp(18px,4vw,48px); z-index:3; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(15,23,42,.45); color:#fff; cursor:pointer; transition:background .2s; }
+        .hero-control:hover { background:rgba(15,23,42,.85); }
+        .hero-cta:focus-visible,.hero-control:focus-visible { outline:3px solid #FB923C; outline-offset:4px; }
+        @media(prefers-reduced-motion:reduce){ .hero-cta,.hero-control{transition:none} .hero-cta:hover{transform:none} }
         @keyframes fadeSlideUp {
           0% { opacity: 0; transform: translateY(35px); }
           100% { opacity: 1; transform: translateY(0); }
@@ -61,17 +87,21 @@ export default function Hero() {
       >
         {/* Slideshow Background Images */}
         {images.map((img, index) => (
-          <div
+          <Image
             key={img}
+            src={img}
+            alt=""
+            fill
+            sizes="100vw"
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : "low"}
             style={{
               position: 'absolute',
               inset: 0,
-              backgroundImage: `url("${img}")`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat',
+              objectFit: "cover",
+              objectPosition: "center",
               opacity: index === currentImageIndex ? 1 : 0,
-              transition: 'opacity 1s ease-in-out',
+              transition: reduced ? 'none' : 'opacity 1s ease-in-out',
               zIndex: 0,
             }}
           />
@@ -185,6 +215,10 @@ export default function Hero() {
             Wadah mahasiswa untuk belajar riset, menulis, dan berkarya bersama.
           </p>
 
+          <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12}}>
+            <Link href="/tentang" className="hero-cta hero-cta-primary" style={{color:"#FFFFFF"}}>Kenali UKM-F RISET <span aria-hidden="true">→</span></Link>
+            <Link href="/karya" className="hero-cta hero-cta-secondary">Jelajahi Karya <span aria-hidden="true">↗</span></Link>
+          </div>
           {/* Indikator Scroll Bawah */}
           <div className="animate-stagger" style={{
             marginTop: '40px',
@@ -205,7 +239,7 @@ export default function Hero() {
             }}>
               Scroll Untuk Eksplorasi
             </span>
-            <div style={{
+            <div className="hero-scroll-line" style={{
               width: '2px',
               height: '40px',
               borderRadius: '2px',
@@ -216,6 +250,9 @@ export default function Hero() {
           </div>
 
         </div>
+        {!reduced && <button type="button" className="hero-control" onClick={() => setPaused(p => !p)} aria-label="Jeda slideshow" aria-pressed={paused} title={paused ? 'Lanjutkan slideshow' : 'Jeda slideshow'}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paused ? <path d="M8 5v14l12-7z"/> : <><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="13" y="5" width="4" height="14" rx="1"/></>}</svg>
+        </button>}
       </section>
     </>
   );

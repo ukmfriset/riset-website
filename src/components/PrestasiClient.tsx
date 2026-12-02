@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { Trophy, Globe, Medal, GraduationCap, ArrowLeft, ArrowRight } from 'lucide-react';
+import { achievementCategory } from '@/lib/achievement-category.mjs';
 import { getAccentColor } from "@/lib/accent-cycle";
 
 export interface PrestasiItem {
@@ -10,20 +11,20 @@ export interface PrestasiItem {
   title: string;
   name: string;
   info: string;
-  category: string; // "Nasional", "Regional", atau "Internasional"
+  category?: string; // "Nasional", "Regional", atau "Internasional"
 }
 
 // ✅ Data statis lama tetap dipertahankan
 const STATIC_ACHIEVEMENTS: PrestasiItem[] = [
-  { badge: "🌍 Internasional", title: "Google Student Ambassador 2026", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
+  { badge: "🌍 Internasional", title: "Google Student Ambassador 2026", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM", category: "Internasional" },
   { badge: "🏅 Nasional", title: "Juara Harapan 1 Festival KOMPAS 2025", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
   { badge: "🥉 Nasional", title: "Bronze Medal at NESCO 2 Malang 2026", name: "Isni Hosiyah Robbi", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
   { badge: "🥉 Nasional", title: "Bronze Medal at IGNITE FUTURE FEST National Essay 2026", name: "Sofiatun Kholifah", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
   { badge: "🎓 Kampus", title: "Juara 2 Mawapres Kategori Pratama FISIB", name: "Lucky Tri Kusuma", info: "UKM-F Riset FISIB UTM", category: "Regional" },
   { badge: "🎓 Kampus", title: "Juara 3 Mawapres Kategori Utama FISIB", name: "Rangga Prashagi", info: "UKM-F Riset FISIB UTM", category: "Regional" },
   { badge: "🎓 Kampus", title: "Juara Harapan 1 Mawapres Kategori Utama FISIB", name: "Muhammad", info: "UKM-F Riset FISIB UTM", category: "Regional" },
-  { badge: "🌍 Internasional", title: "Juara 1 Lomba Poster Tingkat Internasional (Gold Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
-  { badge: "🌍 Internasional", title: "Juara 2 Lomba Essai Tingkat Internasional (Silver Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
+  { badge: "🌍 Internasional", title: "Juara 1 Lomba Poster Tingkat Internasional (Gold Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM", category: "Internasional" },
+  { badge: "🌍 Internasional", title: "Juara 2 Lomba Essai Tingkat Internasional (Silver Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM", category: "Internasional" },
   { badge: "🎓 Kampus", title: "Best Personality - Duta Kampus Putra Potre UTM 2026", name: "Thoyyibatul Insani", info: "UKM-F Riset FISIB UTM", category: "Regional" },
   { badge: "🏆 Nasional", title: "1st Kejuaraan Nasional Cheerleading Team Premier All Star Jawa Timur", name: "Ibra Kusuma Dandi", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
   { badge: "🏆 Nasional", title: "Lolos Pendanaan Simbelmawa 2026", name: "Margaretha Diah A.T & Rangga Prashagi", info: "UKM-F Riset FISIB UTM", category: "Nasional" }
@@ -47,7 +48,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
 
   // Logika Filter
   const filteredAchievements = allAchievements.filter(item => 
-    activeFilter === "Semua" ? true : item.category === activeFilter
+    activeFilter === "Semua" ? true : achievementCategory(item) === activeFilter
   );
 
   // Logika Pagination
@@ -63,24 +64,26 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
       {/* HEADER HERO SECTION */}
       <section style={{ 
         background: 'linear-gradient(to bottom, var(--accent-yellow-bg) 0%, #FAFAFA 100%)', 
-        padding: '160px 20px 80px', 
+        padding: 'clamp(40px, 4vw, 64px) 20px 32px', 
         textAlign: 'center', 
         position: 'relative', 
         overflow: 'hidden' 
       }}>
         {/* Dekorasi Blob */}
-        <div style={{ position: 'absolute', top: '0', left: '10%', width: '300px', height: '300px', borderRadius: '50%', background: 'var(--accent-yellow-bg)', opacity: 0.8, filter: 'blur(80px)', zIndex: 0 }} />
-        <div style={{ position: 'absolute', top: '20%', right: '15%', width: '200px', height: '200px', borderRadius: '50%', background: 'var(--accent-orange-bg)', opacity: 0.5, filter: 'blur(70px)', zIndex: 0 }} />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", maskImage: "linear-gradient(to bottom, #000 0%, #000 15%, transparent 90%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 15%, transparent 90%, transparent 100%)", zIndex: 0 }}>
+          <div style={{ position: 'absolute', top: '0', left: '10%', width: '300px', height: '300px', borderRadius: '50%', background: 'var(--accent-yellow-bg)', opacity: 0.8, filter: 'blur(80px)', zIndex: 0 }} />
+          <div style={{ position: 'absolute', top: '20%', right: '15%', width: '200px', height: '200px', borderRadius: '50%', background: 'var(--accent-orange-bg)', opacity: 0.5, filter: 'blur(70px)', zIndex: 0 }} />
+        </div>
         
         <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center', position: 'relative', zIndex: 1 }}>
           <span style={{ display: 'inline-block', background: '#ffffff', color: '#854D0E', padding: '6px 16px', borderRadius: '50px', fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: '800', letterSpacing: '2px', border: '1px solid #FDE047' }}>
             MUSEUM PRESTASI
           </span>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: '800', color: 'var(--color-dark-slate)', margin: 0, lineHeight: 1.1 }}>
-            Hall of <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: '#EAB308' }}>Fame.</span>
+            Hall of <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: '#EAB308' }}>Fame</span>
           </h1>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-text-muted)', lineHeight: 1.6, maxWidth: '600px', marginTop: '8px' }}>
-            Rekam jejak perjuangan, dedikasi, dan karya gemilang dari para pembawa #SemangatBerkarya di kancah regional maupun nasional.
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-text-muted)', lineHeight: 1.6, maxWidth: '600px', margin: 0 }}>
+            Rekam jejak perjuangan, dedikasi, dan karya gemilang dari para pembawa #SemangatBerkarya di kancah regional, nasional, maupun internasional.
           </p>
         </div>
       </section>
@@ -89,17 +92,18 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
       <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px', position: 'relative', zIndex: 2 }}>
         
         {/* Filter Buttons */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '48px', flexWrap: 'wrap' }}>
-          {["Semua", "Nasional", "Regional"].map((filter) => (
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
+          {["Semua", "Internasional", "Nasional", "Regional"].map((filter) => (
             <button
               key={filter}
               onClick={() => handleFilterChange(filter)}
+              aria-pressed={activeFilter === filter}
               style={{
                 padding: '10px 24px',
                 borderRadius: '50px',
-                border: activeFilter === filter ? 'none' : '1px solid #E2E8F0',
-                backgroundColor: activeFilter === filter ? 'var(--color-dark-slate)' : '#ffffff',
-                color: activeFilter === filter ? '#ffffff' : 'var(--color-text-muted)',
+                border: activeFilter === filter ? '1px solid var(--accent-yellow-border)' : '1px solid #E2E8F0',
+                backgroundColor: activeFilter === filter ? 'var(--accent-yellow-bg)' : '#ffffff',
+                color: activeFilter === filter ? 'var(--color-dark-slate)' : 'var(--color-text-muted)',
                 fontFamily: 'var(--font-heading)',
                 fontSize: '14px',
                 fontWeight: '700',
@@ -114,11 +118,13 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
         </div>
 
         {/* Grid Prestasi */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
           {currentItems.map((item, index) => {
             const globalIndex = index + ((currentPage - 1) * itemsPerPage);
             const accent = getAccentColor(globalIndex, 2);
             const isHovered = hoverIndex === index;
+            const category = achievementCategory(item);
+            const BadgeIcon = category === "Internasional" ? Globe : category === "Regional" ? GraduationCap : Medal;
 
             return (
               <div
@@ -159,9 +165,9 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
                     borderRadius: '50px',
                     fontSize: '11px',
                     fontWeight: 800,
-                    zIndex: 1,
+                    zIndex: 1, display: 'inline-flex', alignItems: 'center', gap: 6,
                   }}>
-                    {item.badge}
+                    <BadgeIcon size={14} aria-hidden="true" /> {item.badge?.replace(/^[^\p{L}\p{N}]+/u, "") || category}
                   </span>
 
                   {/* Watermark trofi */}
@@ -175,7 +181,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
                     transform: isHovered ? 'scale(1.25) rotate(10deg)' : 'scale(1) rotate(0deg)',
                     transition: 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)',
                   }}>
-                    🏆
+                    <Trophy size={120} strokeWidth={1.4} color={accent.text} aria-hidden="true" />
                   </div>
                 </div>
 
@@ -247,7 +253,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
               }}
               aria-label="Halaman Sebelumnya"
             >
-              ←
+              <ArrowLeft size={18} aria-hidden="true" />
             </button>
             
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -295,7 +301,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
               }}
               aria-label="Halaman Selanjutnya"
             >
-              →
+              <ArrowRight size={18} aria-hidden="true" />
             </button>
           </div>
         )}

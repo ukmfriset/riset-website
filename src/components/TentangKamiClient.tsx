@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState, useEffect } from 'react';
 
@@ -95,19 +96,21 @@ export default function TentangKamiClient({ sanityKetua = [] }: { sanityKetua?: 
       {/* --- HEADER TENTANG KAMI --- */}
       <section style={{ 
         background: 'linear-gradient(to bottom, var(--accent-blue-bg) 0%, #FAFAFA 100%)', 
-        padding: '160px 20px 80px', 
+        padding: 'clamp(40px, 4vw, 64px) 20px 32px', 
         textAlign: 'center',
         position: 'relative',
         overflow: 'hidden'
       }}>
-        <div style={{ position: 'absolute', top: '0', left: '10%', width: '300px', height: '300px', borderRadius: '50%', background: 'var(--accent-blue-bg)', opacity: 0.8, filter: 'blur(80px)', zIndex: 0 }} />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", maskImage: "linear-gradient(to bottom, #000 0%, #000 15%, transparent 90%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 15%, transparent 90%, transparent 100%)", zIndex: 0 }}>
+          <div style={{ position: 'absolute', top: '0', left: '10%', width: '300px', height: '300px', borderRadius: '50%', background: 'var(--accent-blue-bg)', opacity: 0.8, filter: 'blur(80px)', zIndex: 0 }} />
+        </div>
 
         <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center', position: 'relative', zIndex: 1 }}>
           <span style={{ display: 'inline-block', background: '#ffffff', color: 'var(--accent-blue-text)', padding: '6px 16px', borderRadius: '50px', fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: '800', letterSpacing: '2px', border: '1px solid var(--accent-blue-border)' }}>
             TENTANG KAMI
           </span>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: '800', color: 'var(--color-dark-slate)', margin: 0, lineHeight: 1.1 }}>
-            Kenali <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-blue-text)' }}>Lebih Dekat.</span>
+            Kenali <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-blue-text)' }}>Lebih Dekat</span>
           </h1>
         </div>
       </section>
@@ -132,7 +135,7 @@ export default function TentangKamiClient({ sanityKetua = [] }: { sanityKetua?: 
         {/* --- SECTION: ARTI LOGO --- */}
         <section style={{ display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'flex-start' }}>
           <div style={{ flex: '1 1 300px', backgroundColor: '#ffffff', borderRadius: '32px', padding: '40px', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <img src="/Logo-UKMFRiset.png" alt="Logo UKM-F RISET" style={{ width: '100%', maxWidth: '240px', height: 'auto' }} />
+            <Image width={768} height={940} src="/Logo-UKMFRiset.png" alt="Logo UKM-F RISET" style={{ width: '100%', maxWidth: '240px', height: 'auto' }} />
           </div>
           <div style={{ flex: '1 1 400px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '32px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>
@@ -188,8 +191,33 @@ export default function TentangKamiClient({ sanityKetua = [] }: { sanityKetua?: 
             <div style={{ width: '60px', height: '3px', backgroundColor: 'var(--color-brand-orange)', margin: '16px auto 0', borderRadius: '2px' }} />
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <button
+            <div style={{ 
+              width: '100%', 
+              display: 'grid', 
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 180px), 1fr))',
+              gap: '16px' 
+            }}>
+              {currentItems.map((ketua, index) => {
+                const globalIndex = currentPage * itemsPerPage + index;
+                const accent = getAccentColorByProdi(ketua.prodi);
+                return (
+                  <div key={ketua._id || globalIndex} style={{ backgroundColor: '#ffffff', border: `1px solid ${accent.border}`, borderRadius: '24px', padding: '6px', transition: 'all 0.3s ease' }}>
+                    <div style={{ background: `linear-gradient(to bottom, ${accent.bg} 0%, #ffffff 100%)`, height: '100px', borderRadius: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px' }}>👔</div>
+                    <div style={{ padding: '16px', textAlign: 'center' }}>
+                      <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>{ketua.nama}</h4>
+                      {ketua.prodi && (
+                        <span style={{ display: 'block', fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '2px' }}>{ketua.prodi}</span>
+                      )}
+                      <span style={{ display: 'block', fontSize: '13px', color: accent.text, fontWeight: 700, marginTop: '4px' }}>Periode {ketua.tahun}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+          {totalPages > 1 && (
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '24px' }}>
+              <button
               onClick={goPrev}
               disabled={currentPage === 0}
               aria-label="Sebelumnya"
@@ -212,32 +240,27 @@ export default function TentangKamiClient({ sanityKetua = [] }: { sanityKetua?: 
             >
               ‹
             </button>
-
-            <div style={{ 
-              flex: 1, 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
-              gap: '16px' 
-            }}>
-              {currentItems.map((ketua, index) => {
-                const globalIndex = currentPage * itemsPerPage + index;
-                const accent = getAccentColorByProdi(ketua.prodi);
-                return (
-                  <div key={ketua._id || globalIndex} style={{ backgroundColor: '#ffffff', border: `1px solid ${accent.border}`, borderRadius: '24px', padding: '6px', transition: 'all 0.3s ease' }}>
-                    <div style={{ background: `linear-gradient(to bottom, ${accent.bg} 0%, #ffffff 100%)`, height: '100px', borderRadius: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px' }}>👔</div>
-                    <div style={{ padding: '16px', textAlign: 'center' }}>
-                      <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>{ketua.nama}</h4>
-                      {ketua.prodi && (
-                        <span style={{ display: 'block', fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '2px' }}>{ketua.prodi}</span>
-                      )}
-                      <span style={{ display: 'block', fontSize: '13px', color: accent.text, fontWeight: 700, marginTop: '4px' }}>Periode {ketua.tahun}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <button
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {Array.from({ length: totalPages }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentPage(i)}
+                  aria-label={`Halaman ${i + 1}`}
+                  aria-current={currentPage === i ? 'page' : undefined}
+                  style={{
+                    width: currentPage === i ? '24px' : '8px',
+                    height: '8px',
+                    borderRadius: '4px',
+                    border: 'none',
+                    backgroundColor: currentPage === i ? 'var(--color-brand-orange)' : '#E2E8F0',
+                    cursor: 'pointer',
+                    padding: 0,
+                    transition: 'all 0.25s ease',
+                  }}
+                />
+              ))}
+              </div>
+              <button
               onClick={goNext}
               disabled={currentPage === totalPages - 1}
               aria-label="Selanjutnya"
@@ -260,27 +283,6 @@ export default function TentangKamiClient({ sanityKetua = [] }: { sanityKetua?: 
             >
               ›
             </button>
-          </div>
-
-          {totalPages > 1 && (
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '24px' }}>
-              {Array.from({ length: totalPages }).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setCurrentPage(i)}
-                  aria-label={`Halaman ${i + 1}`}
-                  style={{
-                    width: currentPage === i ? '24px' : '8px',
-                    height: '8px',
-                    borderRadius: '4px',
-                    border: 'none',
-                    backgroundColor: currentPage === i ? 'var(--color-brand-orange)' : '#E2E8F0',
-                    cursor: 'pointer',
-                    padding: 0,
-                    transition: 'all 0.25s ease',
-                  }}
-                />
-              ))}
             </div>
           )}
         </section>

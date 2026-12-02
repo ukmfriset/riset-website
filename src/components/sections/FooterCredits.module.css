@@ -1,0 +1,27 @@
+/* Isolated footer credits: independent of Tailwind utility generation. */
+.credits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px 40px;
+  border-top: 1px solid var(--color-border-dark);
+  padding-top: 26px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #ffffff;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.left, .right { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.left { align-items: flex-start; text-align: left; }
+.right { align-items: flex-end; text-align: right; }
+.line { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.line svg { flex-shrink: 0; }
+.hashtag, .organization { color: inherit; font-weight: inherit; }
+@media (max-width: 767px) {
+  .credits { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 22px; }
+  .left, .right { align-items: center; text-align: center; }
+  .line { justify-content: center; }
+}

@@ -6,6 +6,7 @@ export function formatIndonesianDate(dateString: string) {
   if (isNaN(date.getTime())) return dateString; // Fallback jika format lama masih string bebas
 
   return date.toLocaleDateString("id-ID", {
+    timeZone: "Asia/Jakarta",
     day: "numeric",
     month: "long",
     year: "numeric",

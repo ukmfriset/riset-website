@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 
-export default function CtaSection() {
+export default function CtaSection({settings}: {settings?: import("@/lib/settings").SiteSettings}) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -111,7 +111,7 @@ export default function CtaSection() {
 
           <div style={getAnimatedStyle('0.45s')}>
             <Link 
-              href="https://tongsis.ukmfriset.or.id" 
+              href={settings?.registration || "https://tongsis.ukmfriset.or.id"} 
               style={{
                 textDecoration: 'none',
                 backgroundColor: 'var(--color-dark-slate)',

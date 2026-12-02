@@ -1,34 +1,49 @@
+import HighlightProvider from "@/components/layout/HighlightProvider";
+import {getHighlights} from "@/lib/highlights";
+import {getSettings} from "@/lib/settings";
+import PublicChrome from "@/components/layout/PublicChrome";
+import JsonLd from "@/components/ui/JsonLd";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/sections/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 
 export const metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: {types:{"application/rss+xml":"/rss.xml"}},
+  twitter: {card:"summary_large_image"},
+  openGraph: { siteName: "UKM-F RISET FISIB UTM", locale: "id_ID", type: "website" },
   title: "UKM-F RISET FISIB UTM - #SemangatBerkarya",
   description: "Platform Kreatif untuk Minat Penelitian dan Penalaran di FISIB Universitas Trunojoyo Madura.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const settings=await getSettings();
+  const generatedAt=Date.now();
+  const highlights=await getHighlights(settings.highlight,generatedAt);
   return (
     <html lang="id">
       <body 
         suppressHydrationWarning={true}
       >
+        <HighlightProvider settings={settings.highlight} items={highlights} generatedAt={generatedAt}>
         {/* Navigasi Utama Atas */}
-        <Navbar />
+        <PublicChrome analytics><a href="#page-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-white focus:p-3">Lewati navigasi</a><Navbar settings={settings} /><JsonLd data={{"@context":"https://schema.org","@type":"WebSite",name:settings.organization,url:siteUrl}} /><JsonLd data={{"@context":"https://schema.org","@type":"Organization",name:settings.organization,url:siteUrl,logo:siteUrl+"/Logo-UKMFRiset.png"}} /></PublicChrome>
         
         {/* Konten Halaman Utama */}
-        <main>{children}</main>
+        <div id="page-content" tabIndex={-1}>{children}</div>
         
         {/* Footer 4 Kolom Hitam Premium */}
-        <Footer />
+        <PublicChrome><Footer settings={settings} /><BackToTop /></PublicChrome>
 
         {/* Tombol Back to Top Global */}
-        <BackToTop />
+        </HighlightProvider>
+
       </body>
     </html>
   );

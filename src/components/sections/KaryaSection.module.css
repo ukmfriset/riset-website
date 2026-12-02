@@ -1,0 +1,25 @@
+.categoryCard, .categoryCard:hover, .categoryCard:focus-visible,
+.allLink, .allLink:hover, .allLink:focus-visible {
+  text-decoration: none;
+}
+.categoryCard:focus-visible, .allLink:focus-visible {
+  outline: 3px solid var(--color-brand-orange);
+  outline-offset: 4px;
+}
+.categoryCard:focus-visible {
+  opacity: 1 !important;
+  transform: translateY(-6px) !important;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08) !important;
+}
+.categoryCard:focus-visible .arrow {
+  color: var(--color-brand-orange) !important;
+  transform: rotate(45deg) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .categoryCard, .categoryCard:focus-visible, .categoryCard .arrow,
+  .allLink {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

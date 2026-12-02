@@ -1,3 +1,4 @@
+import type {Rule as SanityRule} from "sanity";
 export default {
   name: 'team',
   type: 'document',
@@ -7,14 +8,14 @@ export default {
       name: 'nama',
       type: 'string',
       title: 'Nama Lengkap',
-      validation: (Rule: any) => Rule.required()
+      validation: (Rule: SanityRule) => Rule.required()
     },
     {
       name: 'jabatan',
       type: 'string',
       title: 'Jabatan',
       description: 'Contoh: Ketua Umum, Anggota POSDM, dll',
-      validation: (Rule: any) => Rule.required()
+      validation: (Rule: SanityRule) => Rule.required()
     },
     {
       name: 'divisi',
@@ -31,7 +32,7 @@ export default {
           { title: 'PR', value: 'PR' },
         ]
       },
-      validation: (Rule: any) => Rule.required()
+      validation: (Rule: SanityRule) => Rule.required()
     },
     {
       name: 'prodi',

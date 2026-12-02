@@ -1,3 +1,4 @@
+import siteSettings from "./siteSettings";
 import { type SchemaTypeDefinition } from 'sanity'
 import news from './news'
 import puisi from './puisi' 
@@ -9,5 +10,5 @@ import team from './team';
 import ketuaUmum from './ketuaUmum'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [news, puisi, artikel, essay, cerpen, prestasi, team, ketuaUmum], // 👈 Tambahkan ke array
+  types: [siteSettings, news, puisi, artikel, essay, cerpen, prestasi, team, ketuaUmum], // 👈 Tambahkan ke array
 }

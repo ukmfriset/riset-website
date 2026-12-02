@@ -1,38 +1,14 @@
-import { client } from '@/sanity/client';
 import BeritaClient from '@/components/BeritaClient';
-
+import {listContent} from '@/sanity/lib/content';
+import type {ListParams} from '@/lib/list-utils.mjs';
 export const metadata = {
+  alternates: { canonical: "/berita" },
   title: 'Berita Terkini | Kabar Terbaru',
   description: 'Kumpulan berita dan artikel terbaru UKM-F Riset.',
 };
 
-async function getAllNews() {
-  const query = `*[_type == "news"] | order(date desc) {
-    "id": slug.current,
-    title,
-    date,
-    author,
-    role,
-    category,
-    "image": image.asset->url,
-    excerpt,
-    content,
-    "link": "/berita/" + slug.current
-  }`;
-  
-  const data = await client.fetch(query, {}, { next: { revalidate: 60 } });
-  
-  return data.map((item: any) => ({
-    ...item,
-    author: item.author || "Tim Infokom",
-    role: item.role || "Media & Publikasi",
-    category: item.category || "Berita Acara",
-    excerpt: item.excerpt || "",
-  }));
-}
 
-export default async function BeritaPage() {
-  const newsData = await getAllNews();
-
-  return <BeritaClient initialNews={newsData} />;
+export default async function Page({searchParams}:{searchParams:Promise<ListParams>}) {
+ const data=await listContent('news',await searchParams);
+ return <BeritaClient initialNews={data.items} total={data.total} page={data.page} query={data.q} category={data.category} />;
 }

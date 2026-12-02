@@ -30,7 +30,7 @@ export default function MediaPartnerPage() {
       {/* HEADER MEDIA PARTNER */}
       <section style={{ 
         background: 'linear-gradient(to bottom, var(--accent-gray-bg) 0%, #FAFAFA 100%)', 
-        padding: '160px 20px 80px', 
+        padding: 'clamp(40px, 4vw, 64px) 20px 32px', 
         textAlign: 'center' 
       }}>
         <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center' }}>
@@ -38,7 +38,7 @@ export default function MediaPartnerPage() {
             MEDIA PARTNER
           </span>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: '800', color: 'var(--color-dark-slate)', margin: 0, lineHeight: 1.1 }}>
-            Mari <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-gray-text)' }}>Bekerjasama.</span>
+            Mari <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-gray-text)' }}>Bekerjasama</span>
           </h1>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-text-muted)', margin: 0, maxWidth: '600px' }}>
             Kirim dan promosikan kegiatan/acara kamu di UKMF Riset secara mudah, gampang dan tidak dipungut biaya apapun (GRATIS).

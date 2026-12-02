@@ -1,34 +1,40 @@
+import {publicationPath} from "@/lib/slug-utils.mjs";
+import {getSettings} from "@/lib/settings";
 import Hero from '../components/sections/Hero';
 import AboutSection from '../components/sections/AboutSection';
 import KaryaSection from '../components/sections/KaryaSection';
-import NewsSection from '../components/sections/NewsSection';
+import NewsSection, {type NewsItem} from '../components/sections/NewsSection';
 import BenefitSection from '../components/sections/BenefitSection';
 import AchievementSection from '../components/sections/AchievementSection';
 import TeamSection from '../components/sections/TeamSection';
 import CtaSection from '../components/sections/CtaSection';
-import { SpeedInsights } from "@vercel/speed-insights/next"
-import { Analytics } from "@vercel/analytics/next"
+
+
+
+export const metadata = { alternates: { canonical: "/" } };
 
 // 1. Import Sanity client
 import { client } from '@/sanity/client'; 
 
 // 2. Fungsi untuk menarik 4 berita terbaru dari Sanity (content ditambahkan agar excerpt otomatis bisa diekstrak jika kosong)
 async function getLatestNews() {
-  const query = `*[_type == "news"] | order(date desc)[0...4] {
+  const query = `*[_type == "news" && defined(slug.current) && slug.current != ""] | order(date desc)[0...4] {
     "id": slug.current,
     "slug": slug.current,
-    title,
-    date,
-    author,
-    role,
-    category,
+    "title": coalesce(title,"Tanpa Judul"),
+    "date": coalesce(date,""),
+    "author": coalesce(author,"Tim Infokom"),
+    "role": coalesce(role,"Media & Publikasi"),
+    "category": coalesce(category,"Berita Acara"),
     "image": image.asset->url,
+    "imageAlt": coalesce(image.alt, title),
     excerpt,
-    content,
+    "content": coalesce(pt::text(content[0...2]), ""),
     "link": "/berita/" + slug.current
   }`;
   
-  return await client.fetch(query, {}, { next: { revalidate: 60 } });
+  const items = await client.fetch<(NewsItem & {id:string})[]>(query, {}, { next: { revalidate: 60, tags: ["content"] } });
+  return items.map(item=>({...item,link:publicationPath("news",item.id)}));
 }
 
 // 3. Fungsi untuk menarik data prestasi dari Sanity
@@ -40,7 +46,7 @@ async function getPrestasiData() {
     name,
     info
   }`;
-  return await client.fetch(query, {}, { next: { revalidate: 60 } });
+  return await client.fetch(query, {}, { next: { revalidate: 60, tags: ["content"] } });
 }
 
 // 4. Fungsi untuk menarik data pengurus (team) dari Sanity
@@ -52,22 +58,22 @@ async function getTeamData() {
     prodi,
     isCo
   }`;
-  return await client.fetch(query, {}, { next: { revalidate: 60 } });
+  return await client.fetch(query, {}, { next: { revalidate: 60, tags: ["content"] } });
 }
 
 // 5. Komponen Home sebagai async component
 export default async function Home() {
   // 6. Ambil semua data (Berita, Prestasi, Team) secara paralel agar cepat
-  const [latestNews, prestasiData, teamData] = await Promise.all([
-    getLatestNews(),
-    getPrestasiData(),
-    getTeamData()
+  const [latestNews, prestasiData, teamData, settings] = await Promise.all([
+    getLatestNews().catch(e=>{console.error("News unavailable",e);return []}),
+    getPrestasiData().catch(e=>{console.error("Achievements unavailable",e);return []}),
+    getTeamData().catch(e=>{console.error("Team unavailable",e);return []}),
+    getSettings()
   ]);
 
   return (
     <>
-      <SpeedInsights />
-      <Analytics />
+
       <main>
         <Hero />
         <AboutSection />
@@ -85,7 +91,7 @@ export default async function Home() {
         {/* Masukkan data team ke props sanityTeam */}
         <TeamSection sanityTeam={teamData} />
         
-        <CtaSection />
+        <CtaSection settings={settings} />
       </main>
     </>
   );

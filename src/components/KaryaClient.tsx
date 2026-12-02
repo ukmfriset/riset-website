@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState, useEffect, useCallback } from "react";
+import { useMemo } from "react";
+import { useListNavigation } from "@/hooks/useListNavigation";
 import Link from "next/link";
+import { Search, ArrowLeft, ArrowRight } from "lucide-react";
 import KaryaCard, { KaryaItem } from "@/components/ui/KaryaCard";
-// ✅ Import helper format tanggal Indonesia
-import { formatIndonesianDate } from "@/lib/date-formatter";
+
 
 const ITEMS_PER_PAGE = 6;
 const PAGINATION_DELTA = 2;
@@ -23,98 +24,47 @@ const getVisiblePages = (current: number, total: number): (number | string)[] =>
   return pages;
 };
 
-// Fungsi untuk mengekstrak teks dari block Sanity (jika excerpt kosong)
-function extractTextFromBlocks(blocks: any): string {
-  if (!blocks || !Array.isArray(blocks)) return "";
-  return blocks
-    .map((block) => {
-      if (block._type !== "block" || !block.children) return "";
-      return block.children.map((child: any) => child.text).join("");
-    })
-    .join(" ");
-}
 
-export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[] }) {
-  const [activeCategory, setActiveCategory] = useState("Semua");
-  const [rawQuery, setRawQuery] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-
-  // Debounce search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setSearchQuery(rawQuery);
-      setCurrentPage(1);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [rawQuery]);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeCategory]);
-
-  const filteredKarya = useMemo(() => {
-    return initialKarya
-      .filter((item) =>
-        activeCategory === "Semua" ? true : item.category === activeCategory
-      )
-      .filter((item) =>
-        item.title.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-      .map((item) => {
-        // Jika excerpt kosong, ambil 100 karakter pertama dari konten Rich-Text Sanity
-        const finalExcerpt = item.excerpt 
-          ? item.excerpt 
-          : extractTextFromBlocks(item.content).substring(0, 100) + "...";
-        
-        return { ...item, excerpt: finalExcerpt };
-      })
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  }, [activeCategory, searchQuery, initialKarya]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredKarya.length / ITEMS_PER_PAGE));
-  const currentPageSafe = Math.min(currentPage, totalPages);
-
-  const currentKarya = filteredKarya.slice(
-    (currentPageSafe - 1) * ITEMS_PER_PAGE,
-    currentPageSafe * ITEMS_PER_PAGE
-  );
-
-  const visiblePages = useMemo(
-    () => getVisiblePages(currentPageSafe, totalPages),
-    [currentPageSafe, totalPages]
-  );
-
-  const goToPage = useCallback((page: number) => setCurrentPage(page), []);
-  const goToPrev = useCallback(() => setCurrentPage((p) => Math.max(p - 1, 1)), []);
-  const goToNext = useCallback(() => setCurrentPage((p) => Math.min(p + 1, totalPages)), [totalPages]);
-
+export default function KaryaClient({ initialKarya,total,page,query,category }: { initialKarya: KaryaItem[];total:number;page:number;query:string;category:string }) {
+ const {rawQuery,setRawQuery,pending,navigate}=useListNavigation('/karya',query,category);
+ const searchQuery=query;
+ const totalPages=Math.max(1,Math.ceil(total/ITEMS_PER_PAGE));
+ const currentPageSafe=page;
+ const currentKarya=initialKarya;
+ const visiblePages=useMemo(()=>getVisiblePages(page,totalPages),[page,totalPages]);
+ const goToPage=(p:number)=>navigate(p);
+ const goToPrev=()=>navigate(Math.max(1,page-1));
+ const goToNext=()=>navigate(Math.min(totalPages,page+1));
+ const activeCategory=category ? category[0].toUpperCase()+category.slice(1) : "Semua";
+ const setActiveCategory=(cat:string)=>navigate(1,cat==="Semua"?"":cat.toLowerCase());
   return (
-    <main style={{ width: "100%", minHeight: "100vh", backgroundColor: "#FAFAFA", paddingBottom: "120px" }}>
+    <main aria-busy={pending} style={{ width: "100%", minHeight: "100vh", backgroundColor: "#FAFAFA", paddingBottom: "120px" }}>
       {/* HERO */}
       <section
         style={{
           background: "linear-gradient(to bottom, var(--accent-purple-bg) 0%, #FAFAFA 100%)",
-          padding: "160px 20px 80px",
+          padding: "clamp(40px, 4vw, 64px) 20px 32px",
           textAlign: "center",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: "10%",
-            width: 300,
-            height: 300,
-            borderRadius: "50%",
-            background: "var(--accent-purple-bg)",
-            opacity: 0.8,
-            filter: "blur(80px)",
-            zIndex: 0,
-          }}
-        />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", maskImage: "linear-gradient(to bottom, #000 0%, #000 15%, transparent 90%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 15%, transparent 90%, transparent 100%)", zIndex: 0 }}>
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: "10%",
+              width: 300,
+              height: 300,
+              borderRadius: "50%",
+              background: "var(--accent-purple-bg)",
+              opacity: 0.8,
+              filter: "blur(80px)",
+              zIndex: 0,
+            }}
+          />
+        </div>
         <div
           style={{
             maxWidth: 800,
@@ -154,29 +104,29 @@ export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[
           >
             Etalase{" "}
             <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", color: "var(--accent-purple-text)" }}>
-              Karya.
+              Karya
             </span>
           </h1>
-          <div style={{ position: "relative", width: "100%", maxWidth: 420, marginTop: 24 }}>
+          <div style={{ position: "relative", width: "100%", maxWidth: 420, marginTop: 8 }}>
             <label htmlFor="search-karya" style={{ position: "absolute", left: -9999 }}>Cari karya</label>
             <input
               id="search-karya"
-              type="search"
+              type="search" maxLength={120}
               placeholder="Cari karya..."
               value={rawQuery}
               onChange={(e) => setRawQuery(e.target.value)}
               style={{
                 width: "100%",
-                padding: "16px 48px 16px 24px",
+                padding: "12px 48px 12px 24px",
                 borderRadius: 999,
                 border: "1px solid var(--accent-purple-border)",
                 background: "#fff",
-                outline: "none",
+                
                 fontSize: 15,
               }}
             />
             <span style={{ position: "absolute", right: 24, top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }}>
-              🔍
+              <Search size={19} color="var(--accent-purple-text)" aria-hidden="true" />
             </span>
           </div>
         </div>
@@ -189,8 +139,8 @@ export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[
           justifyContent: "center",
           flexWrap: "wrap",
           gap: 12,
-          marginBottom: 50,
-          marginTop: 40,
+          marginBottom: 24,
+          marginTop: 24,
           padding: "0 20px",
         }}
       >
@@ -198,6 +148,7 @@ export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
+            aria-pressed={activeCategory === cat}
             style={{
               padding: "12px 22px",
               borderRadius: 999,
@@ -224,14 +175,14 @@ export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[
         <Link
           href="/"
           style={{
-            display: "inline-block",
-            marginBottom: 32,
+            display: "inline-flex", alignItems: "center", gap: 6,
+            marginBottom: 24,
             color: "var(--color-text-muted)",
             textDecoration: "none",
             fontWeight: 700,
           }}
         >
-          ← Kembali ke Beranda
+          <ArrowLeft size={18} aria-hidden="true" /> Kembali ke Beranda
         </Link>
 
         {currentKarya.length > 0 ? (
@@ -244,16 +195,10 @@ export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[
               }}
             >
               {currentKarya.map((karya, index) => {
-                // Format tanggal karya menggunakan formatIndonesianDate
-                const formattedKarya = {
-                  ...karya,
-                  date: formatIndonesianDate(karya.date)
-                };
-
                 return (
                   <KaryaCard
-                    key={karya.slug || index}
-                    item={formattedKarya}
+                    key={karya.link}
+                    item={karya}
                     index={index}
                     delay={`${index * 0.05}s`}
                     isVisible={true}
@@ -291,7 +236,7 @@ export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[
                     opacity: currentPageSafe === 1 ? 0.5 : 1,
                   }}
                 >
-                  ←
+                  <ArrowLeft size={18} aria-hidden="true" />
                 </button>
 
                 {visiblePages.map((page, idx) =>
@@ -338,7 +283,7 @@ export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[
                     opacity: currentPageSafe === totalPages ? 0.5 : 1,
                   }}
                 >
-                  →
+                  <ArrowRight size={18} aria-hidden="true" />
                 </button>
               </nav>
             )}
@@ -398,7 +343,7 @@ export default function KaryaClient({ initialKarya }: { initialKarya: KaryaItem[
             </h3>
             <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: 15 }}>
               Menampilkan <strong>{currentKarya.length}</strong> dari{" "}
-              <strong>{filteredKarya.length}</strong> karya
+              <strong>{total}</strong> karya
               {searchQuery && ` (pencarian: "${searchQuery}")`}
             </p>
           </div>

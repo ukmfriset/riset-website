@@ -1,0 +1,10 @@
+export type HighlightSettings = {enabled:boolean; announcementDays:number; badgeDays:number; limit:number; intervalSeconds:number};
+export type HighlightItem = {day:number;kind:string;title:string;label:string;link:string};
+export type PublicationRow = {kind:string;slug:string;title:string;publishedAt?:string;sortDate?:string;date?:string};
+export const highlightDefaults: Readonly<HighlightSettings>;
+export function normalizeHighlight(value:unknown):HighlightSettings;
+export function dateDay(value:unknown):number|null;
+export function jakartaDay(now:number):number;
+export function publicationDay(row:PublicationRow):number|null;
+export function isRecent(day:number|null,now:number,days:number):boolean;
+export function selectHighlights(rows:PublicationRow[],now:number,days:number):HighlightItem[];

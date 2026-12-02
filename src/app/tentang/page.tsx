@@ -2,6 +2,7 @@ import { client } from '@/sanity/client';
 import TentangKamiClient from '@/components/TentangKamiClient';
 
 export const metadata = {
+  alternates: { canonical: "/tentang" },
   title: 'Tentang Kami | UKM-F Riset',
   description: 'Kenali lebih dekat sejarah, filosofi logo, visi misi, dan daftar Ketua Umum UKM-F Riset.',
 };
@@ -14,7 +15,7 @@ async function getKetuaUmumData() {
     nama,
     prodi
   }`;
-  return await client.fetch(query, {}, { next: { revalidate: 60 } });
+  return await client.fetch(query, {}, { next: { revalidate: 60, tags: ["content"] } });
 }
 
 export default async function TentangKamiPage() {

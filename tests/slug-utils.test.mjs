@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeSlug,publicationPath,slugCandidates,matchLegacySlug} from '../src/lib/slug-utils.mjs';
+import {selectHighlights} from '../src/lib/highlight-utils.mjs';
+const old='NASI-BORAN-KHAS-LAMONGAN;-KULINER-TRADISIONAL-YANG-MENJADI-IDENTITAS-DAERAH';
+const clean='nasi-boran-khas-lamongan-kuliner-tradisional-yang-menjadi-identitas-daerah';
+test('Nasi Boran normalizes without changing title',()=>assert.equal(normalizeSlug(old),clean));
+test('slug generator removes accents and limits length',()=>{assert.equal(normalizeSlug('  Café & Riset / 2026! '),'cafe-riset-2026');assert.equal(normalizeSlug('a'.repeat(210)).length,200);assert.equal(normalizeSlug(';;;'),'');});
+test('all five publication paths encode slug as one segment',()=>{for(const kind of ['news','artikel','essay','cerpen','puisi'])assert.equal(publicationPath(kind,old),(kind==='news'?'/berita/':`/karya/${kind}/`)+encodeURIComponent(old));assert.equal(publicationPath('news','a#b?c%'),' /berita/a%23b%3Fc%25'.trim());});
+test('literal and encoded slug candidates, malformed percent safe',()=>{assert.deepEqual(slugCandidates(encodeURIComponent(old)),[encodeURIComponent(old),old]);assert.deepEqual(slugCandidates('100%'),['100%']);});
+test('legacy slug resolves to unique current slug and aliases',()=>{assert.equal(matchLegacySlug([{slug:clean}],old),clean);assert.equal(matchLegacySlug([{slug:'new-title',aliases:[old]}],old),'new-title');});
+test('ambiguous legacy matches are rejected',()=>{assert.equal(matchLegacySlug([{slug:'a-b'},{slug:'A;B'}],'A B'),null);assert.equal(matchLegacySlug([{slug:'other'}],old),null);});
+test('announcement uses same encoded path as card',()=>{const items=selectHighlights([{kind:'artikel',slug:old,title:'Nasi Boran',publishedAt:'2026-11-28'}],Date.parse('2026-11-28T12:00:00Z'),30);assert.equal(items[0].link,publicationPath('artikel',old));});

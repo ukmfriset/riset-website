@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { listUrl } from '@/lib/list-utils.mjs';
+import styles from './KaryaSection.module.css';
 
 export default function KaryaSection() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -14,38 +16,35 @@ export default function KaryaSection() {
       emoji: "📰",
       tipe: "Artikel",
       desc: "Tulisan yang membahas berbagai isu sosial dan akademik.",
-      link: "/karya/artikel",
-      bg: "#38BDF8",     // Biru sinkron
-      arrowText: "#0369A1"
+      category: "artikel",
+      bg: "#38BDF8"
     },
     {
       emoji: "📖",
       tipe: "Cerpen",
       desc: "Cerita yang lahir dari ide, pengalaman mahasiswa.",
-      link: "/karya/cerpen",
-      bg: "#FACC15",     // Kuning sinkron
-      arrowText: "#854D0E"
+      category: "cerpen",
+      bg: "#FACC15"
     },
     {
       emoji: "📝",
       tipe: "Essay",
       desc: "Tulisan kritis yang menyampaikan gagasan perspektif baru.",
-      link: "/karya/essay",
-      bg: "#C084FC",     // Ungu sinkron
-      arrowText: "#6B21A8"
+      category: "essay",
+      bg: "#C084FC"
     },
     {
       emoji: "✒️",
       tipe: "Puisi",
       desc: "Ruang untuk mengekspresikan ide melalui kata-kata.",
-      link: "/karya/puisi",
-      bg: "#94A3B8",     // Abu sinkron
-      arrowText: "#334155"
+      category: "puisi",
+      bg: "#94A3B8"
     }
   ];
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (!('IntersectionObserver' in window)) { setIsVisible(true); return; }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -62,9 +61,7 @@ export default function KaryaSection() {
 
     if (sectionRef.current) observer.observe(sectionRef.current);
 
-    return () => {
-      if (sectionRef.current) observer.unobserve(sectionRef.current);
-    };
+    return () => observer.disconnect();
   }, []);
 
   // Base style untuk transisinya
@@ -129,7 +126,7 @@ export default function KaryaSection() {
               </p>
 
               {/* Button Tambahan Menuju Halaman Semua Karya */}
-              <Link href="/karya" style={{
+              <Link href="/karya" className={styles.allLink} style={{
                 display: 'inline-block',
                 backgroundColor: 'var(--color-dark-slate)',
                 color: '#ffffff',
@@ -165,8 +162,10 @@ export default function KaryaSection() {
 
             return (
               <Link
-                href={item.link}
-                key={index}
+                href={listUrl("/karya", "", 1, item.category)}
+                className={styles.categoryCard}
+                aria-label={`Lihat karya kategori ${item.tipe}`}
+                key={item.category}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 style={{
@@ -206,12 +205,12 @@ export default function KaryaSection() {
                     <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>
                       {item.tipe}
                     </h3>
-                    <span style={{
+                    <span aria-hidden="true" className={styles.arrow} style={{
                       width: '32px',
                       height: '32px',
                       borderRadius: '50%',
                       backgroundColor: isHovered ? `${item.bg}30` : '#F1F5F9',
-                      color: isHovered ? item.arrowText : '#94A3B8',
+                      color: isHovered ? 'var(--color-brand-orange)' : '#94A3B8',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',

@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import {readingStats} from "@/lib/article";
+import type { ComponentProps } from "react";
+import ActionButton from "@/components/ui/ArticleActionButton";
+import Image from "next/image";
+
+import {useArticleInteractions} from "@/hooks/useArticleInteractions";
 import Link from "next/link";
-import { PortableText } from "@portabletext/react";
+import dynamic from "next/dynamic";
+const ArticleContent = dynamic(() => import("@/components/ui/ArticleContent"));
 import { getAccentColorByString } from "@/lib/accent-cycle"; 
 import { FaWhatsapp, FaXTwitter, FaFacebookF, FaLinkedinIn, FaRegCopy, FaCheck } from "react-icons/fa6";
 // ✅ Import fungsi formatter tanggal
@@ -17,66 +23,14 @@ export interface KaryaData {
   role: string;
   category: string;
   image: string;
+  imageAlt?: string;
   excerpt: string;
-  content: any[]; 
+  content: ComponentProps<typeof ArticleContent>["content"]; 
   link: string;
 }
 
 export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }) {
-  const [progress, setProgress] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (scrollTop / total) * 100 : 0);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    setIsVisible(true);
-
-    return () => {
-      window.removeEventListener("resize", checkMobile);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  const copyLink = useCallback(() => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, []);
-
-  const shareWhatsApp = useCallback(() => {
-    const text = encodeURIComponent(`Baca karya ini: ${karya?.title || ""} — ${window.location.href}`);
-    window.open(`https://wa.me/?text=${text}`, "_blank");
-  }, [karya]);
-
-  const shareTwitter = useCallback(() => {
-    const text = encodeURIComponent(karya?.title || "");
-    const url = encodeURIComponent(window.location.href);
-    window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
-  }, [karya]);
-
-  const shareFacebook = useCallback(() => {
-    const url = encodeURIComponent(window.location.href);
-    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, "_blank");
-  }, []);
-
-  const shareLinkedIn = useCallback(() => {
-    const title = encodeURIComponent(karya?.title || "");
-    const url = encodeURIComponent(window.location.href);
-    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}`, "_blank");
-  }, [karya]);
+  const {progress,isVisible,isMobile,mounted,copied,copyLink,shareWhatsApp,shareTwitter,shareFacebook,shareLinkedIn}=useArticleInteractions(karya?.title || "", "karya");
 
   if (!karya) {
     return (
@@ -93,9 +47,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
     );
   }
 
-  const plainText = extractTextFromBlocks(karya.content);
-  const wordCount = plainText.split(/\s+/).filter(Boolean).length;
-  const readTime = Math.max(1, Math.ceil(wordCount / 200));
+  const {wordCount,readTime} = readingStats(karya.content);
 
   const categoryAccent = getAccentColorByString(karya.category);
   const mobileView = mounted ? isMobile : false;
@@ -126,20 +78,22 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
           overflow: "hidden",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: "-10%",
-            right: "-5%",
-            width: mobileView ? "200px" : "400px",
-            height: mobileView ? "200px" : "400px",
-            borderRadius: "50%",
-            background: categoryAccent.bg,
-            opacity: 0.6,
-            filter: "blur(100px)",
-            zIndex: 0,
-          }}
-        />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", maskImage: "linear-gradient(to bottom, #000 0%, #000 15%, transparent 90%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 15%, transparent 90%, transparent 100%)", zIndex: 0 }}>
+          <div
+            style={{
+              position: "absolute",
+              top: "-10%",
+              right: "-5%",
+              width: mobileView ? "200px" : "400px",
+              height: mobileView ? "200px" : "400px",
+              borderRadius: "50%",
+              background: categoryAccent.bg,
+              opacity: 0.6,
+              filter: "blur(100px)",
+              zIndex: 0,
+            }}
+          />
+        </div>
 
         <div
           style={{
@@ -257,9 +211,9 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
       >
         {karya.image && karya.image.trim() !== "" ? (
           <div style={{ borderRadius: "24px", overflow: "hidden", boxShadow: "0 20px 60px rgba(15, 23, 42, 0.12)" }}>
-            <img
+            <Image width={1000} height={450} sizes="(max-width: 768px) 100vw, 1000px"
               src={karya.image}
-              alt={karya.title}
+              alt={karya.imageAlt || karya.title}
               style={{
                 width: "100%",
                 height: mobileView ? "250px" : "450px",
@@ -342,7 +296,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
             }}
           >
             {karya.content && karya.content.length > 0 ? (
-              <PortableText value={karya.content} />
+              <ArticleContent content={karya.content || []} />
             ) : (
               <p style={{ color: "#94A3B8", fontStyle: "italic" }}>Konten tidak tersedia.</p>
             )}
@@ -568,48 +522,6 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
 
 /* ─── Helper Components ─── */
 
-function ActionButton({
-  onClick,
-  icon,
-  label,
-  brandColor,
-}: {
-  onClick: () => void;
-  icon: React.ReactNode;
-  label: string;
-  brandColor: string;
-}) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <button
-      onClick={onClick}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      style={{
-        padding: "10px 14px",
-        borderRadius: "12px",
-        border: isHovered ? `1px solid ${brandColor}40` : "1px solid #E2E8F0",
-        background: isHovered ? `${brandColor}0D` : "#ffffff",
-        cursor: "pointer",
-        fontWeight: 600,
-        fontSize: "13.5px",
-        color: isHovered ? brandColor : "#334155",
-        display: "flex",
-        alignItems: "center",
-        gap: "12px",
-        transition: "all 0.2s ease",
-        width: "100%",
-        textAlign: "left",
-      }}
-    >
-      <span style={{ fontSize: "16px", display: "flex", alignItems: "center" }}>{icon}</span>
-      <span style={{ flex: 1 }}>{label}</span>
-    </button>
-  );
-}
-
-/* ─── Helpers ─── */
 
 function getCategoryEmoji(category: string): string {
   const lowerCat = category.toLowerCase();
@@ -620,12 +532,3 @@ function getCategoryEmoji(category: string): string {
   return "✍️";
 }
 
-function extractTextFromBlocks(blocks: any[]): string {
-  if (!blocks || !Array.isArray(blocks)) return "";
-  return blocks
-    .map((block) => {
-      if (block._type !== "block" || !block.children) return "";
-      return block.children.map((child: any) => child.text).join("");
-    })
-    .join(" ");
-}

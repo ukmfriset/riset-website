@@ -1,37 +1,42 @@
 "use client";
 
+import AnnouncementBar, {ANNOUNCEMENT_HEIGHT} from "./AnnouncementBar";
+import {useHighlights} from "./HighlightProvider";
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import Image from 'next/image';
+import { Users, BookOpen, Trophy, Newspaper, Handshake, Mail, UserPlus } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({settings}: {settings?: import("@/lib/settings").SiteSettings}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false); // 👈 Tambahkan state mounted untuk cegah hydration mismatch
-  const [isMobile, setIsMobile] = useState(false);
-
+  const pathname = usePathname();
+  const {settings:highlightSettings, announcements, recentKinds}=useHighlights();
+  const [dismissed,setDismissed]=useState(false);
+  const showAnnouncement=!dismissed && announcements.length>0;
+  const headerHeight=75+(showAnnouncement?ANNOUNCEMENT_HEIGHT:0);
+  const hasWork=["artikel","essay","cerpen","puisi"].some(kind=>recentKinds.has(kind));
+  const hasNews=recentKinds.has("news");
+  const active = (href: string) => pathname === href || pathname.startsWith(href + '/');
   useEffect(() => {
-    setIsMounted(true); // Menandakan komponen sudah aktif di client
-
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-      if (window.innerWidth > 768) {
-        setMenuOpen(false);
-      }
-    };
-
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-
+    const media = window.matchMedia('(max-width: 1199px)');
+    const reset = () => { if (!media.matches) setMenuOpen(false); };
+    media.addEventListener('change', reset);
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    const handleKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', handleKey);
 
     return () => {
-      window.removeEventListener('resize', checkMobile);
+      media.removeEventListener('change', reset);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKey);
     };
   }, []);
 
-  const toggleMenu = () => setMenuOpen(!menuOpen);
+  const toggleMenu = () => setMenuOpen(open => !open);
   const closeMenu = () => setMenuOpen(false);
 
   const lineStyle = {
@@ -43,16 +48,15 @@ export default function Navbar() {
     display: 'block',
   };
 
-  // Selama belum mounted di client, render tampilan netral/aman untuk SSR
-  const showMobile = isMounted ? isMobile : false;
 
   return (
     <>
+      <style>{`@media(max-width:1199px){.riset-desktop-nav{display:none!important}} @media(min-width:1200px){.riset-mobile-nav{display:none!important}} .riset-nav a[aria-current="page"],#mobile-navigation a[aria-current="page"]{color:#FF6600!important} .riset-nav a:focus-visible,.riset-nav button:focus-visible,#mobile-navigation a:focus-visible{outline:2px solid #FF6600;outline-offset:4px} @media(prefers-reduced-motion:reduce){.riset-nav *{transition:none!important}}`}</style>
       {/* Spacer agar konten di bawah navbar tidak tertutup saat fixed */}
-      <div style={{ height: '75px', width: '100%' }} />
+      <div style={{ height: headerHeight, width: '100%' }} />
 
       {/* NAVBAR */}
-      <nav
+      <nav className="riset-nav" aria-label="Navigasi utama"
         style={{
           position: 'fixed',
           top: 0,
@@ -67,6 +71,7 @@ export default function Navbar() {
           transition: 'box-shadow 0.3s ease, border-color 0.3s ease',
         }}
       >
+        {showAnnouncement && <AnnouncementBar items={announcements} intervalSeconds={highlightSettings.intervalSeconds} onDismiss={()=>setDismissed(true)} />}
         <div
           style={{
             maxWidth: '1200px',
@@ -80,18 +85,19 @@ export default function Navbar() {
         >
           {/* Logo */}
           <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
-            <img
+            <Image
+              width={506} height={133}
               src="/semangat-berkarya.png"
               alt="UKM-F RISET Logo"
-              style={{ height: '40px', objectFit: 'contain' }}
+              style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
             />
           </Link>
 
           {/* Desktop Menu */}
-          {!showMobile && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+          {(
+            <div className="riset-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
               <Link 
-                href="/tentang" 
+                href="/tentang" aria-current={active("/tentang") ? "page" : undefined} 
                 style={navLinkStyle}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = '#FF6600';
@@ -102,10 +108,11 @@ export default function Navbar() {
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
+                <Users size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
                 Tentang Kami
               </Link>
               <Link 
-                href="/karya" 
+                href="/karya" aria-current={active("/karya") ? "page" : undefined} 
                 style={navLinkStyle}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = '#FF6600';
@@ -116,10 +123,11 @@ export default function Navbar() {
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                Karya
+                <BookOpen size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
+                Karya {hasWork && <NewDot />}
               </Link>
               <Link 
-                href="/prestasi" 
+                href="/prestasi" aria-current={active("/prestasi") ? "page" : undefined} 
                 style={navLinkStyle}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = '#FF6600';
@@ -130,10 +138,11 @@ export default function Navbar() {
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
+                <Trophy size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
                 Prestasi
               </Link>
               <Link 
-                href="/berita" 
+                href="/berita" aria-current={active("/berita") ? "page" : undefined} 
                 style={navLinkStyle}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = '#FF6600';
@@ -144,10 +153,11 @@ export default function Navbar() {
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                Berita
+                <Newspaper size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
+                Berita {hasNews && <NewDot />}
               </Link>
               <Link 
-                href="/media-partner" 
+                href="/media-partner" aria-current={active("/media-partner") ? "page" : undefined} 
                 style={navLinkStyle}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = '#FF6600';
@@ -158,10 +168,11 @@ export default function Navbar() {
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
+                <Handshake size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
                 Media Partner
               </Link>
               <Link 
-                href="/kontak" 
+                href="/kontak" aria-current={active("/kontak") ? "page" : undefined} 
                 style={navLinkStyle}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = '#FF6600';
@@ -172,18 +183,19 @@ export default function Navbar() {
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
+                <Mail size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
                 Hubungi Kami
               </Link>
             </div>
           )}
 
           {/* Desktop CTA */}
-          {!showMobile && (
+          {(
             <a
-              href="https://tongsis.ukmfriset.or.id"
+              href={settings?.registration || "https://tongsis.ukmfriset.or.id"}
               target="_blank"
               rel="noopener noreferrer"
-              style={ctaStyle}
+              className="riset-desktop-nav" style={ctaStyle}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = '#FF6600';
                 e.currentTarget.style.transform = 'translateY(-2px)';
@@ -193,14 +205,19 @@ export default function Navbar() {
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
+              <UserPlus size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
               Gabung Sekarang
             </a>
           )}
 
           {/* Hamburger Button */}
-          {showMobile && (
+          {(
             <button
-              onClick={toggleMenu}
+              className="riset-mobile-nav" onClick={toggleMenu}
+              type="button"
+              aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+              aria-expanded={menuOpen}
+              aria-controls={menuOpen ? "mobile-navigation" : undefined}
               style={{
                 background: 'none',
                 border: 'none',
@@ -229,84 +246,94 @@ export default function Navbar() {
       </nav>
 
       {/* MOBILE MENU - FULL SCREEN OVERLAY */}
-      {showMobile && menuOpen && (
-        <div
+      {menuOpen && (
+        <div id="mobile-navigation" className="riset-mobile-nav"
           style={{
             position: 'fixed',
-            top: '75px',
+            top: headerHeight,
             left: 0,
             right: 0,
             bottom: 0,
             backgroundColor: '#ffffff',
             zIndex: 9999,
             padding: '32px 24px',
+            overflowY: 'auto',
             display: 'flex',
             flexDirection: 'column',
             gap: '4px',
           }}
         >
           <Link 
-            href="/tentang" 
+            href="/tentang" aria-current={active("/tentang") ? "page" : undefined} 
             onClick={closeMenu} 
             style={mobileLinkStyle}
             onMouseEnter={(e) => e.currentTarget.style.color = '#FF6600'}
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
+            <Users size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
             Tentang Kami
           </Link>
           <Link 
-            href="/karya" 
+            href="/karya" aria-current={active("/karya") ? "page" : undefined} 
             onClick={closeMenu} 
             style={mobileLinkStyle}
             onMouseEnter={(e) => e.currentTarget.style.color = '#FF6600'}
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
-            Karya
+            <BookOpen size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
+            Karya {hasWork && <NewDot />}
           </Link>
           <Link 
-            href="/prestasi" 
+            href="/prestasi" aria-current={active("/prestasi") ? "page" : undefined} 
             onClick={closeMenu} 
             style={mobileLinkStyle}
             onMouseEnter={(e) => e.currentTarget.style.color = '#FF6600'}
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
+            <Trophy size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
             Prestasi
           </Link>
           <Link 
-            href="/berita" 
+            href="/berita" aria-current={active("/berita") ? "page" : undefined} 
             onClick={closeMenu} 
             style={mobileLinkStyle}
             onMouseEnter={(e) => e.currentTarget.style.color = '#FF6600'}
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
-            Berita
+            <Newspaper size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
+            Berita {hasNews && <NewDot />}
           </Link>
           <Link 
-            href="/media-partner" 
+            href="/media-partner" aria-current={active("/media-partner") ? "page" : undefined} 
             onClick={closeMenu} 
             style={mobileLinkStyle}
             onMouseEnter={(e) => e.currentTarget.style.color = '#FF6600'}
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
+            <Handshake size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
             Media Partner
           </Link>
           <Link 
-            href="/kontak" 
+            href="/kontak" aria-current={active("/kontak") ? "page" : undefined} 
             onClick={closeMenu} 
             style={mobileLinkStyle}
             onMouseEnter={(e) => e.currentTarget.style.color = '#FF6600'}
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
+            <Mail size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
             Hubungi Kami
           </Link>
 
           <div style={{ marginTop: '24px', paddingTop: '24px', borderTop: '1px solid #E2E8F0' }}>
             <a
-              href="https://tongsis.ukmfriset.or.id"
+              href={settings?.registration || "https://tongsis.ukmfriset.or.id"}
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                display: 'block',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
                 backgroundColor: '#0F172A',
                 color: '#ffffff',
                 padding: '16px 24px',
@@ -320,6 +347,7 @@ export default function Navbar() {
               onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#FF6600'}
               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0F172A'}
             >
+              <UserPlus size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
               Gabung Sekarang
             </a>
           </div>
@@ -329,6 +357,8 @@ export default function Navbar() {
   );
 }
 
+function NewDot(){return <><span aria-hidden="true" style={{width:8,height:8,borderRadius:"50%",background:"var(--color-brand-orange)",display:"inline-block",flexShrink:0}}/><span className="sr-only">, ada publikasi baru</span></>;}
+
 // Styles
 const navLinkStyle = {
   fontFamily: 'var(--font-heading)',
@@ -337,7 +367,10 @@ const navLinkStyle = {
   color: '#0F172A',
   textDecoration: 'none',
   transition: 'color 0.25s ease, transform 0.25s ease',
-  display: 'inline-block',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '6px',
+  whiteSpace: 'nowrap',
 };
 
 const mobileLinkStyle = {
@@ -348,14 +381,20 @@ const mobileLinkStyle = {
   textDecoration: 'none',
   padding: '16px 0',
   borderBottom: '1px solid #F1F5F9',
-  display: 'block',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '10px',
   transition: 'color 0.25s ease',
 };
 
 const ctaStyle = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '7px',
   backgroundColor: '#0F172A',
   color: '#ffffff',
-  padding: '10px 24px',
+  padding: '10px 18px',
   borderRadius: '50px',
   fontSize: '13px',
   fontWeight: '800',

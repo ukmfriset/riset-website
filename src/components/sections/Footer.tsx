@@ -1,6 +1,9 @@
 "use client";
+import Image from "next/image";
 
 import Link from 'next/link';
+import { Heart, Copyright } from "lucide-react";
+import styles from "./FooterCredits.module.css";
 import { 
   FaInstagram, 
   FaXTwitter, 
@@ -12,19 +15,19 @@ import {
   FaEnvelope
 } from "react-icons/fa6";
 
-export default function Footer() {
+export default function Footer({settings}: {settings?: import("@/lib/settings").SiteSettings}) {
   const socialMedias = [
-    { name: "Instagram", icon: <FaInstagram />, link: "https://www.instagram.com/ukmfriset" },
+    { name: "Instagram", icon: <FaInstagram />, link: settings?.instagram || "https://www.instagram.com/ukmfriset" },
     { name: "X", icon: <FaXTwitter />, link: "https://www.x.com/ukmfriset" },
-    { name: "TikTok", icon: <FaTiktok />, link: "https://wwww.tiktok.com/@ukmfriset" },
+    { name: "TikTok", icon: <FaTiktok />, link: "https://www.tiktok.com/@ukmfriset" },
     { name: "YouTube", icon: <FaYoutube />, link: "https://www.youtube.com/@ukmfriset" },
     { name: "Facebook", icon: <FaFacebookF />, link: "https://www.facebook.com/ukmfriset" },
     { name: "LinkedIn", icon: <FaLinkedinIn />, link: "https://www.linkedin.com/company/ukmfriset" }
   ];
 
   const contactLinks = [
-    { name: "WhatsApp", icon: <FaWhatsapp />, link: "https://wa.me/6285161153723" },
-    { name: "Email", icon: <FaEnvelope />, link: "mailto:halo@ukmfriset.or.id" }
+    { name: "WhatsApp", icon: <FaWhatsapp />, link: `https://wa.me/${settings?.whatsapp || "6285161153723"}` },
+    { name: "Email", icon: <FaEnvelope />, link: `mailto:${settings?.email || "halo@ukmfriset.or.id"}` }
   ];
 
   const mainEvents = [
@@ -36,7 +39,7 @@ export default function Footer() {
     <footer style={{
       width: '100%',
       position: 'relative',
-      backgroundImage: 'url("/Hero-6.jpg")',
+      backgroundImage: 'url("/hero-6.webp")',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       color: 'var(--color-text-light)',
@@ -70,8 +73,7 @@ export default function Footer() {
 
           {/* KOLOM 1: LOGO & TAGLINE */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <img 
-              src="/semangat-berkarya.webp" 
+            <Image width={750} height={197} src="/semangat-berkarya.webp" 
               alt="Logo Semangat Berkarya" 
               style={{ 
                 width: 'auto', 
@@ -90,7 +92,7 @@ export default function Footer() {
                 color: '#ffffff',
                 margin: '0'
               }}>
-                UKM-F RISET FISIB UTM
+                {settings?.organization || "UKM-F RISET FISIB UTM"}
               </h3>
               <p style={{
                 fontSize: '14px',
@@ -118,6 +120,7 @@ export default function Footer() {
               MAIN EVENT
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', fontFamily: 'var(--font-body)' }}>
+              <Link href="/cari" style={{color:"var(--color-text-light)",textDecoration:"none"}}>Cari berita &amp; karya</Link>
               {mainEvents.map((event, idx) => (
                 <Link 
                   key={idx} 
@@ -157,7 +160,7 @@ export default function Footer() {
                   href={contact.link}
                   target="_blank"
                   rel="noreferrer"
-                  title={contact.name}
+                  title={contact.name} aria-label={contact.name}
                   style={{
                     width: '40px',
                     height: '40px',
@@ -197,9 +200,7 @@ export default function Footer() {
               marginTop: '4px',
               wordWrap: 'break-word'
             }}>
-              Fakultas Ilmu Sosial dan Ilmu Budaya<br />
-              Universitas Trunojoyo Madura<br />
-              Jl. Raya Telang PO BOX 2 Kamal, Bangkalan
+              {settings?.address || <>Fakultas Ilmu Sosial dan Ilmu Budaya<br />Universitas Trunojoyo Madura<br />Jl. Raya Telang PO BOX 2 Kamal, Bangkalan</>}
             </p>
           </div>
 
@@ -229,7 +230,7 @@ export default function Footer() {
                   href={media.link}
                   target="_blank"
                   rel="noreferrer"
-                  title={media.name}
+                  title={media.name} aria-label={media.name}
                   style={{
                     width: '40px',
                     height: '40px',
@@ -263,18 +264,22 @@ export default function Footer() {
         </div>
 
         {/* BARIS COPYRIGHT BAWAH */}
-        <div style={{
-          borderTop: '1px solid var(--color-border-dark)',
-          paddingTop: '30px',
-          textAlign: 'center',
-          fontFamily: 'var(--font-body)',
-          fontSize: '12px',
-          fontWeight: '700',
-          color: 'var(--color-text-muted)',
-          letterSpacing: '0.5px',
-          wordWrap: 'break-word'
-        }}>
-          #SemangatBerkarya © 2026 All Rights Reserved • Departemen Informasi dan Komunikasi • UKM-F RISET FISIB UTM
+        <div className={styles.credits}>
+          <div className={styles.left}>
+            <div className={styles.line}>
+              <span>Made with</span>
+              <Heart size={15} fill="currentColor" color="currentColor" aria-hidden="true" />
+              <span className={styles.hashtag}>#SemangatBerkarya</span>
+            </div>
+            <div className={styles.line}>
+              <Copyright size={14} aria-label="Copyright" />
+              <span>2027 · All Rights Reserved</span>
+            </div>
+          </div>
+          <div className={styles.right}>
+            <div>Departemen Informasi dan Komunikasi × Departemen Public Relation</div>
+            <div className={styles.organization}>UKMF RISET FISIB UTM</div>
+          </div>
         </div>
 
       </div>
