@@ -13,6 +13,7 @@
     "audit:deps": "npm audit --audit-level=high"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@portabletext/react": "^8.0.1",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^6.23.0",
@@ -21,11 +22,25 @@
     "lucide-react": "^1.73.0",
     "next": "16.4.6",
     "next-sanity": "^13.4.0",
+=======
+    "@portabletext/react": "^8.0.2",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^6.25.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
+    "lucide-react": "^1.84.0",
+    "next": "16.4.6",
+    "next-sanity": "^13.5.1",
+>>>>>>> 143aacfdff78a95900820317cb8c321467b52b63
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-icons": "^5.7.0",
     "sanity": "^6.18.0",
+<<<<<<< HEAD
     "styled-components": "^6.6.0"
+=======
+    "styled-components": "^6.7.0"
+>>>>>>> 143aacfdff78a95900820317cb8c321467b52b63
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -37,8 +52,11 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^7"
+<<<<<<< HEAD
   },
   "engines": {
     "node": ">=22.13.0 <23"
+=======
+>>>>>>> 143aacfdff78a95900820317cb8c321467b52b63
   }
 }
