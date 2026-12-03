@@ -1,5 +1,9 @@
 // Draft Madurese localization; native-speaker editorial review required.
 export const madureseDictionary = Object.freeze({
+  "Pilih bahasa": "Pèlè bhâsa",
+  "Saran Perbaikan Bahasa": "Saran kaangghuy Maperès Bhâsa",
+  "Ada terjemahan yang kurang tepat?": "Bâḍâ tarjhemân sè korang lerres?",
+
   "Eksplorasi UKM-F RISET": "Jelajah UKM-F RISET",
   "Cari Konten": "Sare Kontèn",
   "Temukan berita, artikel, essay, cerpen, dan puisi dalam satu pencarian.": "Sare kabhâr, artikel, esai, carèta pondhuk, sareng puisi dhâlem sèttong pancarèyan.",

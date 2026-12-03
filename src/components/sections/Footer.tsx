@@ -4,7 +4,8 @@ import {useLanguage} from "@/components/layout/LanguageProvider";
 import Image from "next/image";
 
 import Link from 'next/link';
-import { Heart, Copyright } from "lucide-react";
+import { Heart, Copyright, MessageSquare, ExternalLink } from "lucide-react";
+import {LANGUAGE_FEEDBACK_URL} from "@/lib/languageFeedback";
 import styles from "./FooterCredits.module.css";
 import { 
   FaInstagram, 
@@ -193,6 +194,12 @@ export default function Footer({settings}: {settings?: import("@/lib/settings").
                 </a>
               ))}
             </div>
+
+            <a href={LANGUAGE_FEEDBACK_URL} target="_blank" rel="noopener noreferrer" className={styles.languageFeedback}>
+              <MessageSquare size={16} aria-hidden="true"/>
+              <span>{t("Saran Perbaikan Bahasa")}</span>
+              <ExternalLink size={12} aria-hidden="true"/>
+            </a>
 
             <p style={{
               fontFamily: 'var(--font-body)',

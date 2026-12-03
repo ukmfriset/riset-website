@@ -1,5 +1,10 @@
+import {javaneseDictionary} from "./javanese.mjs";
 import {madureseDictionary} from "./madurese.mjs";
 export const dictionary = {
+  "Pilih bahasa": "Select language",
+  "Saran Perbaikan Bahasa": "Language Feedback",
+  "Ada terjemahan yang kurang tepat?": "Found an inaccurate translation?",
+
   "Eksplorasi UKM-F RISET": "Explore UKM-F RISET",
   "Cari Konten": "Search Content",
   "Temukan berita, artikel, essay, cerpen, dan puisi dalam satu pencarian.": "Find news, articles, essays, short stories, and poetry in one search.",
@@ -300,5 +305,5 @@ export const dictionary = {
   "Anggota PR": "PR Member",
   "CO PR": "PR Coordinator"
 };
-export function translate(language, text) { const entries = language === "en" ? dictionary : language === "mad" ? madureseDictionary : null; return entries && Object.hasOwn(entries, text) ? entries[text] : text; }
-export function normalizeLanguage(value) { return value === "en" || value === "mad" ? value : "id"; }
+export function translate(language, text) { const entries = language === "en" ? dictionary : language === "mad" ? madureseDictionary : language === "jv" ? javaneseDictionary : null; return entries && Object.hasOwn(entries, text) ? entries[text] : text; }
+export function normalizeLanguage(value) { return value === "en" || value === "mad" || value === "jv" ? value : "id"; }

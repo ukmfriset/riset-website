@@ -64,6 +64,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
       <nav className="riset-nav" aria-label={t("Navigasi utama")}
         style={{
           position: 'fixed',
+          overflow: 'visible',
           top: 0,
           left: 0,
           right: 0,
@@ -195,7 +196,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
           )}
 
           <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0}}>
-          <LanguageSwitcher />
+          <LanguageSwitcher onOpen={closeMenu} />
           {/* Desktop CTA */}
           {(
             <a
