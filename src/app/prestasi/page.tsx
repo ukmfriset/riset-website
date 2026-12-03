@@ -1,7 +1,8 @@
+import {getLanguage} from "@/lib/i18n/server";
 import { client } from '@/sanity/client';
 import PrestasiClient from '@/components/PrestasiClient';
 
-export const metadata = {
+const metadata = {
   alternates: { canonical: "/prestasi" },
   title: 'Hall of Fame & Prestasi | UKM-F Riset',
   description: 'Rekam jejak perjuangan, dedikasi, dan karya gemilang dari para anggota UKM-F Riset.',
@@ -25,3 +26,4 @@ export default async function PrestasiPage() {
 
   return <PrestasiClient initialPrestasi={prestasiData} />;
 }
+export async function generateMetadata(){return (await getLanguage()) === "en" ? {...metadata,title:"Hall of Fame & Awards | UKM-F Riset",description:"A record of dedication and outstanding achievements by UKM-F Riset members."} : metadata;}

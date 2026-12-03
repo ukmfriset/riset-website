@@ -1,9 +1,13 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import Link from 'next/link';
 import { FaCheckCircle, FaTimesCircle, FaInstagram, FaDownload, FaPaperPlane } from "react-icons/fa";
 
 export default function MediaPartnerPage() {
+  const {t}=useLanguage();
+
   const benefits = [
     "1x Post Instagram Story",
     "1x Post Instagram Feed",
@@ -38,10 +42,10 @@ export default function MediaPartnerPage() {
             MEDIA PARTNER
           </span>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: '800', color: 'var(--color-dark-slate)', margin: 0, lineHeight: 1.1 }}>
-            Mari <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-gray-text)' }}>Bekerjasama</span>
+            {t("Mari")}{" "} <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-gray-text)' }}>{t("Bekerjasama")}</span>
           </h1>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-text-muted)', margin: 0, maxWidth: '600px' }}>
-            Kirim dan promosikan kegiatan/acara kamu di UKMF Riset secara mudah, gampang dan tidak dipungut biaya apapun (GRATIS).
+            {t("Kirim dan promosikan kegiatan/acara kamu di UKMF Riset secara mudah, gampang dan tidak dipungut biaya apapun (GRATIS).")}
           </p>
         </div>
       </section>
@@ -51,7 +55,7 @@ export default function MediaPartnerPage() {
         {/* KEUNTUNGAN & KEWAJIBAN */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
           <div style={{ backgroundColor: '#ffffff', padding: '40px', borderRadius: '32px', border: '1px solid #E2E8F0' }}>
-            <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px', fontWeight: 800, marginBottom: '20px', color: 'var(--color-dark-slate)' }}>Keuntungan</h3>
+            <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px', fontWeight: 800, marginBottom: '20px', color: 'var(--color-dark-slate)' }}>{t("Keuntungan")}</h3>
             <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {benefits.map((b, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '15px', color: 'var(--color-text-muted)' }}>
@@ -62,11 +66,11 @@ export default function MediaPartnerPage() {
           </div>
 
           <div style={{ backgroundColor: '#ffffff', padding: '40px', borderRadius: '32px', border: '1px solid #E2E8F0' }}>
-            <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px', fontWeight: 800, marginBottom: '20px', color: 'var(--color-dark-slate)' }}>Kewajiban Mitra</h3>
+            <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px', fontWeight: 800, marginBottom: '20px', color: 'var(--color-dark-slate)' }}>{t("Kewajiban Mitra")}</h3>
             <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {requirements.map((r, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '15px', color: 'var(--color-text-muted)' }}>
-                  <span style={{ marginTop: '4px' }}><FaCheckCircle color="var(--accent-gray-border)" /></span> {r}
+                  <span style={{ marginTop: '4px' }}><FaCheckCircle color="var(--accent-gray-border)" /></span> {t(r)}
                 </li>
               ))}
             </ul>
@@ -75,19 +79,19 @@ export default function MediaPartnerPage() {
 
         {/* ATURAN & INFO TAMBAHAN */}
         <div style={{ backgroundColor: '#ffffff', padding: '40px', borderRadius: '32px', border: '1px solid #E2E8F0' }}>
-          <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px', fontWeight: 800, marginBottom: '20px', color: 'var(--color-dark-slate)' }}>Ketentuan & Informasi</h3>
+          <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '20px', fontWeight: 800, marginBottom: '20px', color: 'var(--color-dark-slate)' }}>{t("Ketentuan & Informasi")}</h3>
           <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '12px', color: 'var(--color-text-muted)', fontSize: '15px' }}>
-            <li>• Jadwal rilis ditentukan oleh pihak UKMF Riset.</li>
-            <li>• Tidak diperkenankan revisi konten maupun takarir setelah konten dipublikasikan.</li>
-            <li>• Kami tidak memberikan laporan sudah / belum di-posting, penyelenggara bisa cek langsung di sosmed @ukmfriset.</li>
+            <li>{t("• Jadwal rilis ditentukan oleh pihak UKMF Riset.")}</li>
+            <li>{t("• Tidak diperkenankan revisi konten maupun takarir setelah konten dipublikasikan.")}</li>
+            <li>{t("• Kami tidak memberikan laporan sudah / belum di-posting, penyelenggara bisa cek langsung di sosmed @ukmfriset.")}</li>
           </ul>
 
           <div style={{ marginTop: '30px' }}>
             <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 800, marginBottom: '12px', color: 'var(--color-brand-orange)' }}>
-              <FaTimesCircle style={{ verticalAlign: 'middle', marginRight: '8px' }} /> Acara yang tidak diterima:
+              <FaTimesCircle style={{ verticalAlign: 'middle', marginRight: '8px' }} /> {t("Acara yang tidak diterima:")}
             </h4>
             <ul style={{ paddingLeft: '20px', color: 'var(--color-text-muted)', fontSize: '15px' }}>
-              {restrictions.map((r, i) => <li key={i}>{r}</li>)}
+              {restrictions.map((r, i) => <li key={i}>{t(r)}</li>)}
             </ul>
           </div>
         </div>
@@ -100,11 +104,11 @@ export default function MediaPartnerPage() {
           </a>
           <a href="https://drive.google.com/file/d/1tjKslMwcP-xFsuluTmEimuMsMUUXmoHt/view" target="_blank" rel="noreferrer"
              style={{ textDecoration: 'none', backgroundColor: 'var(--accent-gray-text)', color: '#fff', padding: '14px 28px', borderRadius: '50px', fontSize: '14px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <FaDownload /> Unduh Logo
+            <FaDownload /> {t("Unduh Logo")}
           </a>
           <Link href="/kontak" 
              style={{ textDecoration: 'none', backgroundColor: 'var(--color-brand-orange)', color: '#fff', padding: '14px 28px', borderRadius: '50px', fontSize: '14px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <FaPaperPlane /> Kirim Proposal
+            <FaPaperPlane /> {t("Kirim Proposal")}
           </Link>
         </div>
 

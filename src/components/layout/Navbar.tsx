@@ -1,5 +1,8 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
 
+
+import LanguageSwitcher from "./LanguageSwitcher";
 import AnnouncementBar, {ANNOUNCEMENT_HEIGHT} from "./AnnouncementBar";
 import {useHighlights} from "./HighlightProvider";
 import { useState, useEffect } from 'react';
@@ -9,6 +12,8 @@ import Image from 'next/image';
 import { Users, BookOpen, Trophy, Newspaper, Handshake, Mail, UserPlus } from 'lucide-react';
 
 export default function Navbar({settings}: {settings?: import("@/lib/settings").SiteSettings}) {
+  const {t}=useLanguage();
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -20,7 +25,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
   const hasNews=recentKinds.has("news");
   const active = (href: string) => pathname === href || pathname.startsWith(href + '/');
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 1199px)');
+    const media = window.matchMedia('(max-width: 1279px)');
     const reset = () => { if (!media.matches) setMenuOpen(false); };
     media.addEventListener('change', reset);
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -51,12 +56,12 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
 
   return (
     <>
-      <style>{`@media(max-width:1199px){.riset-desktop-nav{display:none!important}} @media(min-width:1200px){.riset-mobile-nav{display:none!important}} .riset-nav a[aria-current="page"],#mobile-navigation a[aria-current="page"]{color:#FF6600!important} .riset-nav a:focus-visible,.riset-nav button:focus-visible,#mobile-navigation a:focus-visible{outline:2px solid #FF6600;outline-offset:4px} @media(prefers-reduced-motion:reduce){.riset-nav *{transition:none!important}}`}</style>
+      <style>{`@media(max-width:1279px){.riset-desktop-nav{display:none!important}} @media(min-width:1280px){.riset-mobile-nav{display:none!important}} .riset-nav a[aria-current="page"],#mobile-navigation a[aria-current="page"]{color:#FF6600!important} .riset-nav a:focus-visible,.riset-nav button:focus-visible,#mobile-navigation a:focus-visible{outline:2px solid #FF6600;outline-offset:4px} @media(prefers-reduced-motion:reduce){.riset-nav *{transition:none!important}}`}</style>
       {/* Spacer agar konten di bawah navbar tidak tertutup saat fixed */}
       <div style={{ height: headerHeight, width: '100%' }} />
 
       {/* NAVBAR */}
-      <nav className="riset-nav" aria-label="Navigasi utama"
+      <nav className="riset-nav" aria-label={t("Navigasi utama")}
         style={{
           position: 'fixed',
           top: 0,
@@ -74,7 +79,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
         {showAnnouncement && <AnnouncementBar items={announcements} intervalSeconds={highlightSettings.intervalSeconds} onDismiss={()=>setDismissed(true)} />}
         <div
           style={{
-            maxWidth: '1200px',
+            maxWidth: '1320px',
             margin: '0 auto',
             padding: '0 16px',
             height: '75px',
@@ -95,7 +100,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
 
           {/* Desktop Menu */}
           {(
-            <div className="riset-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div className="riset-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <Link 
                 href="/tentang" aria-current={active("/tentang") ? "page" : undefined} 
                 style={navLinkStyle}
@@ -109,7 +114,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <Users size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                Tentang Kami
+                {t("Tentang Kami")}
               </Link>
               <Link 
                 href="/karya" aria-current={active("/karya") ? "page" : undefined} 
@@ -124,7 +129,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <BookOpen size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                Karya {hasWork && <NewDot />}
+                {t("Karya")}{" "} {hasWork && <NewDot />}
               </Link>
               <Link 
                 href="/prestasi" aria-current={active("/prestasi") ? "page" : undefined} 
@@ -139,7 +144,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <Trophy size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                Prestasi
+                {t("Prestasi")}
               </Link>
               <Link 
                 href="/berita" aria-current={active("/berita") ? "page" : undefined} 
@@ -154,7 +159,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <Newspaper size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                Berita {hasNews && <NewDot />}
+                {t("Berita")}{" "} {hasNews && <NewDot />}
               </Link>
               <Link 
                 href="/media-partner" aria-current={active("/media-partner") ? "page" : undefined} 
@@ -184,11 +189,13 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <Mail size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                Hubungi Kami
+                {t("Hubungi Kami")}
               </Link>
             </div>
           )}
 
+          <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0}}>
+          <LanguageSwitcher />
           {/* Desktop CTA */}
           {(
             <a
@@ -206,7 +213,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
               }}
             >
               <UserPlus size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-              Gabung Sekarang
+              {t("Gabung Sekarang")}
             </a>
           )}
 
@@ -215,7 +222,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             <button
               className="riset-mobile-nav" onClick={toggleMenu}
               type="button"
-              aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+              aria-label={t(menuOpen ? "Tutup menu" : "Buka menu")}
               aria-expanded={menuOpen}
               aria-controls={menuOpen ? "mobile-navigation" : undefined}
               style={{
@@ -242,6 +249,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
               }} />
             </button>
           )}
+        </div>
         </div>
       </nav>
 
@@ -271,7 +279,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <Users size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            Tentang Kami
+            {t("Tentang Kami")}
           </Link>
           <Link 
             href="/karya" aria-current={active("/karya") ? "page" : undefined} 
@@ -281,7 +289,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <BookOpen size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            Karya {hasWork && <NewDot />}
+            {t("Karya")}{" "} {hasWork && <NewDot />}
           </Link>
           <Link 
             href="/prestasi" aria-current={active("/prestasi") ? "page" : undefined} 
@@ -291,7 +299,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <Trophy size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            Prestasi
+            {t("Prestasi")}
           </Link>
           <Link 
             href="/berita" aria-current={active("/berita") ? "page" : undefined} 
@@ -301,7 +309,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <Newspaper size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            Berita {hasNews && <NewDot />}
+            {t("Berita")}{" "} {hasNews && <NewDot />}
           </Link>
           <Link 
             href="/media-partner" aria-current={active("/media-partner") ? "page" : undefined} 
@@ -321,7 +329,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <Mail size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            Hubungi Kami
+            {t("Hubungi Kami")}
           </Link>
 
           <div style={{ marginTop: '24px', paddingTop: '24px', borderTop: '1px solid #E2E8F0' }}>
@@ -348,7 +356,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0F172A'}
             >
               <UserPlus size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-              Gabung Sekarang
+              {t("Gabung Sekarang")}
             </a>
           </div>
         </div>
@@ -357,7 +365,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
   );
 }
 
-function NewDot(){return <><span aria-hidden="true" style={{width:8,height:8,borderRadius:"50%",background:"var(--color-brand-orange)",display:"inline-block",flexShrink:0}}/><span className="sr-only">, ada publikasi baru</span></>;}
+function NewDot(){const {t}=useLanguage();return <><span aria-hidden="true" style={{width:8,height:8,borderRadius:"50%",background:"var(--color-brand-orange)",display:"inline-block",flexShrink:0}}/><span className="sr-only">{t(", ada publikasi baru")}</span></>;}
 
 // Styles
 const navLinkStyle = {

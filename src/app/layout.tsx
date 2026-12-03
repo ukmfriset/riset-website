@@ -1,3 +1,6 @@
+
+import {getLanguage} from "@/lib/i18n/server";
+import LanguageProvider, {T} from "@/components/layout/LanguageProvider";
 import HighlightProvider from "@/components/layout/HighlightProvider";
 import {getHighlights} from "@/lib/highlights";
 import {getSettings} from "@/lib/settings";
@@ -9,7 +12,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/sections/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 
-export const metadata = {
+const metadata = {
   metadataBase: new URL(siteUrl),
   alternates: {types:{"application/rss+xml":"/rss.xml"}},
   twitter: {card:"summary_large_image"},
@@ -23,17 +26,18 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const settings=await getSettings();
+  const [settings,language]=await Promise.all([getSettings(),getLanguage()]);
   const generatedAt=Date.now();
   const highlights=await getHighlights(settings.highlight,generatedAt);
   return (
-    <html lang="id">
+    <html lang={language} suppressHydrationWarning>
       <body 
         suppressHydrationWarning={true}
       >
+        <LanguageProvider initialLanguage={language}>
         <HighlightProvider settings={settings.highlight} items={highlights} generatedAt={generatedAt}>
         {/* Navigasi Utama Atas */}
-        <PublicChrome analytics><a href="#page-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-white focus:p-3">Lewati navigasi</a><Navbar settings={settings} /><JsonLd data={{"@context":"https://schema.org","@type":"WebSite",name:settings.organization,url:siteUrl}} /><JsonLd data={{"@context":"https://schema.org","@type":"Organization",name:settings.organization,url:siteUrl,logo:siteUrl+"/Logo-UKMFRiset.png"}} /></PublicChrome>
+        <PublicChrome analytics><a href="#page-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-white focus:p-3"><T text={"Lewati navigasi"} /></a><Navbar settings={settings} /><JsonLd data={{"@context":"https://schema.org","@type":"WebSite",name:settings.organization,url:siteUrl}} /><JsonLd data={{"@context":"https://schema.org","@type":"Organization",name:settings.organization,url:siteUrl,logo:siteUrl+"/Logo-UKMFRiset.png"}} /></PublicChrome>
         
         {/* Konten Halaman Utama */}
         <div id="page-content" tabIndex={-1}>{children}</div>
@@ -43,8 +47,10 @@ export default async function RootLayout({
 
         {/* Tombol Back to Top Global */}
         </HighlightProvider>
+        </LanguageProvider>
 
       </body>
     </html>
   );
 }
+export async function generateMetadata(){return (await getLanguage()) === "en" ? {...metadata,description:"A creative platform for research and critical thinking at FISIB, Universitas Trunojoyo Madura.",openGraph:{...metadata.openGraph,locale:"en_US"}} : metadata;}

@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import {readingStats} from "@/lib/article";
 import type { ComponentProps } from "react";
@@ -29,6 +31,8 @@ export interface Article {
 }
 
 export default function NewsDetailClient({ article }: { article: Article | null }) {
+  const {t,language}=useLanguage();
+
   const {progress,isVisible,isMobile,mounted,copied,copyLink,shareWhatsApp,shareTwitter,shareFacebook,shareLinkedIn}=useArticleInteractions(article?.title || "", "artikel");
 
   if (!article) {
@@ -36,10 +40,10 @@ export default function NewsDetailClient({ article }: { article: Article | null 
       <main style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#FAFAFA" }}>
         <div style={{ textAlign: "center", padding: "60px 24px", background: "#fff", borderRadius: "24px", border: "1px dashed #CBD5E1", maxWidth: "90vw" }}>
           <span style={{ fontSize: "48px", display: "block", marginBottom: "16px" }}>🔍</span>
-          <h2 style={{ margin: "0 0 8px", color: "#0F172A", fontSize: "24px" }}>Artikel tidak ditemukan</h2>
-          <p style={{ color: "#64748B", margin: "0 0 24px" }}>Artikel yang Anda cari mungkin telah dihapus atau dipindahkan.</p>
+          <h2 style={{ margin: "0 0 8px", color: "#0F172A", fontSize: "24px" }}>{t("Artikel tidak ditemukan")}</h2>
+          <p style={{ color: "#64748B", margin: "0 0 24px" }}>{t("Artikel yang Anda cari mungkin telah dihapus atau dipindahkan.")}</p>
           <Link href="/berita" style={{ color: "var(--accent-orange-text)", textDecoration: "none", fontWeight: 700 }}>
-            ← Kembali ke Daftar Berita
+            {t("← Kembali ke Daftar Berita")}
           </Link>
         </div>
       </main>
@@ -119,10 +123,10 @@ export default function NewsDetailClient({ article }: { article: Article | null 
                 gap: "6px",
               }}
             >
-              ← Berita
+              {t("← Berita")}
             </Link>
             <span style={{ color: "#CBD5E1", margin: "0 8px" }}>/</span>
-            <span style={{ color: "#94A3B8", fontSize: "14px", fontWeight: 500 }}>{article.category}</span>
+            <span style={{ color: "#94A3B8", fontSize: "14px", fontWeight: 500 }}>{t(article.category)}</span>
           </nav>
 
           {/* Category Badge */}
@@ -142,11 +146,11 @@ export default function NewsDetailClient({ article }: { article: Article | null 
               marginBottom: "20px",
             }}
           >
-            {article.category}
+            {t(article.category)}
           </span>
 
           {/* Title */}
-          <h1
+          <h1 lang="id"
             style={{
               fontFamily: "var(--font-heading)",
               fontSize: mobileView ? "1.75rem" : "clamp(2rem, 5vw, 3.2rem)",
@@ -184,11 +188,11 @@ export default function NewsDetailClient({ article }: { article: Article | null 
             </div>
             <span style={{ color: "#CBD5E1", display: mobileView ? "none" : "inline" }}>|</span>
             {/* ✅ Tanggal diformat menggunakan formatIndonesianDate */}
-            <span>{formatIndonesianDate(article.date)}</span>
+            <span>{formatIndonesianDate(article.date,language)}</span>
             <span style={{ color: "#CBD5E1", display: mobileView ? "none" : "inline" }}>|</span>
-            <span>⏱ {readTime} menit</span>
+            <span>⏱ {readTime} {t("menit")}</span>
             <span style={{ color: "#CBD5E1", display: mobileView ? "none" : "inline" }}>|</span>
-            <span>📝 {wordCount.toLocaleString("id-ID")} kata</span>
+            <span>📝 {wordCount.toLocaleString(language === "en" ? "en-GB" : "id-ID")} {t("kata")}</span>
           </div>
         </div>
       </section>
@@ -237,7 +241,7 @@ export default function NewsDetailClient({ article }: { article: Article | null 
               {getCategoryEmoji(article.category)}
             </span>
             <span style={{ fontWeight: 700, fontSize: mobileView ? "1rem" : "1.3rem", letterSpacing: "0.05em", textTransform: "uppercase" }}>
-              {article.category}
+              {t(article.category)}
             </span>
           </div>
         )}
@@ -296,7 +300,7 @@ export default function NewsDetailClient({ article }: { article: Article | null 
           {/* Tags */}
           <div style={{ marginTop: "48px", paddingTop: "32px", borderTop: "1px solid #E2E8F0" }}>
             <h4 style={{ fontSize: "14px", fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px" }}>
-              Topik
+              {t("Topik")}
             </h4>
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               {["Berita", article.category, "UKM-F Riset", "UTM"].map((tag) => {
@@ -349,10 +353,10 @@ export default function NewsDetailClient({ article }: { article: Article | null 
               }}
             >
               <span style={{ fontSize: "13px", color: categoryAccent.text, fontWeight: 700 }}>
-                ⏱ {readTime} menit membaca
+                ⏱ {readTime} {t("menit membaca")}
               </span>
               <div style={{ fontSize: "12px", color: "#94A3B8", marginTop: "4px" }}>
-                {wordCount.toLocaleString("id-ID")} kata
+                {wordCount.toLocaleString(language === "en" ? "en-GB" : "id-ID")} {t("kata")}
               </div>
             </div>
 
@@ -392,10 +396,10 @@ export default function NewsDetailClient({ article }: { article: Article | null 
                 marginBottom: "12px",
               }}
             >
-              Bagikan
+              {t("Bagikan")}
             </h4>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <ActionButton onClick={copyLink} icon={copied ? <FaCheck style={{ color: "#16a34a" }} /> : <FaRegCopy />} label={copied ? "Tautan Disalin!" : "Salin Tautan"} brandColor="#475569" hoverAccent={categoryAccent} />
+              <ActionButton onClick={copyLink} icon={copied ? <FaCheck style={{ color: "#16a34a" }} /> : <FaRegCopy />} label={t(copied ? "Tautan Disalin!" : "Salin Tautan")} brandColor="#475569" hoverAccent={categoryAccent} />
               <ActionButton onClick={shareWhatsApp} icon={<FaWhatsapp style={{ color: "#25D366" }} />} label="WhatsApp" brandColor="#25D366" hoverAccent={categoryAccent} />
               <ActionButton onClick={shareTwitter} icon={<FaXTwitter style={{ color: "#000000" }} />} label="Twitter / X" brandColor="#000000" hoverAccent={categoryAccent} />
               <ActionButton onClick={shareFacebook} icon={<FaFacebookF style={{ color: "#1877F2" }} />} label="Facebook" brandColor="#1877F2" hoverAccent={categoryAccent} />
@@ -415,7 +419,7 @@ export default function NewsDetailClient({ article }: { article: Article | null 
               }}
             >
               <p style={{ fontSize: "13px", color: "#64748B", margin: "0 0 12px", lineHeight: "1.6" }}>
-                Jangan lewatkan update terbaru dari UKM-F Riset.
+                {t("Jangan lewatkan update terbaru dari UKM-F Riset.")}
               </p>
               <Link
                 href="/berita"
@@ -433,7 +437,7 @@ export default function NewsDetailClient({ article }: { article: Article | null 
                   transition: "all 0.2s ease",
                 }}
               >
-                Lihat Berita Lainnya
+                {t("Lihat Berita Lainnya")}
               </Link>
             </div>
           </div>
@@ -463,10 +467,10 @@ export default function NewsDetailClient({ article }: { article: Article | null 
         >
           <div>
             <span style={{ fontSize: "12px", fontWeight: 700, color: categoryAccent.text, textTransform: "uppercase", letterSpacing: "1px" }}>
-              Navigasi
+              {t("Navigasi")}
             </span>
             <h3 style={{ margin: "8px 0 0", fontSize: mobileView ? "16px" : "20px", fontWeight: 800, color: "#0F172A" }}>
-              Teruskan Membaca
+              {t("Teruskan Membaca")}
             </h3>
           </div>
           <Link
@@ -486,7 +490,7 @@ export default function NewsDetailClient({ article }: { article: Article | null 
               boxShadow: `0 8px 24px ${categoryAccent.bg}`,
             }}
           >
-            ← Kembali ke Daftar Berita
+            {t("← Kembali ke Daftar Berita")}
           </Link>
         </div>
       </footer>

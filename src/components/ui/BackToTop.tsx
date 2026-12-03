@@ -1,8 +1,12 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { useState, useEffect, useCallback } from "react";
 
 export default function BackToTop() {
+  const {t}=useLanguage();
+
   const [showButton, setShowButton] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -39,7 +43,7 @@ export default function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      aria-label="Kembali ke atas"
+      aria-label={t("Kembali ke atas")}
       style={{
         position: "fixed",
         bottom: isMobile ? "20px" : "32px",

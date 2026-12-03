@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { useMemo } from "react";
 import { useListNavigation } from "@/hooks/useListNavigation";
@@ -51,6 +53,8 @@ const getVisiblePages = (current: number, total: number): (number | string)[] =>
 
 /* ─────────── Component ─────────── */
 export default function BeritaClient({ initialNews,total,page,query,category }: { initialNews: NewsItem[];total:number;page:number;query:string;category:string }) {
+  const {t}=useLanguage();
+
  const {rawQuery,setRawQuery,pending,navigate}=useListNavigation('/berita',query,category);
  const searchQuery=query;
  const totalPages=Math.max(1,Math.ceil(total/ITEMS_PER_PAGE));
@@ -94,7 +98,7 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
             fontSize: 12, fontWeight: 800, letterSpacing: 2,
             border: "1px solid var(--accent-orange-border)",
           }}>
-            BERITA TERKINI
+            {t("BERITA TERKINI")}
           </span>
 
           <h1 style={{
@@ -102,21 +106,21 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
             fontSize: "clamp(36px,5vw,56px)",
             fontWeight: 800, color: "var(--color-dark-slate)", margin: 0,
           }}>
-            Kabar <span style={{
+            {t("Kabar")}{" "} <span style={{
               fontFamily: "var(--font-display)",
               fontStyle: "italic", color: "var(--accent-orange-text)",
-            }}>Terbaru</span>
+            }}>{t("Terbaru")}</span>
           </h1>
 
           {/* Search */}
           <div style={{ position: "relative", width: "100%", maxWidth: 420, marginTop: 8 }}>
             <label htmlFor="search-berita" style={{ position: "absolute", left: -9999 }}>
-              Cari berita
+              {t("Cari berita")}
             </label>
             <input
               id="search-berita"
               type="search" maxLength={120}
-              placeholder="Cari berita..."
+              placeholder={t("Cari berita...")}
               value={rawQuery}
               onChange={(e) => setRawQuery(e.target.value)}
               style={{
@@ -144,7 +148,7 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
             color: "var(--color-text-muted)", textDecoration: "none", fontWeight: 700,
           }}
         >
-          <ArrowLeft size={18} aria-hidden="true" /> Kembali ke Beranda
+          <ArrowLeft size={18} aria-hidden="true" /> {t("Kembali ke Beranda")}
         </Link>
 
         {currentNews.length > 0 ? (
@@ -168,7 +172,7 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
             {/* Pagination */}
             {totalPages > 1 && (
               <nav
-                aria-label="Navigasi halaman"
+                aria-label={t("Navigasi halaman")}
                 style={{
                   display: "flex", justifyContent: "center",
                   alignItems: "center", gap: 12, marginTop: 60, flexWrap: "wrap",
@@ -177,7 +181,7 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
                 <button
                   onClick={goToPrev}
                   disabled={currentPageSafe === 1}
-                  aria-label="Halaman sebelumnya"
+                  aria-label={t("Halaman sebelumnya")}
                   style={{
                     width: 44, height: 44, borderRadius: "50%",
                     border: "1px solid #E2E8F0",
@@ -199,7 +203,7 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
                     <button
                       key={page}
                       onClick={() => goToPage(page as number)}
-                      aria-label={`Halaman ${page}`}
+                      aria-label={`${t("Halaman")} ${page}`}
                       aria-current={currentPageSafe === page ? "page" : undefined}
                       style={{
                         width: 44, height: 44, borderRadius: "50%",
@@ -218,7 +222,7 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
                 <button
                   onClick={goToNext}
                   disabled={currentPageSafe === totalPages}
-                  aria-label="Halaman berikutnya"
+                  aria-label={t("Halaman berikutnya")}
                   style={{
                     width: 44, height: 44, borderRadius: "50%",
                     border: "1px solid #E2E8F0",
@@ -240,12 +244,12 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
             background: "#fff", borderRadius: 24, border: "1px dashed #CBD5E1",
           }}>
             <h3 style={{ marginBottom: 10, color: "#0F172A" }}>
-              Tidak ada berita ditemukan
+              {t("Tidak ada berita ditemukan")}
             </h3>
             <p style={{ color: "#64748B", margin: 0 }}>
               {searchQuery
-                ? `Tidak ada hasil untuk "${searchQuery}". Coba gunakan kata kunci lain.`
-                : "Belum ada berita yang tersedia."}
+                ? `${t("Tidak ada hasil untuk")} "${searchQuery}". ${t("Coba gunakan kata kunci lain.")}`
+                : t("Belum ada berita yang tersedia.")}
             </p>
           </div>
         )}
@@ -267,12 +271,12 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
               fontWeight: 800, color: "var(--color-dark-slate)",
               fontFamily: "var(--font-heading)",
             }}>
-              Total Berita
+              {t("Total Berita")}
             </h3>
             <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: 15 }}>
-              Menampilkan <strong>{currentNews.length}</strong> dari{" "}
-              <strong>{total}</strong> berita
-              {searchQuery && ` (pencarian: "${searchQuery}")`}
+              {t("Menampilkan")}{" "} <strong>{currentNews.length}</strong> {t("dari")}{" "}
+              <strong>{total}</strong> {t("berita")}
+              {searchQuery && ` (${t("pencarian")}: "${searchQuery}")`}
             </p>
           </div>
 
@@ -281,14 +285,14 @@ export default function BeritaClient({ initialNews,total,page,query,category }: 
               padding: "12px 20px", background: "var(--accent-orange-bg)",
               color: "var(--accent-orange-text)", borderRadius: 999, fontWeight: 700,
             }}>
-              Halaman {currentPageSafe} / {totalPages}
+              {t("Halaman")}{" "} {currentPageSafe} / {totalPages}
             </div>
             <div style={{
               padding: "12px 20px", background: "#F8FAFC",
               border: "1px solid #E2E8F0", borderRadius: 999,
               fontWeight: 700, color: "#334155",
             }}>
-              {initialNews.length} Artikel
+              {initialNews.length} {t("Artikel")}
             </div>
           </div>
         </div>

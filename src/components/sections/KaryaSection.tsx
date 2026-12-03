@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -6,6 +8,8 @@ import { listUrl } from '@/lib/list-utils.mjs';
 import styles from './KaryaSection.module.css';
 
 export default function KaryaSection() {
+  const {t}=useLanguage();
+
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -93,7 +97,7 @@ export default function KaryaSection() {
               ...getAnimatedStyle('0s')
             }}
           >
-            HASIL KARYA →
+            {t("HASIL KARYA →")}
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'flex-start' }}>
             
@@ -108,8 +112,8 @@ export default function KaryaSection() {
                 ...getAnimatedStyle('0.15s')
               }}
             >
-              Dari Rasa Penasaran <br />
-              <span style={{ color: 'var(--color-brand-orange)' }}>Jadi Karya</span>
+              {t("Dari Rasa Penasaran")}{" "} <br />
+              <span style={{ color: 'var(--color-brand-orange)' }}>{t("Jadi Karya")}</span>
             </h2>
             
             <div 
@@ -119,10 +123,10 @@ export default function KaryaSection() {
               }}
             >
               <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '0 0 16px 0' }}>
-                Setiap artikel, esai, penelitian, cerpen, sampai puisi adalah perjalanan panjang dari rasa penasaran menuju sebuah karya.
+                {t("Setiap artikel, esai, penelitian, cerpen, sampai puisi adalah perjalanan panjang dari rasa penasaran menuju sebuah karya.")}
               </p>
               <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '0 0 24px 0' }}>
-                Buat kami, karya bukan cuma untuk dibaca. Karya juga bisa membuka diskusi, menghadirkan perspektif baru, dan menginspirasi perubahan.
+                {t("Buat kami, karya bukan cuma untuk dibaca. Karya juga bisa membuka diskusi, menghadirkan perspektif baru, dan menginspirasi perubahan.")}
               </p>
 
               {/* Button Tambahan Menuju Halaman Semua Karya */}
@@ -147,7 +151,7 @@ export default function KaryaSection() {
                 e.currentTarget.style.transform = 'translateY(0)'; 
               }}
               >
-                Lihat Semua Karya →
+                {t("Lihat Semua Karya →")}
               </Link>
             </div>
           </div>
@@ -164,7 +168,7 @@ export default function KaryaSection() {
               <Link
                 href={listUrl("/karya", "", 1, item.category)}
                 className={styles.categoryCard}
-                aria-label={`Lihat karya kategori ${item.tipe}`}
+                aria-label={`Lihat karya kategori ${t(item.tipe)}`}
                 key={item.category}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
@@ -203,7 +207,7 @@ export default function KaryaSection() {
                   {/* Judul + tombol panah bulat */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
                     <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>
-                      {item.tipe}
+                      {t(item.tipe)}
                     </h3>
                     <span aria-hidden="true" className={styles.arrow} style={{
                       width: '32px',
@@ -225,7 +229,7 @@ export default function KaryaSection() {
                   </div>
 
                   <p style={{ fontSize: '14.5px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                    {item.desc}
+                    {t(item.desc)}
                   </p>
                 </div>
               </Link>

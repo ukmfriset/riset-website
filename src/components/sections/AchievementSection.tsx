@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { getAccentColor } from "@/lib/accent-cycle";
@@ -29,6 +31,8 @@ const STATIC_ACHIEVEMENTS: PrestasiItem[] = [
 ];
 
 export default function AchievementSection({ prestasiList = [] }: { prestasiList?: PrestasiItem[] }) {
+  const {t}=useLanguage();
+
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -95,7 +99,7 @@ export default function AchievementSection({ prestasiList = [] }: { prestasiList
               ...getAnimatedStyle('0s')
             }}
           >
-            Bukti Nyata →
+            {t("Bukti Nyata →")}
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'flex-start' }}>
 
@@ -113,8 +117,8 @@ export default function AchievementSection({ prestasiList = [] }: { prestasiList
                 ...getAnimatedStyle('0.15s')
               }}
             >
-              Setiap Prestasi Punya <br />
-              <span style={{ fontFamily: 'var(--font-display)', color: 'var(--color-brand-orange)' }}>Cerita di Baliknya</span>
+              {t("Setiap Prestasi Punya")}{" "} <br />
+              <span style={{ fontFamily: 'var(--font-display)', color: 'var(--color-brand-orange)' }}>{t("Cerita di Baliknya")}</span>
             </h2>
             <div 
               style={{ 
@@ -126,11 +130,11 @@ export default function AchievementSection({ prestasiList = [] }: { prestasiList
               }}
             >
                <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                 Kompetisi mungkin punya garis finish.
+                 {t("Kompetisi mungkin punya garis finish.")}
                </p>
 
                <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                 Tapi semangat untuk terus belajar, berkarya, and memberi manfaat — itu nggak pernah berhenti.
+                 {t("Tapi semangat untuk terus belajar, berkarya, and memberi manfaat — itu nggak pernah berhenti.")}
                </p>
 
                <Link href="/prestasi" style={{
@@ -156,7 +160,7 @@ export default function AchievementSection({ prestasiList = [] }: { prestasiList
                  e.currentTarget.style.transform = 'translateY(0)'; 
                }}
                >
-                 Lihat Hall of Fame →
+                 {t("Lihat Hall of Fame →")}
                </Link>
             </div>
           </div>
@@ -214,7 +218,7 @@ export default function AchievementSection({ prestasiList = [] }: { prestasiList
                     fontWeight: 800,
                     zIndex: 1,
                   }}>
-                    {item.badge}
+                    {t(item.badge)}
                   </span>
 
                   <div style={{

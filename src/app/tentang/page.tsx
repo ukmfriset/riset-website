@@ -1,7 +1,8 @@
+import {getLanguage} from "@/lib/i18n/server";
 import { client } from '@/sanity/client';
 import TentangKamiClient from '@/components/TentangKamiClient';
 
-export const metadata = {
+const metadata = {
   alternates: { canonical: "/tentang" },
   title: 'Tentang Kami | UKM-F Riset',
   description: 'Kenali lebih dekat sejarah, filosofi logo, visi misi, dan daftar Ketua Umum UKM-F Riset.',
@@ -23,3 +24,4 @@ export default async function TentangKamiPage() {
 
   return <TentangKamiClient sanityKetua={sanityKetua} />;
 }
+export async function generateMetadata(){return (await getLanguage()) === "en" ? {...metadata,title:"About Us | UKM-F Riset",description:"Learn about the history, logo, vision, mission and chairpersons of UKM-F Riset."} : metadata;}

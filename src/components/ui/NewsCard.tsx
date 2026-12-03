@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 import {useHighlights} from "@/components/layout/HighlightProvider";
 import {formatIndonesianDate} from "@/lib/date-formatter";
 import {extractTextFromBlocks} from "@/lib/article";
@@ -46,6 +48,8 @@ function getCategoryEmoji(category: string, work: boolean): string {
 
 
 export default function NewsCard({ item, delay, isVisible, index, variant = "news" }: NewsCardProps) {
+  const {t,language}=useLanguage();
+
   const {recentLinks}=useHighlights();
   const isNew=recentLinks.has(item.link);
   const [hovered, setHovered] = useState(false);
@@ -114,18 +118,18 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
 
         <div style={{ position: 'absolute', top: '14px', left: '14px', right: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 1 }}>
           <span style={{ fontFamily: 'var(--font-heading)', fontSize: '11px', fontWeight: 800, color: categoryAccent.text, backgroundColor: '#ffffff', padding: '6px 14px', borderRadius: '50px', boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}>
-            {item.category}
+            {t(item.category)}
           </span>
           <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 700, color: 'var(--color-text-muted)', backgroundColor: '#ffffff', padding: '6px 12px', borderRadius: '50px', boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}>
-            {formatIndonesianDate(item.date)}
+            {formatIndonesianDate(item.date,language)}
           </span>
         </div>
-        {isNew && <span style={{position:"absolute",bottom:14,left:14,zIndex:1,background:cardAccent.bg,color:cardAccent.text,border:`1px solid ${cardAccent.border}`,borderRadius:50,padding:"5px 12px",fontSize:11,fontWeight:800,fontFamily:"var(--font-heading)",boxShadow:"0 2px 8px rgba(0,0,0,.12)"}}>BARU</span>}
+        {isNew && <span style={{position:"absolute",bottom:14,left:14,zIndex:1,background:cardAccent.bg,color:cardAccent.text,border:`1px solid ${cardAccent.border}`,borderRadius:50,padding:"5px 12px",fontSize:11,fontWeight:800,fontFamily:"var(--font-heading)",boxShadow:"0 2px 8px rgba(0,0,0,.12)"}}>{t("BARU")}</span>}
       </div>
 
       <div style={{ padding: '24px 16px 16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', marginBottom: '12px' }}>
-          <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0, lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          <h3 lang="id" style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0, lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {item.title}
           </h3>
           <span style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: isHovered ? cardAccent.bg : '#F1F5F9', color: isHovered ? cardAccent.text : '#94A3B8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', fontWeight: 700, flexShrink: 0, transform: isHovered ? 'rotate(45deg)' : 'rotate(0deg)', transition: 'background-color 0.3s ease, color 0.3s ease, transform 0.3s ease' }}>
@@ -135,7 +139,7 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
         
         {/* Cuplikan kalimat pertama / excerpt berita (Otomatis muncul dari content jika excerpt kosong) */}
         {displayExcerpt && (
-          <p style={{ 
+          <p lang="id" style={{ 
             fontFamily: 'var(--font-body)', 
             fontSize: '13.5px', 
             color: 'var(--color-text-muted)', 
@@ -154,9 +158,9 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
         {/* Bagian Penulis yang diratakan sejajar di bawah dengan marginTop: auto */}
         <div style={{ marginTop: 'auto', paddingTop: '16px', borderTop: '1px solid #F1F5F9', ...(variant === 'home' ? {display: 'flex', flexDirection: 'column', gap: '2px'} as const : {}) }}>
           <span style={{ fontFamily: 'var(--font-body)', fontSize: '12.5px', fontWeight: 700, color: 'var(--color-dark-slate)' }}>
-            {item.author || (variant === "home" ? "Tim Infokom" : "Anonim")}
+            {item.author || t(variant === "home" ? "Tim Infokom" : "Anonim")}
           </span>
-          {variant === 'home' && <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 500, color: 'var(--color-text-muted)' }}>{item.role || 'Media & Publikasi'}</span>}
+          {variant === 'home' && <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 500, color: 'var(--color-text-muted)' }}>{t(item.role || 'Media & Publikasi')}</span>}
         </div>
       </div>
     </Link>

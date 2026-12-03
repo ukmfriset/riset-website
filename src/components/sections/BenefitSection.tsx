@@ -1,9 +1,13 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { useState, useEffect, useRef } from 'react';
 import { getAccentColor } from "@/lib/accent-cycle";
 
 export default function BenefitSection() {
+  const {t}=useLanguage();
+
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -70,7 +74,7 @@ export default function BenefitSection() {
               ...getAnimatedStyle('0s')
             }}
           >
-            KENAPA HARUS GABUNG? →
+            {t("KENAPA HARUS GABUNG? →")}
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'flex-start' }}>
             <h2 
@@ -84,8 +88,8 @@ export default function BenefitSection() {
                 ...getAnimatedStyle('0.15s')
               }}
             >
-              Lebih dari Sekadar<br />
-              <span style={{ color: 'var(--color-brand-orange)' }}>Nambah CV</span>
+              {t("Lebih dari Sekadar")}<br />
+              <span style={{ color: 'var(--color-brand-orange)' }}>{t("Nambah CV")}</span>
             </h2>
             <div 
               style={{ 
@@ -94,10 +98,10 @@ export default function BenefitSection() {
               }}
             >
               <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '0 0 16px 0' }}>
-                Bukan cuma nambah satu organisasi lagi di CV kamu. Di sini, kamu bakal nemuin circle yang sama-sama penasaran, saling dorong buat belajar, dan berani nyoba hal baru — termasuk berani gagal.
+                {t("Bukan cuma nambah satu organisasi lagi di CV kamu. Di sini, kamu bakal nemuin circle yang sama-sama penasaran, saling dorong buat belajar, dan berani nyoba hal baru — termasuk berani gagal.")}
               </p>
               <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '0' }}>
-                Dari yang awalnya bingung mau mulai dari mana, sampai akhirnya berani nulis, riset, dan ngomong di depan banyak orang — semua proses itu kamu lewatin bareng orang-orang yang genuinely peduli sama perkembanganmu.
+                {t("Dari yang awalnya bingung mau mulai dari mana, sampai akhirnya berani nulis, riset, dan ngomong di depan banyak orang — semua proses itu kamu lewatin bareng orang-orang yang genuinely peduli sama perkembanganmu.")}
               </p>
             </div>
           </div>
@@ -170,7 +174,7 @@ export default function BenefitSection() {
                   {/* Judul + tombol panah bulat */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
                     <h3 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>
-                      {item.title}
+                      {t(item.title)}
                     </h3>
                     <span style={{
                       width: '32px',
@@ -192,7 +196,7 @@ export default function BenefitSection() {
                   </div>
 
                   <p style={{ fontSize: '15px', lineHeight: '1.7', color: 'var(--color-text-muted)', margin: 0 }}>
-                    {item.desc}
+                    {t(item.desc)}
                   </p>
                 </div>
               </div>

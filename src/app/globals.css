@@ -1,7 +1,7 @@
 /* ============================================
-1. GOOGLE FONTS — IBM Plex Sans
+1. GOOGLE FONTS — Noto Sans
 ============================================ */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 /* ============================================
 2. TAILWIND DIRECTIVES
@@ -16,10 +16,10 @@
 @layer base {
   :root {
     /* Font Variables */
-    --font-heading: 'IBM Plex Sans', sans-serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --font-display: 'IBM Plex Sans', sans-serif;
-    --font-ui: 'IBM Plex Sans', sans-serif;
+    --font-heading: 'Noto Sans', sans-serif;
+    --font-body: 'Noto Sans', sans-serif;
+    --font-display: 'Noto Sans', sans-serif;
+    --font-ui: 'Noto Sans', sans-serif;
 
     /* Brand & Struktur Utama */
     --color-brand-orange: #FF6600;
@@ -52,7 +52,7 @@
 
   /* === Font Global === */
   html {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Noto Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -61,7 +61,7 @@
   }
 
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Noto Sans', sans-serif;
     font-weight: 500;
     color: var(--color-text-muted);
     background-color: #ffffff;
@@ -80,7 +80,7 @@
   h4,
   h5,
   h6 {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Noto Sans', sans-serif;
     font-weight: 700;
     color: var(--color-dark-slate);
     letter-spacing: -0.02em;
@@ -116,7 +116,10 @@
   }
 
   /* === Button Reset === */
-  button {
+  button,
+  input,
+  select,
+  textarea {
     font-family: inherit;
   }
 }

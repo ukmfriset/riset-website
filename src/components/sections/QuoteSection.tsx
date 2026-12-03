@@ -1,9 +1,13 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import Link from 'next/link';
 import React, { useState, useEffect, useRef } from 'react';
 
 export default function QuoteSection(): React.JSX.Element {
+  const {t}=useLanguage();
+
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -88,7 +92,7 @@ export default function QuoteSection(): React.JSX.Element {
             position: 'absolute',
             top: '12px',
             left: '24px',
-            fontFamily: 'Georgia, serif',
+            fontFamily: 'var(--font-display)',
             fontSize: 'clamp(70px, 10vw, 110px)',
             lineHeight: 1,
             color: 'var(--color-brand-orange)',
@@ -113,7 +117,7 @@ export default function QuoteSection(): React.JSX.Element {
             border: '1px solid var(--accent-orange-border)',
             ...getAnimatedStyle('0.05s'),
           }}>
-            Filosofi Kami
+            {t("Filosofi Kami")}
           </span>
 
           {/* Teks Quote Utama (Sesuai Asal) */}
@@ -130,15 +134,14 @@ export default function QuoteSection(): React.JSX.Element {
             overflowWrap: 'break-word',
             ...getAnimatedStyle('0.15s'),
           }}>
-            Untuk menjalani kehidupan yang kreatif, kita harus kehilangan rasa takut untuk berbuat salah.
-            Keingintahuan adalah kunci kreativitas.{' '}
+            {t("Untuk menjalani kehidupan yang kreatif, kita harus kehilangan rasa takut untuk berbuat salah. Keingintahuan adalah kunci kreativitas.")}{' '}
             <span style={{
               color: 'var(--color-brand-orange)',
               fontStyle: 'normal',
               fontWeight: 700
             }}>
-              Tetaplah kreatif, teruslah aktif.
-            </span> Hidup indah dengan berkarya.
+              {t("Tetaplah kreatif, teruslah aktif.")}
+            </span> {t("Hidup indah dengan berkarya.")}
           </h2>
 
           {/* Garis Pemisah */}
@@ -173,7 +176,7 @@ export default function QuoteSection(): React.JSX.Element {
                 transition: 'transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease',
               }}
             >
-              Lihat Karya Kami
+              {t("Lihat Karya Kami")}
             </Link>
           </div>
         </div>

@@ -1,8 +1,12 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { useState, useEffect, useRef } from 'react';
 
 export default function ColorStorySection() {
+  const {t}=useLanguage();
+
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -111,7 +115,7 @@ export default function ColorStorySection() {
               ...getAnimatedStyle('0s')
             }}
           >
-            Filosofi Identitas
+            {t("Filosofi Identitas")}
           </span>
           <h2 
             style={{ 
@@ -124,7 +128,7 @@ export default function ColorStorySection() {
               ...getAnimatedStyle('0.15s')
             }}
           >
-            Setiap Warna <span style={{ color: 'var(--color-brand-orange)', fontFamily: 'var(--font-display)' }}>Punya Makna</span>
+            {t("Setiap Warna")}{" "} <span style={{ color: 'var(--color-brand-orange)', fontFamily: 'var(--font-display)' }}>{t("Punya Makna")}</span>
           </h2>
           <p 
             style={{ 
@@ -137,7 +141,7 @@ export default function ColorStorySection() {
               ...getAnimatedStyle('0.3s')
             }}
           >
-            Setiap warna mewakili identitas program studi di FISIB. Bersama, keberagaman itu menjadi kekuatan yang menyatukan #SemangatBerkarya.
+            {t("Setiap warna mewakili identitas program studi di FISIB. Bersama, keberagaman itu menjadi kekuatan yang menyatukan #SemangatBerkarya.")}
           </p>
         </div>
 
@@ -202,13 +206,13 @@ export default function ColorStorySection() {
                 {/* Teks Penjelasan */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <h3 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>
-                    {item.name}
+                    {t(item.name)}
                   </h3>
                   <span style={{ fontSize: '12px', fontWeight: 700, color: item.hex, textTransform: 'uppercase', letterSpacing: '1px' }}>
-                    Warna {item.color}
+                    {t("Warna")}{" "} {t(item.color)}
                   </span>
                   <p style={{ fontSize: '14.5px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '8px 0 0', wordWrap: 'break-word' }}>
-                    {item.desc}
+                    {t(item.desc)}
                   </p>
                 </div>
               </div>

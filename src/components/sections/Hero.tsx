@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import Link from "next/link";
 import Image from "next/image";
@@ -12,6 +14,8 @@ const images = [
 ];
 
 export default function Hero() {
+  const {t}=useLanguage();
+
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const [paused, setPaused] = useState(false);
@@ -144,7 +148,7 @@ export default function Hero() {
             animationDelay: '0.1s',
           }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-brand-orange)' }} />
-            Budaya Belajar, Berpikir, dan Berkarya
+            {t("Budaya Belajar, Berpikir, dan Berkarya")}
           </div>
 
           {/* Heading */}
@@ -176,7 +180,7 @@ export default function Hero() {
                   color: '#FFFFFF',
                 }}
               >
-                Tumbuhkan
+                {t("Tumbuhkan")}
               </span>
 
               <span
@@ -196,7 +200,7 @@ export default function Hero() {
                   color: '#FFFFFF',
                 }}
               >
-                Berikan Dampak Nyata
+                {t("Berikan Dampak Nyata")}
               </span>
             </h1>
           </div>
@@ -212,12 +216,12 @@ export default function Hero() {
             wordWrap: 'break-word',
             animationDelay: '0.35s',
           }}>
-            Wadah mahasiswa untuk belajar riset, menulis, dan berkarya bersama.
+            {t("Wadah mahasiswa untuk belajar riset, menulis, dan berkarya bersama.")}
           </p>
 
           <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12}}>
-            <Link href="/tentang" className="hero-cta hero-cta-primary" style={{color:"#FFFFFF"}}>Kenali UKM-F RISET <span aria-hidden="true">→</span></Link>
-            <Link href="/karya" className="hero-cta hero-cta-secondary">Jelajahi Karya <span aria-hidden="true">↗</span></Link>
+            <Link href="/tentang" className="hero-cta hero-cta-primary" style={{color:"#FFFFFF"}}>{t("Kenali UKM-F RISET")}{" "} <span aria-hidden="true">→</span></Link>
+            <Link href="/karya" className="hero-cta hero-cta-secondary">{t("Jelajahi Karya")}{" "} <span aria-hidden="true">↗</span></Link>
           </div>
           {/* Indikator Scroll Bawah */}
           <div className="animate-stagger" style={{
@@ -237,7 +241,7 @@ export default function Hero() {
               textTransform: 'uppercase',
               opacity: 0.8 
             }}>
-              Scroll Untuk Eksplorasi
+              {t("Scroll Untuk Eksplorasi")}
             </span>
             <div className="hero-scroll-line" style={{
               width: '2px',
@@ -250,7 +254,7 @@ export default function Hero() {
           </div>
 
         </div>
-        {!reduced && <button type="button" className="hero-control" onClick={() => setPaused(p => !p)} aria-label="Jeda slideshow" aria-pressed={paused} title={paused ? 'Lanjutkan slideshow' : 'Jeda slideshow'}>
+        {!reduced && <button type="button" className="hero-control" onClick={() => setPaused(p => !p)} aria-label={t("Jeda slideshow")} aria-pressed={paused} title={t(paused ? 'Lanjutkan slideshow' : 'Jeda slideshow')}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paused ? <path d="M8 5v14l12-7z"/> : <><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="13" y="5" width="4" height="14" rx="1"/></>}</svg>
         </button>}
       </section>

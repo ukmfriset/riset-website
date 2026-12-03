@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 import {extractTextFromBlocks} from "@/lib/article";
 import { PortableText } from "@portabletext/react";
 import type { ComponentProps } from "react";
@@ -12,6 +14,8 @@ const components: PortableTextComponents = {
   },
 };
 export default function ArticleContent({ content }: { content: ComponentProps<typeof PortableText>["value"] & unknown[] }) {
+  const {t}=useLanguage();
+
   const blocks = Array.isArray(content) ? content : [];
   const headings = blocks.flatMap((b: unknown) => {
     if (!b || typeof b !== "object" || !("_type" in b) || b._type !== "block" ||
@@ -20,7 +24,7 @@ export default function ArticleContent({ content }: { content: ComponentProps<ty
     return [{ key: b._key, text: extractTextFromBlocks([b]) }];
   }).filter(b => b.text.trim());
   return <>
-    {headings.length >= 3 && <nav aria-label="Daftar isi artikel" style={{padding: 20, border: "1px solid #E2E8F0", borderRadius: 16, marginBottom: 24}}><strong>Daftar Isi</strong><ul>{headings.map(h => <li key={h.key}><a href={`#${headingId(h.key)}`}>{h.text}</a></li>)}</ul></nav>}
-    <PortableText value={blocks} components={components} />
+    {headings.length >= 3 && <nav aria-label={t("Daftar isi artikel")} style={{padding: 20, border: "1px solid #E2E8F0", borderRadius: 16, marginBottom: 24}}><strong>{t("Daftar Isi")}</strong><ul>{headings.map(h => <li key={h.key}><a href={`#${headingId(h.key)}`}>{h.text}</a></li>)}</ul></nav>}
+    <div lang="id"><PortableText value={blocks} components={components} /></div>
   </>;
 }

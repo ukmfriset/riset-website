@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 import Image from "next/image";
 
 import Link from 'next/link';
@@ -16,6 +18,8 @@ import {
 } from "react-icons/fa6";
 
 export default function Footer({settings}: {settings?: import("@/lib/settings").SiteSettings}) {
+  const {t}=useLanguage();
+
   const socialMedias = [
     { name: "Instagram", icon: <FaInstagram />, link: settings?.instagram || "https://www.instagram.com/ukmfriset" },
     { name: "X", icon: <FaXTwitter />, link: "https://www.x.com/ukmfriset" },
@@ -101,7 +105,7 @@ export default function Footer({settings}: {settings?: import("@/lib/settings").
                 margin: '0',
                 maxWidth: '300px'
               }}>
-                Fakultas Ilmu Sosial dan Ilmu Budaya Universitas Trunojoyo Madura
+                {t("Fakultas Ilmu Sosial dan Ilmu Budaya Universitas Trunojoyo Madura")}
               </p>
             </div>
           </div>
@@ -120,7 +124,7 @@ export default function Footer({settings}: {settings?: import("@/lib/settings").
               MAIN EVENT
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', fontFamily: 'var(--font-body)' }}>
-              <Link href="/cari" style={{color:"var(--color-text-light)",textDecoration:"none"}}>Cari berita &amp; karya</Link>
+              <Link href="/cari" style={{color:"var(--color-text-light)",textDecoration:"none"}}>{t("Cari berita & karya")}</Link>
               {mainEvents.map((event, idx) => (
                 <Link 
                   key={idx} 
@@ -150,7 +154,7 @@ export default function Footer({settings}: {settings?: import("@/lib/settings").
               letterSpacing: '1px',
               margin: '0'
             }}>
-              INFO & KONTAK
+              {t("INFO & KONTAK")}
             </h4>
 
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -200,7 +204,7 @@ export default function Footer({settings}: {settings?: import("@/lib/settings").
               marginTop: '4px',
               wordWrap: 'break-word'
             }}>
-              {settings?.address || <>Fakultas Ilmu Sosial dan Ilmu Budaya<br />Universitas Trunojoyo Madura<br />Jl. Raya Telang PO BOX 2 Kamal, Bangkalan</>}
+              {settings?.address || <>{t("Fakultas Ilmu Sosial dan Ilmu Budaya")}<br />Universitas Trunojoyo Madura<br />Jl. Raya Telang PO BOX 2 Kamal, Bangkalan</>}
             </p>
           </div>
 
@@ -215,7 +219,7 @@ export default function Footer({settings}: {settings?: import("@/lib/settings").
               letterSpacing: '1px',
               margin: '0'
             }}>
-              IKUTI KAMI
+              {t("IKUTI KAMI")}
             </h4>
 
             {/* ✅ GRID 2 BARIS x 3 KOLOM */}
@@ -277,7 +281,7 @@ export default function Footer({settings}: {settings?: import("@/lib/settings").
             </div>
           </div>
           <div className={styles.right}>
-            <div>Departemen Informasi dan Komunikasi × Departemen Public Relation</div>
+            <div>{t("Departemen Informasi dan Komunikasi × Departemen Public Relation")}</div>
             <div className={styles.organization}>UKMF RISET FISIB UTM</div>
           </div>
         </div>

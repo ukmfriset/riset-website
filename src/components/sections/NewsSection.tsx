@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 import NewsCard from "@/components/ui/NewsCard";
 
 import Link from 'next/link';
@@ -25,6 +27,8 @@ export interface NewsItem {
 
 
 export default function NewsSection({ newsList }: { newsList: NewsItem[] }) {
+  const {t}=useLanguage();
+
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -87,7 +91,7 @@ export default function NewsSection({ newsList }: { newsList: NewsItem[] }) {
               ...getAnimatedStyle('0s')
             }}
           >
-            Berita Acara →
+            {t("Berita Acara →")}
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'flex-start' }}>
             <h2
@@ -103,8 +107,8 @@ export default function NewsSection({ newsList }: { newsList: NewsItem[] }) {
                 ...getAnimatedStyle('0.15s')
               }}
             >
-              Catatan <br />
-              <span style={{ fontFamily: 'var(--font-display)', color: 'var(--color-brand-orange)' }}>Perjalanan Kami</span>
+              {t("Catatan")}{" "} <br />
+              <span style={{ fontFamily: 'var(--font-display)', color: 'var(--color-brand-orange)' }}>{t("Perjalanan Kami")}</span>
             </h2>
             <div
               style={{
@@ -116,10 +120,10 @@ export default function NewsSection({ newsList }: { newsList: NewsItem[] }) {
               }}
             >
                <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                 Setiap kegiatan adalah bagian dari perjalanan belajar anggota UKM-F RISET.
+                 {t("Setiap kegiatan adalah bagian dari perjalanan belajar anggota UKM-F RISET.")}
                </p>
                <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                 Dari pelatihan, seminar, penelitian, sampai kompetisi — semuanya jadi ruang untuk kita bertumbuh bareng.
+                 {t("Dari pelatihan, seminar, penelitian, sampai kompetisi — semuanya jadi ruang untuk kita bertumbuh bareng.")}
                </p>
 
                <Link href="/berita" style={{
@@ -145,7 +149,7 @@ export default function NewsSection({ newsList }: { newsList: NewsItem[] }) {
                  e.currentTarget.style.transform = 'translateY(0)';
                }}
                >
-                 Lihat Semua Berita →
+                 {t("Lihat Semua Berita →")}
                </Link>
             </div>
           </div>

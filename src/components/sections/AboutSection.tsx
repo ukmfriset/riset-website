@@ -1,9 +1,13 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
 export default function AboutSection() {
+  const {t}=useLanguage();
+
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -87,8 +91,8 @@ export default function AboutSection() {
                 ...getAnimatedStyle('0.15s') // Delay tipis setelah badge
               }}
             >
-              Berkarya Itu Bukan Soal <br/>
-              <span style={{ color: 'var(--color-brand-orange)' }}>Siapa yang Paling Jago</span>
+              {t("Berkarya Itu Bukan Soal")}{" "} <br/>
+              <span style={{ color: 'var(--color-brand-orange)' }}>{t("Siapa yang Paling Jago")}</span>
             </h2>
             
             <div 
@@ -98,13 +102,13 @@ export default function AboutSection() {
               }}
             >
               <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '0 0 16px 0' }}>
-                Ini soal siapa yang mau terus belajar.
+                {t("Ini soal siapa yang mau terus belajar.")}
               </p>
               <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '0 0 16px 0' }}>
-                Di UKM-F RISET, kami percaya setiap mahasiswa punya potensi untuk berkembang — asal dikasih ruang untuk berdiskusi, coba-coba, riset, menulis, dan berkolaborasi.
+                {t("Di UKM-F RISET, kami percaya setiap mahasiswa punya potensi untuk berkembang — asal dikasih ruang untuk berdiskusi, coba-coba, riset, menulis, dan berkolaborasi.")}
               </p>
               <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '0 0 24px 0' }}>
-                Lewat budaya #SemangatBerkarya, kami bangun komunitas yang saling dukung, biar karya yang lahir makin relevan, bermanfaat, dan berdampak.
+                {t("Lewat budaya #SemangatBerkarya, kami bangun komunitas yang saling dukung, biar karya yang lahir makin relevan, bermanfaat, dan berdampak.")}
               </p>
               
               {/* Button Tambahan Menuju Halaman Tentang Kami */}
@@ -129,7 +133,7 @@ export default function AboutSection() {
                 e.currentTarget.style.transform = 'translateY(0)'; 
               }}
               >
-                Kenali Kami Lebih Dekat →
+                {t("Kenali Kami Lebih Dekat →")}
               </Link>
             </div>
           </div>
@@ -144,10 +148,10 @@ export default function AboutSection() {
           }}
         >
           <h3 style={{ fontSize: '28px', fontWeight: 800, color: 'var(--color-dark-slate)', marginBottom: '12px' }}>
-            SemangatBerkarya Tumbuh dari Nilai-Nilai Ini.
+            {t("SemangatBerkarya Tumbuh dari Nilai-Nilai Ini.")}
           </h3>
           <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', maxWidth: '700px', margin: '0 auto' }}>
-            Adaptif, Dedikatif, Inklusif, Kreatif — kalau disingkat, jadinya ADIK. Karena di UKM-F RISET, kita emang saling jagain kayak keluarga.
+            {t("Adaptif, Dedikatif, Inklusif, Kreatif — kalau disingkat, jadinya ADIK. Karena di UKM-F RISET, kita emang saling jagain kayak keluarga.")}
           </p>
         </div>
 
@@ -197,7 +201,7 @@ export default function AboutSection() {
                   {/* Judul + tombol panah bulat */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
                     <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>
-                      {item.title}
+                      {t(item.title)}
                     </h3>
                     <span style={{
                       width: '32px',
@@ -219,7 +223,7 @@ export default function AboutSection() {
                   </div>
 
                   <p style={{ fontSize: '14.5px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                    {item.desc}
+                    {t(item.desc)}
                   </p>
                 </div>
               </div>

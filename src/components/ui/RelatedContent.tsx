@@ -1,3 +1,5 @@
+
+import {T} from "@/components/layout/LanguageProvider";
 import type { ContentCard } from '@/sanity/lib/content';
 import NewsCard from './NewsCard';
 import KaryaCard from './KaryaCard';
@@ -7,8 +9,8 @@ export default function RelatedContent({ items }: { items: ContentCard[] }) {
   if (!items.length) return null;
   return (
     <section aria-labelledby="related-heading" className={styles.related}>
-      <p className={styles.eyebrow}>Eksplorasi lebih lanjut</p>
-      <h2 id="related-heading" className={styles.heading}>Bacaan Terkait</h2>
+      <p className={styles.eyebrow}><T text={"Eksplorasi lebih lanjut"} /></p>
+      <h2 id="related-heading" className={styles.heading}><T text={"Bacaan Terkait"} /></h2>
       <div className={styles.rule} aria-hidden="true" />
       <div className={styles.grid}>
         {items.map((item, index) => {

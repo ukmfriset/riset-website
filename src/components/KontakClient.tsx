@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { 
   FaWhatsapp, 
@@ -13,6 +15,8 @@ import {
 } from "react-icons/fa6"; // Semua import dari fa6
 
 export default function KontakPage({settings}:{settings:import("@/lib/settings").SiteSettings}) {
+  const {t}=useLanguage();
+
   const contactInfo = [
     { title: "WhatsApp", value: settings.whatsapp === "6285161153723" ? "0851-6115-3723" : `+${settings.whatsapp}`, icon: <FaWhatsapp />, link: `https://wa.me/${settings.whatsapp}` },
     { title: "Email", value: settings.email, icon: <FaEnvelope />, link: `mailto:${settings.email}` },
@@ -36,10 +40,10 @@ export default function KontakPage({settings}:{settings:import("@/lib/settings")
       }}>
         <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center' }}>
           <span style={{ display: 'inline-block', background: '#ffffff', color: 'var(--accent-purple-text)', padding: '6px 16px', borderRadius: '50px', fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: '800', letterSpacing: '2px', border: '1px solid var(--accent-purple-border)' }}>
-            HUBUNGI KAMI
+            {t("HUBUNGI KAMI")}
           </span>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: '800', color: 'var(--color-dark-slate)', margin: 0, lineHeight: 1.1 }}>
-            Mari <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-purple-text)' }}>Berbincang</span>
+            {t("Mari")}{" "} <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-purple-text)' }}>{t("Berbincang")}</span>
           </h1>
         </div>
       </section>
@@ -70,7 +74,7 @@ export default function KontakPage({settings}:{settings:import("@/lib/settings")
             e.currentTarget.style.boxShadow = '0 10px 30px -10px rgba(15, 23, 42, 0.05)';
           }}>
             <div style={{ fontSize: '28px', color: 'var(--accent-purple-text)' }}>{item.icon}</div>
-            <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>{item.title}</h3>
+            <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0 }}>{t(item.title)}</h3>
             <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-text-muted)' }}>{item.value}</span>
           </a>
         ))}

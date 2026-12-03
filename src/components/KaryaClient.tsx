@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { useMemo } from "react";
 import { useListNavigation } from "@/hooks/useListNavigation";
@@ -26,6 +28,8 @@ const getVisiblePages = (current: number, total: number): (number | string)[] =>
 
 
 export default function KaryaClient({ initialKarya,total,page,query,category }: { initialKarya: KaryaItem[];total:number;page:number;query:string;category:string }) {
+  const {t}=useLanguage();
+
  const {rawQuery,setRawQuery,pending,navigate}=useListNavigation('/karya',query,category);
  const searchQuery=query;
  const totalPages=Math.max(1,Math.ceil(total/ITEMS_PER_PAGE));
@@ -91,7 +95,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
               border: "1px solid var(--accent-purple-border)",
             }}
           >
-            KARYA ANGGOTA
+            {t("KARYA ANGGOTA")}
           </span>
           <h1
             style={{
@@ -102,17 +106,17 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
               margin: 0,
             }}
           >
-            Etalase{" "}
+            {t("Etalase")}{" "}
             <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", color: "var(--accent-purple-text)" }}>
-              Karya
+              {t("Karya")}
             </span>
           </h1>
           <div style={{ position: "relative", width: "100%", maxWidth: 420, marginTop: 8 }}>
-            <label htmlFor="search-karya" style={{ position: "absolute", left: -9999 }}>Cari karya</label>
+            <label htmlFor="search-karya" style={{ position: "absolute", left: -9999 }}>{t("Cari karya")}</label>
             <input
               id="search-karya"
               type="search" maxLength={120}
-              placeholder="Cari karya..."
+              placeholder={t("Cari karya...")}
               value={rawQuery}
               onChange={(e) => setRawQuery(e.target.value)}
               style={{
@@ -165,7 +169,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
                 : "1px solid #E2E8F0",
             }}
           >
-            {cat}
+            {t(cat)}
           </button>
         ))}
       </div>
@@ -182,7 +186,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
             fontWeight: 700,
           }}
         >
-          <ArrowLeft size={18} aria-hidden="true" /> Kembali ke Beranda
+          <ArrowLeft size={18} aria-hidden="true" /> {t("Kembali ke Beranda")}
         </Link>
 
         {currentKarya.length > 0 ? (
@@ -210,7 +214,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
             {/* PAGINATION */}
             {totalPages > 1 && (
               <nav
-                aria-label="Navigasi halaman"
+                aria-label={t("Navigasi halaman")}
                 style={{
                   display: "flex",
                   justifyContent: "center",
@@ -223,7 +227,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
                 <button
                   onClick={goToPrev}
                   disabled={currentPageSafe === 1}
-                  aria-label="Halaman sebelumnya"
+                  aria-label={t("Halaman sebelumnya")}
                   style={{
                     width: 44,
                     height: 44,
@@ -248,7 +252,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
                     <button
                       key={page}
                       onClick={() => goToPage(page as number)}
-                      aria-label={`Halaman ${page}`}
+                      aria-label={`${t("Halaman")} ${page}`}
                       aria-current={currentPageSafe === page ? "page" : undefined}
                       style={{
                         width: 44,
@@ -270,7 +274,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
                 <button
                   onClick={goToNext}
                   disabled={currentPageSafe === totalPages}
-                  aria-label="Halaman berikutnya"
+                  aria-label={t("Halaman berikutnya")}
                   style={{
                     width: 44,
                     height: 44,
@@ -298,11 +302,11 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
               border: "1px dashed #CBD5E1",
             }}
           >
-            <h3 style={{ marginBottom: 10, color: "#0F172A" }}>Tidak ada karya ditemukan</h3>
+            <h3 style={{ marginBottom: 10, color: "#0F172A" }}>{t("Tidak ada karya ditemukan")}</h3>
             <p style={{ color: "#64748B", margin: 0 }}>
               {searchQuery
-                ? `Tidak ada hasil untuk "${searchQuery}". Coba gunakan kata kunci lain.`
-                : "Belum ada karya yang tersedia."}
+                ? `${t("Tidak ada hasil untuk")} "${searchQuery}". ${t("Coba gunakan kata kunci lain.")}`
+                : t("Belum ada karya yang tersedia.")}
             </p>
           </div>
         )}
@@ -339,12 +343,12 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
                 fontFamily: "var(--font-heading)",
               }}
             >
-              Total Karya
+              {t("Total Karya")}
             </h3>
             <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: 15 }}>
-              Menampilkan <strong>{currentKarya.length}</strong> dari{" "}
-              <strong>{total}</strong> karya
-              {searchQuery && ` (pencarian: "${searchQuery}")`}
+              {t("Menampilkan")}{" "} <strong>{currentKarya.length}</strong> {t("dari")}{" "}
+              <strong>{total}</strong> {t("karya")}
+              {searchQuery && ` (${t("pencarian")}: "${searchQuery}")`}
             </p>
           </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -357,7 +361,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
                 fontWeight: 700,
               }}
             >
-              Halaman {currentPageSafe} / {totalPages}
+              {t("Halaman")}{" "} {currentPageSafe} / {totalPages}
             </div>
             <div
               style={{
@@ -369,7 +373,7 @@ export default function KaryaClient({ initialKarya,total,page,query,category }: 
                 color: "#334155",
               }}
             >
-              {initialKarya.length} Karya
+              {initialKarya.length} {t("Karya")}
             </div>
           </div>
         </div>

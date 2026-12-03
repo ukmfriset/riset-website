@@ -1,8 +1,12 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 
 export default function CtaSection({settings}: {settings?: import("@/lib/settings").SiteSettings}) {
+  const {t}=useLanguage();
+
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -92,7 +96,7 @@ export default function CtaSection({settings}: {settings?: import("@/lib/setting
               wordWrap: 'break-word',
               ...getAnimatedStyle('0.15s')
             }}>
-              Mari Tumbuh Bersama <br/>
+              {t("Mari Tumbuh Bersama")}{" "} <br/>
               <span style={{ fontFamily: 'var(--font-display)',  color: 'var(--color-brand-orange)' }}>#SemangatBerkarya</span>
             </h2>
 
@@ -104,7 +108,7 @@ export default function CtaSection({settings}: {settings?: import("@/lib/setting
               }}
             >
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '15.5px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: '0 0 12px 0', wordWrap: 'break-word' }}>
-                Nggak ada karya besar yang lahir dalam satu malam. Semua dimulai dari keberanian untuk bertanya, kemauan untuk belajar, dan langkah kecil yang dilakukan secara konsisten. Kalau kamu ingin berkembang bersama komunitas yang percaya pada proses, inilah tempatnya.
+                {t("Nggak ada karya besar yang lahir dalam satu malam. Semua dimulai dari keberanian untuk bertanya, kemauan untuk belajar, dan langkah kecil yang dilakukan secara konsisten. Kalau kamu ingin berkembang bersama komunitas yang percaya pada proses, inilah tempatnya.")}
               </p>
             </div>
           </div>
@@ -137,7 +141,7 @@ export default function CtaSection({settings}: {settings?: import("@/lib/setting
                 e.currentTarget.style.boxShadow = '0 15px 30px -10px rgba(15, 23, 42, 0.3)';
               }}
             >
-              Gabung Bersama Kami ➔
+              {t("Gabung Bersama Kami ➔")}
             </Link>
           </div>
         </div>

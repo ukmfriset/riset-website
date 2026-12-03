@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import { useState } from 'react';
 import { Trophy, Globe, Medal, GraduationCap, ArrowLeft, ArrowRight } from 'lucide-react';
@@ -31,6 +33,8 @@ const STATIC_ACHIEVEMENTS: PrestasiItem[] = [
 ];
 
 export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: PrestasiItem[] }) {
+  const {t}=useLanguage();
+
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [activeFilter, setActiveFilter] = useState("Semua");
   const [currentPage, setCurrentPage] = useState(1);
@@ -77,13 +81,13 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
         
         <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center', position: 'relative', zIndex: 1 }}>
           <span style={{ display: 'inline-block', background: '#ffffff', color: '#854D0E', padding: '6px 16px', borderRadius: '50px', fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: '800', letterSpacing: '2px', border: '1px solid #FDE047' }}>
-            MUSEUM PRESTASI
+            {t("MUSEUM PRESTASI")}
           </span>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: '800', color: 'var(--color-dark-slate)', margin: 0, lineHeight: 1.1 }}>
             Hall of <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: '#EAB308' }}>Fame</span>
           </h1>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-text-muted)', lineHeight: 1.6, maxWidth: '600px', margin: 0 }}>
-            Rekam jejak perjuangan, dedikasi, dan karya gemilang dari para pembawa #SemangatBerkarya di kancah regional, nasional, maupun internasional.
+            {t("Rekam jejak perjuangan, dedikasi, dan karya gemilang dari para pembawa #SemangatBerkarya di kancah regional, nasional, maupun internasional.")}
           </p>
         </div>
       </section>
@@ -112,7 +116,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
                 boxShadow: activeFilter === filter ? '0 8px 15px -5px rgba(15, 23, 42, 0.3)' : 'none'
               }}
             >
-              {filter}
+              {t(filter)}
             </button>
           ))}
         </div>
@@ -167,7 +171,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
                     fontWeight: 800,
                     zIndex: 1, display: 'inline-flex', alignItems: 'center', gap: 6,
                   }}>
-                    <BadgeIcon size={14} aria-hidden="true" /> {item.badge?.replace(/^[^\p{L}\p{N}]+/u, "") || category}
+                    <BadgeIcon size={14} aria-hidden="true" /> {t(item.badge?.replace(/^[^\p{L}\p{N}]+/u, "") || category)}
                   </span>
 
                   {/* Watermark trofi */}
@@ -219,7 +223,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
         {/* Notifikasi jika kosong */}
         {filteredAchievements.length === 0 && (
           <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--color-text-muted)', fontFamily: 'var(--font-body)' }}>
-            Belum ada data prestasi untuk kategori ini.
+            {t("Belum ada data prestasi untuk kategori ini.")}
           </div>
         )}
 
@@ -251,7 +255,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
                 fontSize: '18px',
                 padding: 0
               }}
-              aria-label="Halaman Sebelumnya"
+              aria-label={t("Halaman Sebelumnya")}
             >
               <ArrowLeft size={18} aria-hidden="true" />
             </button>
@@ -264,7 +268,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
                   <button
                     key={idx}
                     onClick={() => setCurrentPage(pageNum)}
-                    aria-label={`Ke halaman ${pageNum}`}
+                    aria-label={`${t("Halaman")} ${pageNum}`}
                     style={{
                       width: isActive ? '24px' : '8px',
                       height: '8px',
@@ -299,7 +303,7 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
                 fontSize: '18px',
                 padding: 0
               }}
-              aria-label="Halaman Selanjutnya"
+              aria-label={t("Halaman Selanjutnya")}
             >
               <ArrowRight size={18} aria-hidden="true" />
             </button>

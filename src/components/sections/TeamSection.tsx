@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 import { useState, useEffect, useRef } from 'react';
 
 const getProdiStyle = (prodi: string) => {
@@ -82,6 +84,8 @@ const STATIC_TEAM_2026: { [key: string]: TeamMember[] } = {
 };
 
 export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] }) {
+  const {t}=useLanguage();
+
   // ✅ Gabungkan data statis dengan data dari Sanity
   const teamData = { ...STATIC_TEAM_2026 };
 
@@ -171,7 +175,7 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
               ...getAnimatedStyle(isVisible, '0s')
             }}
           >
-            Pengurus 2026 →
+            {t("Pengurus 2026 →")}
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'flex-start', justifyContent: 'space-between' }}>
             <h2 
@@ -187,8 +191,8 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
                 ...getAnimatedStyle(isVisible, '0.15s')
               }}
             >
-              Tak Kenal Maka <br />
-              <span style={{ fontFamily: 'var(--font-display)', color: 'var(--color-brand-orange)' }}>Tak Kenalin</span>
+              {t("Tak Kenal Maka")}{" "} <br />
+              <span style={{ fontFamily: 'var(--font-display)', color: 'var(--color-brand-orange)' }}>{t("Tak Kenalin")}</span>
             </h2>
 
             <div 
@@ -202,10 +206,10 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
               }}
             >
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                Bukan cuma nama dan jabatan. Di balik setiap divisi, ada orang-orang yang siap belajar, berkolaborasi, dan saling mendukung untuk berkembang bersama.
+                {t("Bukan cuma nama dan jabatan. Di balik setiap divisi, ada orang-orang yang siap belajar, berkolaborasi, dan saling mendukung untuk berkembang bersama.")}
               </p>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                Yuk kenalan sama pengurus #SemangatBerkarya 2026. Siapa tahu, mereka bakal jadi partner diskusi, mentor, atau bahkan teman seperjuanganmu nanti.
+                {t("Yuk kenalan sama pengurus #SemangatBerkarya 2026. Siapa tahu, mereka bakal jadi partner diskusi, mentor, atau bahkan teman seperjuanganmu nanti.")}
               </p>
             </div>
           </div>
@@ -299,7 +303,7 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
                       letterSpacing: '0.5px',
                       boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
                     }}>
-                      ★ INTI
+                      {t("★ INTI")}
                     </span>
                   )}
 
@@ -321,13 +325,13 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
 
                 <div style={{ padding: '20px 16px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '6px' }}>
                   <span style={{ fontFamily: 'var(--font-heading)', fontSize: '10px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--color-brand-orange)' }}>
-                    {member.jabatan}
+                    {t(member.jabatan)}
                   </span>
                   <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: '800', color: 'var(--color-dark-slate)', margin: '4px 0 0', wordWrap: 'break-word' }}>
                     {member.nama}
                   </h3>
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: '600', color: prodiColor.text, backgroundColor: prodiColor.bg, padding: '4px 12px', borderRadius: '50px', marginTop: '4px' }}>
-                    {member.prodi}
+                    {t(member.prodi)}
                   </span>
                 </div>
               </div>

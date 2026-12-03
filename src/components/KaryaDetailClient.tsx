@@ -1,4 +1,6 @@
 "use client";
+import {useLanguage} from "@/components/layout/LanguageProvider";
+
 
 import {readingStats} from "@/lib/article";
 import type { ComponentProps } from "react";
@@ -30,6 +32,8 @@ export interface KaryaData {
 }
 
 export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }) {
+  const {t,language}=useLanguage();
+
   const {progress,isVisible,isMobile,mounted,copied,copyLink,shareWhatsApp,shareTwitter,shareFacebook,shareLinkedIn}=useArticleInteractions(karya?.title || "", "karya");
 
   if (!karya) {
@@ -37,10 +41,10 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
       <main style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#FAFAFA" }}>
         <div style={{ textAlign: "center", padding: "60px 24px", background: "#fff", borderRadius: "24px", border: "1px dashed #CBD5E1", maxWidth: "90vw" }}>
           <span style={{ fontSize: "48px", display: "block", marginBottom: "16px" }}>🔍</span>
-          <h2 style={{ margin: "0 0 8px", color: "#0F172A", fontSize: "24px" }}>Karya tidak ditemukan</h2>
-          <p style={{ color: "#64748B", margin: "0 0 24px" }}>Karya yang Anda cari mungkin telah dihapus atau dipindahkan.</p>
+          <h2 style={{ margin: "0 0 8px", color: "#0F172A", fontSize: "24px" }}>{t("Karya tidak ditemukan")}</h2>
+          <p style={{ color: "#64748B", margin: "0 0 24px" }}>{t("Karya yang Anda cari mungkin telah dihapus atau dipindahkan.")}</p>
           <Link href="/karya" style={{ color: "var(--accent-purple-text)", textDecoration: "none", fontWeight: 700 }}>
-            ← Kembali ke Etalase
+            {t("← Kembali ke Etalase")}
           </Link>
         </div>
       </main>
@@ -120,10 +124,10 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
                 gap: "6px",
               }}
             >
-              ← Etalase Karya
+              {t("← Etalase Karya")}
             </Link>
             <span style={{ color: "#CBD5E1", margin: "0 8px" }}>/</span>
-            <span style={{ color: "#94A3B8", fontSize: "14px", fontWeight: 500 }}>{karya.category}</span>
+            <span style={{ color: "#94A3B8", fontSize: "14px", fontWeight: 500 }}>{t(karya.category)}</span>
           </nav>
 
           {/* Category Badge */}
@@ -143,11 +147,11 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
               marginBottom: "20px",
             }}
           >
-            {karya.category}
+            {t(karya.category)}
           </span>
 
           {/* Title */}
-          <h1
+          <h1 lang="id"
             style={{
               fontFamily: "var(--font-heading)",
               fontSize: mobileView ? "1.75rem" : "clamp(2rem, 5vw, 3.2rem)",
@@ -185,13 +189,13 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
             </div>
             <span style={{ color: "#CBD5E1", display: mobileView ? "none" : "inline" }}>|</span>
             {/* ✅ Tanggal diformat menggunakan formatIndonesianDate */}
-            <span>{formatIndonesianDate(karya.date)}</span>
+            <span>{formatIndonesianDate(karya.date,language)}</span>
             <span style={{ color: "#CBD5E1", display: mobileView ? "none" : "inline" }}>|</span>
-            <span>⏱ {readTime} menit</span>
+            <span>⏱ {readTime} {t("menit")}</span>
             {wordCount > 0 && (
               <>
                 <span style={{ color: "#CBD5E1", display: mobileView ? "none" : "inline" }}>|</span>
-                <span>📝 {wordCount.toLocaleString("id-ID")} kata</span>
+                <span>📝 {wordCount.toLocaleString(language === "en" ? "en-GB" : "id-ID")} {t("kata")}</span>
               </>
             )}
           </div>
@@ -242,7 +246,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
               {getCategoryEmoji(karya.category)}
             </span>
             <span style={{ fontWeight: 800, fontSize: mobileView ? "1rem" : "1.3rem", letterSpacing: "0.05em", textTransform: "uppercase" }}>
-              {karya.category}
+              {t(karya.category)}
             </span>
           </div>
         )}
@@ -298,14 +302,14 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
             {karya.content && karya.content.length > 0 ? (
               <ArticleContent content={karya.content || []} />
             ) : (
-              <p style={{ color: "#94A3B8", fontStyle: "italic" }}>Konten tidak tersedia.</p>
+              <p style={{ color: "#94A3B8", fontStyle: "italic" }}>{t("Konten tidak tersedia.")}</p>
             )}
           </div>
 
           {/* Tags */}
           <div style={{ marginTop: "48px", paddingTop: "32px", borderTop: "1px solid #E2E8F0" }}>
             <h4 style={{ fontSize: "14px", fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px" }}>
-              Topik
+              {t("Topik")}
             </h4>
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               {[karya.category, "UKM-F Riset", "UTM", "Karya"].map((tag) => {
@@ -366,11 +370,11 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
               }}
             >
               <span style={{ fontSize: "13px", color: categoryAccent.text, fontWeight: 700 }}>
-                ⏱ {readTime} menit membaca
+                ⏱ {readTime} {t("menit membaca")}
               </span>
               {wordCount > 0 && (
                 <div style={{ fontSize: "12px", color: "#94A3B8", marginTop: "4px" }}>
-                  {wordCount.toLocaleString("id-ID")} kata
+                  {wordCount.toLocaleString(language === "en" ? "en-GB" : "id-ID")} {t("kata")}
                 </div>
               )}
             </div>
@@ -411,10 +415,10 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
                 marginBottom: "12px",
               }}
             >
-              Bagikan
+              {t("Bagikan")}
             </h4>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <ActionButton onClick={copyLink} icon={copied ? <FaCheck style={{ color: "#16a34a" }} /> : <FaRegCopy />} label={copied ? "Tautan Disalin!" : "Salin Tautan"} brandColor="#475569" />
+              <ActionButton onClick={copyLink} icon={copied ? <FaCheck style={{ color: "#16a34a" }} /> : <FaRegCopy />} label={t(copied ? "Tautan Disalin!" : "Salin Tautan")} brandColor="#475569" />
               <ActionButton onClick={shareWhatsApp} icon={<FaWhatsapp style={{ color: "#25D366" }} />} label="WhatsApp" brandColor="#25D366" />
               <ActionButton onClick={shareTwitter} icon={<FaXTwitter style={{ color: "#000000" }} />} label="Twitter / X" brandColor="#000000" />
               <ActionButton onClick={shareFacebook} icon={<FaFacebookF style={{ color: "#1877F2" }} />} label="Facebook" brandColor="#1877F2" />
@@ -434,7 +438,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
               }}
             >
               <p style={{ fontSize: "13px", color: "#64748B", margin: "0 0 12px", lineHeight: "1.6" }}>
-                Jelajahi lebih banyak karya dari UKM-F Riset.
+                {t("Jelajahi lebih banyak karya dari UKM-F Riset.")}
               </p>
               <Link
                 href="/karya"
@@ -452,7 +456,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
                   transition: "all 0.2s ease",
                 }}
               >
-                Lihat Karya Lainnya
+                {t("Lihat Karya Lainnya")}
               </Link>
             </div>
           </div>
@@ -482,10 +486,10 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
         >
           <div>
             <span style={{ fontSize: "12px", fontWeight: 700, color: categoryAccent.text, textTransform: "uppercase", letterSpacing: "1px" }}>
-              Navigasi
+              {t("Navigasi")}
             </span>
             <h3 style={{ margin: "8px 0 0", fontSize: mobileView ? "16px" : "20px", fontWeight: 800, color: "#0F172A" }}>
-              Teruskan Menjelajah
+              {t("Teruskan Menjelajah")}
             </h3>
           </div>
           <Link
@@ -505,7 +509,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
               boxShadow: `0 8px 24px ${categoryAccent.bg}`,
             }}
           >
-            ← Kembali ke Etalase
+            {t("← Kembali ke Etalase")}
           </Link>
         </div>
       </footer>
