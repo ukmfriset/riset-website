@@ -3,8 +3,8 @@
   text-decoration: none;
 }
 .categoryCard:focus-visible, .allLink:focus-visible {
-  outline: 3px solid var(--color-brand-orange);
-  outline-offset: 4px;
+  outline: 2px solid var(--accent-orange-text);
+  outline-offset: 2px;
 }
 .categoryCard:focus-visible {
   opacity: 1 !important;

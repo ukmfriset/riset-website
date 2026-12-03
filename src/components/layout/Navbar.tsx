@@ -56,7 +56,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
 
   return (
     <>
-      <style>{`@media(max-width:1279px){.riset-desktop-nav{display:none!important}} @media(min-width:1280px){.riset-mobile-nav{display:none!important}} .riset-nav a[aria-current="page"],#mobile-navigation a[aria-current="page"]{color:#FF6600!important} .riset-nav a:focus-visible,.riset-nav button:focus-visible,#mobile-navigation a:focus-visible{outline:2px solid #FF6600;outline-offset:4px} @media(prefers-reduced-motion:reduce){.riset-nav *{transition:none!important}}`}</style>
+      <style>{`@media(max-width:1279px){.riset-desktop-nav{display:none!important}} @media(min-width:1280px){.riset-mobile-nav{display:none!important}} .riset-nav a[aria-current="page"],#mobile-navigation a[aria-current="page"]{color:#FF6600!important} .riset-nav a:focus-visible,.riset-nav button:focus-visible,#mobile-navigation a:focus-visible{outline:2px solid #C2410C;outline-offset:2px} @media(prefers-reduced-motion:reduce){.riset-nav *{transition:none!important}}`}</style>
       {/* Spacer agar konten di bawah navbar tidak tertutup saat fixed */}
       <div style={{ height: headerHeight, width: '100%' }} />
 
@@ -89,7 +89,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
           }}
         >
           {/* Logo */}
-          <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', borderRadius: '8px' }}>
             <Image
               width={506} height={133}
               src="/semangat-berkarya.png"

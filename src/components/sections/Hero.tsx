@@ -51,7 +51,7 @@ export default function Hero() {
         .hero-cta:hover { transform:translateY(-2px); }
         .hero-control { position:absolute; top:20px; right:clamp(18px,4vw,48px); z-index:3; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(15,23,42,.45); color:#fff; cursor:pointer; transition:background .2s; }
         .hero-control:hover { background:rgba(15,23,42,.85); }
-        .hero-cta:focus-visible,.hero-control:focus-visible { outline:3px solid #FB923C; outline-offset:4px; }
+        .hero-cta:focus-visible,.hero-control:focus-visible { outline:2px solid #FB923C; outline-offset:2px; }
         @media(prefers-reduced-motion:reduce){ .hero-cta,.hero-control{transition:none} .hero-cta:hover{transform:none} }
         @keyframes fadeSlideUp {
           0% { opacity: 0; transform: translateY(35px); }

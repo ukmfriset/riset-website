@@ -1,0 +1,17 @@
+/* Public interface only; leave the CMS and existing color tokens untouched. */
+html[data-riset-public="true"] :where(a,button,input,select,textarea,[tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+html[data-riset-public="true"] :where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid var(--accent-orange-text, #C2410C);
+  outline-offset: 2px;
+}
+/* Native select is transparent; show its keyboard focus on the visible pill. */
+.riset-language-switcher:has(select:focus-visible) {
+  outline: 2px solid var(--accent-orange-text, #C2410C);
+  outline-offset: 2px;
+}
+.riset-language-switcher select:focus-visible { outline: none !important; }
+@media (forced-colors: active) {
+  .riset-language-switcher:has(select:focus-visible) { outline-color: Highlight; }
+}

@@ -1,3 +1,4 @@
+import {madureseDictionary} from "./madurese.mjs";
 export const dictionary = {
   "Eksplorasi UKM-F RISET": "Explore UKM-F RISET",
   "Cari Konten": "Search Content",
@@ -299,5 +300,5 @@ export const dictionary = {
   "Anggota PR": "PR Member",
   "CO PR": "PR Coordinator"
 };
-export function translate(language, text) { return language === "en" && Object.hasOwn(dictionary, text) ? dictionary[text] : text; }
-export function normalizeLanguage(value) { return value === "en" ? "en" : "id"; }
+export function translate(language, text) { const entries = language === "en" ? dictionary : language === "mad" ? madureseDictionary : null; return entries && Object.hasOwn(entries, text) ? entries[text] : text; }
+export function normalizeLanguage(value) { return value === "en" || value === "mad" ? value : "id"; }

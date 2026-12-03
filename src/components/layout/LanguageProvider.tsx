@@ -7,7 +7,7 @@ export default function LanguageProvider({initialLanguage,children}:{initialLang
   const [language,setCurrent]=useState(initialLanguage);
   const router=useRouter();
   const pathname=usePathname();
-  useEffect(()=>{document.documentElement.lang=pathname==='/admin'||pathname.startsWith('/admin/')?'id':language;},[language,pathname]);
+  useEffect(()=>{const admin=pathname==='/admin'||pathname.startsWith('/admin/'); document.documentElement.lang=admin?'id':language; document.documentElement.dataset.risetPublic=String(!admin);},[language,pathname]);
   const setLanguage=(value:Language)=>{
     if(value===language)return;
     document.cookie=`riset-language=${value}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol==='https:'?'; Secure':''}`;

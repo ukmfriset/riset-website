@@ -8,6 +8,7 @@ import PublicChrome from "@/components/layout/PublicChrome";
 import JsonLd from "@/components/ui/JsonLd";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
+import "./interaction-focus.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/sections/Footer";
 import BackToTop from "@/components/ui/BackToTop";
