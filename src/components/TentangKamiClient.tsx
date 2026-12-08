@@ -1,6 +1,7 @@
 "use client";
 import {useLanguage} from "@/components/layout/LanguageProvider";
 
+import {mergeChairpersons} from "@/lib/leadership.mjs";
 import Image from "next/image";
 
 import { useState, useEffect } from 'react';
@@ -64,11 +65,11 @@ export default function TentangKamiClient({ sanityKetua = [] }: { sanityKetua?: 
   const [hoverMisi, setHoverMisi] = useState(false);
 
   // ✅ Menggabungkan data statis dengan data dari Sanity, lalu diurutkan berdasarkan tahun
-  const ketuaUmum = [...STATIC_KETUA_UMUM, ...sanityKetua].sort((a, b) => Number(a.tahun) - Number(b.tahun));
+  const ketuaUmum = mergeChairpersons(STATIC_KETUA_UMUM, sanityKetua);
 
   // --- RESPONSIVE ITEMS PER PAGE ---
   const [itemsPerPage, setItemsPerPage] = useState(9);
-  const [currentPage, setCurrentPage] = useState(0);
+  const [page, setCurrentPage] = useState(0);
 
   useEffect(() => {
     const handleResize = () => {
@@ -86,12 +87,13 @@ export default function TentangKamiClient({ sanityKetua = [] }: { sanityKetua?: 
 
   const totalPages = Math.ceil(ketuaUmum.length / itemsPerPage);
 
+  const currentPage = Math.min(page, Math.max(0,totalPages-1));
   const currentItems = ketuaUmum.slice(
     currentPage * itemsPerPage,
     currentPage * itemsPerPage + itemsPerPage
   );
 
-  const goPrev = () => setCurrentPage((p) => Math.max(0, p - 1));
+  const goPrev = () => setCurrentPage((p) => Math.max(0, Math.min(p,totalPages-1) - 1));
   const goNext = () => setCurrentPage((p) => Math.min(totalPages - 1, p + 1));
 
   return (

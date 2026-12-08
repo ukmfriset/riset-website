@@ -1,4 +1,5 @@
 "use client";
+import detailStyles from "./ui/ArticleLayout.module.css";
 import {useLanguage} from "@/components/layout/LanguageProvider";
 
 
@@ -57,7 +58,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
   const mobileView = mounted ? isMobile : false;
 
   return (
-    <main style={{ backgroundColor: "#ffffff", color: "#1e293b", minHeight: "100vh", position: "relative", overflowX: "hidden" }}>
+    <main className={detailStyles.page} style={{ backgroundColor: "#ffffff", color: "#1e293b", minHeight: "100vh", position: "relative", overflowX: "hidden" }}>
       {/* ─── Scroll Progress Bar ─── */}
       <div
         style={{
@@ -160,7 +161,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
               color: "var(--color-dark-slate)",
               margin: "0 0 24px",
               letterSpacing: "-0.02em",
-              wordWrap: "break-word",
+              overflowWrap: "anywhere",
             }}
           >
             {karya.title}
@@ -178,7 +179,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
               flexWrap: "wrap",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <div className={detailStyles.author} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span style={{ width: "36px", height: "36px", borderRadius: "50%", background: categoryAccent.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px" }}>
                 ✍️
               </span>
@@ -253,16 +254,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
       </section>
 
       {/* ─── Content Grid ─── */}
-      <section
-        style={{
-          maxWidth: 1000,
-          margin: "0 auto 100px",
-          padding: mobileView ? "0 16px" : "0 24px",
-          display: "grid",
-          gridTemplateColumns: mobileView ? "1fr" : "1fr 320px",
-          gap: mobileView ? "40px" : "60px",
-        }}
-      >
+      <section className={detailStyles.grid}>
         {/* Article Body */}
         <article
           style={{
@@ -271,7 +263,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
             color: "#334155",
             fontFamily: "var(--font-body)",
           }}
-          className="sanity-content"
+          className={`sanity-content ${detailStyles.article}`}
         >
           {/* Lead Paragraph (Excerpt) */}
           {karya.excerpt && (
@@ -347,7 +339,7 @@ export default function KaryaDetailClient({ karya }: { karya: KaryaData | null }
         </article>
 
         {/* Sidebar */}
-        <aside>
+        <aside className={detailStyles.sidebar}>
           <div
             style={{
               position: mobileView ? "relative" : "sticky",

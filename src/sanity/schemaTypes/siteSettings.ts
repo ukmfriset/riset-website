@@ -6,6 +6,7 @@ export default defineType({name:'siteSettings',title:'Pengaturan Website',type:'
  defineField({name:'address',title:'Alamat sekretariat',type:'text'}),
  defineField({name:'instagram',title:'URL Instagram',type:'url',validation:r=>r.uri({scheme:['https']})}),
  defineField({name:'registration',title:'URL Pendaftaran / TONGSIS',type:'url',validation:r=>r.uri({scheme:['https']})}),
+ defineField({name:'activePeriod',title:'Periode kepengurusan aktif',type:'string',initialValue:'2026',description:'Siapkan dan Publish seluruh pengurus periode baru terlebih dahulu. Ubah tahun ini hanya setelah data lengkap. Jika kosong, website memakai 2026.',validation:r=>r.regex(/^[1-9][0-9]{3}$/).error('Gunakan tahun empat digit, misalnya 2027.')}),
  defineField({name:'highlight',title:'Smart Content Highlight',type:'object',fields:[
   defineField({name:'enabled',title:'Aktifkan Announcement Bar',type:'boolean',initialValue:true}),
   defineField({name:'announcementDays',title:'Rentang publikasi (hari)',type:'number',initialValue:30,validation:r=>r.integer().min(1).max(90)}),

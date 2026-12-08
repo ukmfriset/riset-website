@@ -1,3 +1,5 @@
+import {getPrestasiData} from "@/sanity/lib/achievements";
+import type {TeamMember} from "@/lib/leadership.mjs";
 import {publicationPath} from "@/lib/slug-utils.mjs";
 import {getSettings} from "@/lib/settings";
 import Hero from '../components/sections/Hero';
@@ -37,38 +39,30 @@ async function getLatestNews() {
   return items.map(item=>({...item,link:publicationPath("news",item.id)}));
 }
 
-// 3. Fungsi untuk menarik data prestasi dari Sanity
-async function getPrestasiData() {
-  const query = `*[_type == "prestasi"] | order(date desc) {
-    _id,
-    badge,
-    title,
-    name,
-    info
-  }`;
-  return await client.fetch(query, {}, { next: { revalidate: 60, tags: ["content"] } });
-}
 
 // 4. Fungsi untuk menarik data pengurus (team) dari Sanity
-async function getTeamData() {
-  const query = `*[_type == "team"] {
+async function getTeamData(period: string) {
+  const query = `*[_type == "team" && select(!defined(periode) || periode == "" => "2026", periode) == $period] | order(_createdAt asc, _id asc) {
+    _id,
+    periode,
     nama,
     jabatan,
     divisi,
     prodi,
     isCo
   }`;
-  return await client.fetch(query, {}, { next: { revalidate: 60, tags: ["content"] } });
+  return await client.fetch<TeamMember[]>(query, {period}, { next: { revalidate: 60, tags: ["content"] } });
 }
 
 // 5. Komponen Home sebagai async component
 export default async function Home() {
   // 6. Ambil semua data (Berita, Prestasi, Team) secara paralel agar cepat
+  const settingsPromise = getSettings();
   const [latestNews, prestasiData, teamData, settings] = await Promise.all([
     getLatestNews().catch(e=>{console.error("News unavailable",e);return []}),
-    getPrestasiData().catch(e=>{console.error("Achievements unavailable",e);return []}),
-    getTeamData().catch(e=>{console.error("Team unavailable",e);return []}),
-    getSettings()
+    getPrestasiData(),
+    settingsPromise.then(settings=>getTeamData(settings.activePeriod)).catch(e=>{console.error("Team unavailable",e);return []}),
+    settingsPromise
   ]);
 
   return (
@@ -89,7 +83,7 @@ export default async function Home() {
         <BenefitSection />
         
         {/* Masukkan data team ke props sanityTeam */}
-        <TeamSection sanityTeam={teamData} />
+        <TeamSection sanityTeam={teamData} activePeriod={settings.activePeriod} />
         
         <CtaSection settings={settings} />
       </main>

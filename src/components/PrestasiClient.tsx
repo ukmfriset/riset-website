@@ -7,30 +7,7 @@ import { Trophy, Globe, Medal, GraduationCap, ArrowLeft, ArrowRight } from 'luci
 import { achievementCategory } from '@/lib/achievement-category.mjs';
 import { getAccentColor } from "@/lib/accent-cycle";
 
-export interface PrestasiItem {
-  _id?: string;
-  badge: string;
-  title: string;
-  name: string;
-  info: string;
-  category?: string; // "Nasional", "Regional", atau "Internasional"
-}
-
-// ✅ Data statis lama tetap dipertahankan
-const STATIC_ACHIEVEMENTS: PrestasiItem[] = [
-  { badge: "🌍 Internasional", title: "Google Student Ambassador 2026", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM", category: "Internasional" },
-  { badge: "🏅 Nasional", title: "Juara Harapan 1 Festival KOMPAS 2025", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
-  { badge: "🥉 Nasional", title: "Bronze Medal at NESCO 2 Malang 2026", name: "Isni Hosiyah Robbi", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
-  { badge: "🥉 Nasional", title: "Bronze Medal at IGNITE FUTURE FEST National Essay 2026", name: "Sofiatun Kholifah", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
-  { badge: "🎓 Kampus", title: "Juara 2 Mawapres Kategori Pratama FISIB", name: "Lucky Tri Kusuma", info: "UKM-F Riset FISIB UTM", category: "Regional" },
-  { badge: "🎓 Kampus", title: "Juara 3 Mawapres Kategori Utama FISIB", name: "Rangga Prashagi", info: "UKM-F Riset FISIB UTM", category: "Regional" },
-  { badge: "🎓 Kampus", title: "Juara Harapan 1 Mawapres Kategori Utama FISIB", name: "Muhammad", info: "UKM-F Riset FISIB UTM", category: "Regional" },
-  { badge: "🌍 Internasional", title: "Juara 1 Lomba Poster Tingkat Internasional (Gold Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM", category: "Internasional" },
-  { badge: "🌍 Internasional", title: "Juara 2 Lomba Essai Tingkat Internasional (Silver Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM", category: "Internasional" },
-  { badge: "🎓 Kampus", title: "Best Personality - Duta Kampus Putra Potre UTM 2026", name: "Thoyyibatul Insani", info: "UKM-F Riset FISIB UTM", category: "Regional" },
-  { badge: "🏆 Nasional", title: "1st Kejuaraan Nasional Cheerleading Team Premier All Star Jawa Timur", name: "Ibra Kusuma Dandi", info: "UKM-F Riset FISIB UTM", category: "Nasional" },
-  { badge: "🏆 Nasional", title: "Lolos Pendanaan Simbelmawa 2026", name: "Margaretha Diah A.T & Rangga Prashagi", info: "UKM-F Riset FISIB UTM", category: "Nasional" }
-];
+import type { PrestasiItem } from "@/lib/achievements.mjs";
 
 export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: PrestasiItem[] }) {
   const {t}=useLanguage();
@@ -41,8 +18,8 @@ export default function PrestasiClient({ initialPrestasi }: { initialPrestasi: P
 
   const itemsPerPage = 9;
 
-  // ✅ Menggabungkan data Sanity dengan data statis lama
-  const allAchievements = [...initialPrestasi, ...STATIC_ACHIEVEMENTS];
+  // Data sudah digabung dan diurutkan di server
+  const allAchievements = initialPrestasi;
 
   // Fungsi untuk mengganti filter dan me-reset halaman ke 1
   const handleFilterChange = (filter: string) => {

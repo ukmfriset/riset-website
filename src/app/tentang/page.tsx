@@ -10,7 +10,7 @@ const metadata = {
 
 async function getKetuaUmumData() {
   // Mengambil data ketua umum dari Sanity dan diurutkan berdasarkan tahun
-  const query = `*[_type == "ketuaUmum"] | order(tahun asc) {
+  const query = `*[_type == "ketuaUmum"] | order(tahun asc, _createdAt asc, _id asc) {
     _id,
     tahun,
     nama,
@@ -20,7 +20,7 @@ async function getKetuaUmumData() {
 }
 
 export default async function TentangKamiPage() {
-  const sanityKetua = await getKetuaUmumData();
+  const sanityKetua = await getKetuaUmumData().catch(e=>{console.error("Chairpersons unavailable",e);return []});
 
   return <TentangKamiClient sanityKetua={sanityKetua} />;
 }

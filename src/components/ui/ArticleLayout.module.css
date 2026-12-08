@@ -1,0 +1,71 @@
+/* Scoped to detail pages; existing global design tokens and spacing are untouched. */
+.page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.page h1, .page h2, .page h3, .page h4, .page h5, .page h6,
+.page p, .page a, .page span, .page li {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.grid {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 1000px;
+  margin: 0 auto 100px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 60px;
+}
+.article, .sidebar, .richText {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.author, .author > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.author > span:first-child {
+  flex-shrink: 0;
+}
+.sidebar button, .sidebar a {
+  min-width: 0;
+  max-width: 100%;
+}
+.sidebar button > span {
+  min-width: 0;
+}
+.richText img, .richText video {
+  max-width: 100%;
+  height: auto;
+}
+.richText iframe, .richText svg, .richText figure {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.richText figure {
+  margin-inline: 0;
+}
+/* Future rich-text renderers can emit these elements without widening the page. */
+.richText table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.richText pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+@media (max-width: 768px) {
+  .grid {
+    padding-inline: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}

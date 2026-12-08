@@ -1,5 +1,5 @@
+import {getPrestasiData} from "@/sanity/lib/achievements";
 import {getLanguage} from "@/lib/i18n/server";
-import { client } from '@/sanity/client';
 import PrestasiClient from '@/components/PrestasiClient';
 
 const metadata = {
@@ -8,18 +8,7 @@ const metadata = {
   description: 'Rekam jejak perjuangan, dedikasi, dan karya gemilang dari para anggota UKM-F Riset.',
 };
 
-async function getPrestasiData() {
-  const query = `*[_type == "prestasi"] | order(date desc) {
-    _id,
-    badge,
-    title,
-    name,
-    info,
-    category
-  }`;
-  
-  return await client.fetch(query, {}, { next: { revalidate: 60, tags: ["content"] } });
-}
+
 
 export default async function PrestasiPage() {
   const prestasiData = await getPrestasiData();

@@ -1,6 +1,7 @@
 "use client";
 import {useLanguage} from "@/components/layout/LanguageProvider";
 
+import {selectTeam,normalizePeriod,type TeamMember} from "@/lib/leadership.mjs";
 import { useState, useEffect, useRef } from 'react';
 
 const getProdiStyle = (prodi: string) => {
@@ -18,15 +19,7 @@ const getProdiStyle = (prodi: string) => {
   }
 };
 
-export interface TeamMember {
-  nama: string;
-  jabatan: string;
-  prodi: string;
-  isCo?: boolean;
-  divisi?: string;
-}
-
-// ✅ Data statis 2026 (Nanti saat 2027, bagian ini bisa dikosongkan/dihapus total)
+// Arsip 2026; digunakan hanya jika periode 2026 belum memiliki data CMS.
 const STATIC_TEAM_2026: { [key: string]: TeamMember[] } = {
   "BPH": [
     { nama: "Onky Yulyandi V.", jabatan: "Ketua Umum", prodi: "Psikologi", isCo: true },
@@ -83,25 +76,11 @@ const STATIC_TEAM_2026: { [key: string]: TeamMember[] } = {
   ]
 };
 
-export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] }) {
+export default function TeamSection({ sanityTeam = [], activePeriod = "2026" }: { sanityTeam?: TeamMember[]; activePeriod?: string }) {
   const {t}=useLanguage();
-
-  // ✅ Gabungkan data statis dengan data dari Sanity
-  const teamData = { ...STATIC_TEAM_2026 };
-
-  // Jika ada data dari Sanity, masukkan ke dalam kategori divisinya masing-masing
-  sanityTeam.forEach((member) => {
-    const div = member.divisi || "BPH";
-    if (!teamData[div]) {
-      teamData[div] = [];
-    }
-    teamData[div].push({
-      nama: member.nama,
-      jabatan: member.jabatan,
-      prodi: member.prodi,
-      isCo: member.isCo,
-    });
-  });
+  const period = normalizePeriod(activePeriod);
+  const teamData = selectTeam(STATIC_TEAM_2026, sanityTeam, period);
+  const periodText = (text:string) => t(text).replaceAll("{year}", period);
 
   const tabs = Object.keys(teamData);
   const [activeTab, setActiveTab] = useState("BPH");
@@ -175,7 +154,7 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
               ...getAnimatedStyle(isVisible, '0s')
             }}
           >
-            {t("Pengurus 2026 →")}
+            {periodText("Pengurus {year} →")}
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'flex-start', justifyContent: 'space-between' }}>
             <h2 
@@ -209,7 +188,7 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
                 {t("Bukan cuma nama dan jabatan. Di balik setiap divisi, ada orang-orang yang siap belajar, berkolaborasi, dan saling mendukung untuk berkembang bersama.")}
               </p>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>
-                {t("Yuk kenalan sama pengurus #SemangatBerkarya 2026. Siapa tahu, mereka bakal jadi partner diskusi, mentor, atau bahkan teman seperjuanganmu nanti.")}
+                {periodText("Yuk kenalan sama pengurus #SemangatBerkarya {year}. Siapa tahu, mereka bakal jadi partner diskusi, mentor, atau bahkan teman seperjuanganmu nanti.")}
               </p>
             </div>
           </div>
@@ -252,6 +231,7 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
 
         {/* Grid Anggota */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px' }}>
+          {currentMembers.length === 0 && <p style={{color:"var(--color-text-muted)",fontFamily:"var(--font-body)"}}>{t("Data pengurus belum tersedia.")}</p>}
           {currentMembers.map((member, index) => {
             const isHovered = hoverIndex === index;
             const prodiColor = getProdiStyle(member.prodi);
@@ -260,7 +240,7 @@ export default function TeamSection({ sanityTeam = [] }: { sanityTeam?: any[] })
 
             return (
               <div
-                key={member.nama}
+                key={member._id || `${activeTab}:${member.nama}`}
                 onMouseEnter={() => setHoverIndex(index)}
                 onMouseLeave={() => setHoverIndex(null)}
                 style={{

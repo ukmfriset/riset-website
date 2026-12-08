@@ -1,4 +1,5 @@
 "use client";
+import styles from "./ArticleLayout.module.css";
 import {useLanguage} from "@/components/layout/LanguageProvider";
 
 import {extractTextFromBlocks} from "@/lib/article";
@@ -25,6 +26,6 @@ export default function ArticleContent({ content }: { content: ComponentProps<ty
   }).filter(b => b.text.trim());
   return <>
     {headings.length >= 3 && <nav aria-label={t("Daftar isi artikel")} style={{padding: 20, border: "1px solid #E2E8F0", borderRadius: 16, marginBottom: 24}}><strong>{t("Daftar Isi")}</strong><ul>{headings.map(h => <li key={h.key}><a href={`#${headingId(h.key)}`}>{h.text}</a></li>)}</ul></nav>}
-    <div lang="id"><PortableText value={blocks} components={components} /></div>
+    <div lang="id" className={styles.richText}><PortableText value={blocks} components={components} /></div>
   </>;
 }

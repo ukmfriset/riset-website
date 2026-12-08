@@ -5,30 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { getAccentColor } from "@/lib/accent-cycle";
 
-// ✅ Definisikan tipe data Prestasi dari Sanity (dan statis)
-export interface PrestasiItem {
-  _id?: string; // Opsional karena data statis tidak punya _id
-  badge: string;
-  title: string;
-  name: string;
-  info: string;
-}
-
-// ✅ Data statis lama dikembalikan ke sini
-const STATIC_ACHIEVEMENTS: PrestasiItem[] = [
-  { badge: "🌍 Internasional", title: "Google Student Ambassador 2026", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🏅 Nasional", title: "Juara Harapan 1 Festival KOMPAS 2025", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🥉 Nasional", title: "Bronze Medal at NESCO 2 Malang 2026", name: "Isni Hosiyah Robbi", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🥉 Nasional", title: "Bronze Medal at IGNITE FUTURE FEST National Essay 2026", name: "Sofiatun Kholifah", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🎓 Kampus", title: "Juara 2 Mawapres Kategori Pratama FISIB", name: "Lucky Tri Kusuma", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🎓 Kampus", title: "Juara 3 Mawapres Kategori Utama FISIB", name: "Rangga Prashagi", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🎓 Kampus", title: "Juara Harapan 1 Mawapres Kategori Utama FISIB", name: "Muhammad", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🌍 Internasional", title: "Juara 1 Lomba Poster Tingkat Internasional (Gold Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🌍 Internasional", title: "Juara 2 Lomba Essai Tingkat Internasional (Silver Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🎓 Kampus", title: "Best Personality - Duta Kampus Putra Potre UTM 2026", name: "Thoyyibatul Insani", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🏆 Nasional", title: "1st Kejuaraan Nasional Cheerleading Team Premier All Star Jawa Timur", name: "Ibra Kusuma Dandi", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🏆 Nasional", title: "Lolos Pendanaan Simbelmawa 2026", name: "Margaretha Diah A.T & Rangga Prashagi", info: "UKM-F Riset FISIB UTM" }
-];
+import type { PrestasiItem } from "@/lib/achievements.mjs";
 
 export default function AchievementSection({ prestasiList = [] }: { prestasiList?: PrestasiItem[] }) {
   const {t}=useLanguage();
@@ -37,8 +14,8 @@ export default function AchievementSection({ prestasiList = [] }: { prestasiList
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
-  // ✅ Menggabungkan data Sanity (baru) dengan data statis (lama), lalu ambil 8 teratas saja
-  const allAchievements = [...prestasiList, ...STATIC_ACHIEVEMENTS];
+  // Data sudah digabung dan diurutkan di server; tampilkan 8 teratas
+  const allAchievements = prestasiList;
   const displayedAchievements = allAchievements.slice(0, 8);
 
   useEffect(() => {
