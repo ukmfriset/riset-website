@@ -58,7 +58,16 @@ export default defineType({
       name: 'prodi',
       type: 'string',
       title: 'Program Studi',
-      description: 'Contoh: Psikologi, Ilmu Komunikasi, Sastra Inggris, Sosiologi'
+      description: 'Pilih program studi pengurus.',
+      options: {
+        layout: 'dropdown',
+        list: [
+          { title: 'Psikologi', value: 'Psikologi' },
+          { title: 'Ilmu Komunikasi', value: 'Ilmu Komunikasi' },
+          { title: 'Sastra Inggris', value: 'Sastra Inggris' },
+          { title: 'Sosiologi', value: 'Sosiologi' },
+        ]
+      }
     },
     {
       name: 'isCo',
