@@ -12,7 +12,7 @@ export default defineType({
       title: 'Tahun Periode',
       description: 'Tambahkan periode 2027 dan seterusnya. Daftar 2009–2026 sudah tersedia sebagai arsip website.',
       validation: Rule => Rule.required().regex(/^[1-9][0-9]{3}$/).custom(async (year,context) => {
-        if (!year || !/^[1-9][0-9]{3}$/.test(year)) return true;
+        if (typeof year !== 'string' || !/^[1-9][0-9]{3}$/.test(year)) return true;
         if (Number(year)<2027) return 'Periode 2009–2026 sudah tercatat di arsip website. Tambahkan periode 2027 atau setelahnya.';
         const id = (context.document?._id || '').replace(/^drafts\./,'');
         const client = context.getClient({apiVersion:'2024-11-01'}).withConfig({useCdn:false,perspective:'raw'});
