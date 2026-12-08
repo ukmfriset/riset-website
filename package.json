@@ -55,5 +55,8 @@
     "skills": {
       "tar": "8.1.5"
     }
+  },
+  "allowScripts": {
+    "unrs-resolver": false
   }
 }
