@@ -6,14 +6,6 @@ import Image from "next/image";
 
 import { useState, useEffect } from 'react';
 
-// --- ACCENT COLOR CYCLE ---
-const ACCENT_CYCLE = [
-  { bg: "var(--accent-gray-bg)", border: "var(--accent-gray-border)", text: "var(--accent-gray-text)" },
-  { bg: "var(--accent-yellow-bg)", border: "var(--accent-yellow-border)", text: "var(--accent-yellow-text)" },
-  { bg: "var(--accent-blue-bg)", border: "var(--accent-blue-border)", text: "var(--accent-blue-text)" },
-  { bg: "var(--accent-purple-bg)", border: "var(--accent-purple-border)", text: "var(--accent-purple-text)" },
-] as const;
-
 function getAccentColorByProdi(prodi: string) {
   switch ((prodi || "").toLowerCase()) {
     case "sosiologi":

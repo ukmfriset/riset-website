@@ -22,13 +22,22 @@ export default function AboutSection() {
   useEffect(() => {
     // Gunakan pengecekan browser untuk memastikan window aman di SSR Next.js
     if (typeof window === 'undefined') return;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const frame = window.requestAnimationFrame(() => {
+        setIsVisible(true);
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
           // Putus observer jika sudah terpicu agar performa web tetap enteng
-          if (sectionRef.current) observer.unobserve(sectionRef.current);
+          observer.disconnect();
         }
       },
       { 
@@ -37,13 +46,9 @@ export default function AboutSection() {
       }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(section);
 
-    return () => {
-      if (sectionRef.current) observer.unobserve(sectionRef.current);
-    };
+    return () => observer.disconnect();
   }, []);
 
   // Base style untuk element sebelum di-scroll (transparan & agak ke bawah)

@@ -3,7 +3,7 @@ import { notoSans } from "./fonts";
 import {getLanguage} from "@/lib/i18n/server";
 import LanguageProvider, {T} from "@/components/layout/LanguageProvider";
 import HighlightProvider from "@/components/layout/HighlightProvider";
-import {getHighlights} from "@/lib/highlights";
+import {getHighlightSnapshot} from "@/lib/highlights";
 import {getSettings} from "@/lib/settings";
 import PublicChrome from "@/components/layout/PublicChrome";
 import JsonLd from "@/components/ui/JsonLd";
@@ -29,8 +29,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const [settings,language]=await Promise.all([getSettings(),getLanguage()]);
-  const generatedAt=Date.now();
-  const highlights=await getHighlights(settings.highlight,generatedAt);
+  const {generatedAt,highlights}=await getHighlightSnapshot(settings.highlight);
   return (
     <html lang={language} className={notoSans.variable} suppressHydrationWarning>
       <body 

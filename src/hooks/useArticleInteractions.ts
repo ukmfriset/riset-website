@@ -10,9 +10,7 @@ export function useArticleInteractions(title:string,kind='artikel') {
   useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
 
   useEffect(() => {
-    setMounted(true);
     const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    checkMobile();
     window.addEventListener("resize", checkMobile);
 
     let frame: number | null = null;
@@ -25,12 +23,17 @@ export function useArticleInteractions(title:string,kind='artikel') {
     const onScroll = () => {
       if (frame === null) frame = window.requestAnimationFrame(updateProgress);
     };
-    updateProgress();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    setIsVisible(true);
+    const initialFrame = window.requestAnimationFrame(() => {
+      setMounted(true);
+      checkMobile();
+      onScroll();
+      setIsVisible(true);
+    });
 
     return () => {
+      window.cancelAnimationFrame(initialFrame);
       window.removeEventListener("resize", checkMobile);
       window.removeEventListener("scroll", onScroll);
       if (frame !== null) window.cancelAnimationFrame(frame);

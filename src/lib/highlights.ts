@@ -11,3 +11,10 @@ export async function getHighlights(settings:HighlightSettings, now:number) {
     return [];
   }
 }
+
+// Keep the request timestamp and publication selection in the same server snapshot.
+export async function getHighlightSnapshot(settings: HighlightSettings) {
+  const generatedAt = Date.now();
+  const highlights = await getHighlights(settings, generatedAt);
+  return { generatedAt, highlights };
+}

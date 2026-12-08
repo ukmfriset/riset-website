@@ -20,12 +20,21 @@ export default function AchievementSection({ prestasiList = [] }: { prestasiList
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const frame = window.requestAnimationFrame(() => {
+        setIsVisible(true);
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          if (sectionRef.current) observer.unobserve(sectionRef.current);
+          observer.disconnect();
         }
       },
       { 
@@ -34,11 +43,9 @@ export default function AchievementSection({ prestasiList = [] }: { prestasiList
       }
     );
 
-    if (sectionRef.current) observer.observe(sectionRef.current);
+    observer.observe(section);
 
-    return () => {
-      if (sectionRef.current) observer.unobserve(sectionRef.current);
-    };
+    return () => observer.disconnect();
   }, []);
 
   const getAnimatedStyle = (delay: string) => ({
