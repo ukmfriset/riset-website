@@ -1,7 +1,7 @@
 /* ============================================
-1. GOOGLE FONTS — Noto Sans
+1. TYPOGRAPHY — Noto Sans via next/font
 ============================================ */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
 
 /* ============================================
 2. TAILWIND DIRECTIVES
@@ -16,10 +16,10 @@
 @layer base {
   :root {
     /* Font Variables */
-    --font-heading: 'Noto Sans', sans-serif;
-    --font-body: 'Noto Sans', sans-serif;
-    --font-display: 'Noto Sans', sans-serif;
-    --font-ui: 'Noto Sans', sans-serif;
+    --font-heading: var(--font-noto-sans, "Noto Sans", Arial, sans-serif);
+    --font-body: var(--font-noto-sans, "Noto Sans", Arial, sans-serif);
+    --font-display: var(--font-noto-sans, "Noto Sans", Arial, sans-serif);
+    --font-ui: var(--font-noto-sans, "Noto Sans", Arial, sans-serif);
 
     /* Brand & Struktur Utama */
     --color-brand-orange: #FF6600;
@@ -52,7 +52,7 @@
 
   /* === Font Global === */
   html {
-    font-family: 'Noto Sans', sans-serif;
+    font-family: var(--font-noto-sans, "Noto Sans", Arial, sans-serif);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -61,7 +61,7 @@
   }
 
   body {
-    font-family: 'Noto Sans', sans-serif;
+    font-family: var(--font-noto-sans, "Noto Sans", Arial, sans-serif);
     font-weight: 500;
     color: var(--color-text-muted);
     background-color: #ffffff;
@@ -80,7 +80,7 @@
   h4,
   h5,
   h6 {
-    font-family: 'Noto Sans', sans-serif;
+    font-family: var(--font-noto-sans, "Noto Sans", Arial, sans-serif);
     font-weight: 700;
     color: var(--color-dark-slate);
     letter-spacing: -0.02em;
@@ -189,4 +189,11 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+}
+/* Public typography: unlayered rules take precedence over framework resets. */
+html, body {
+  font-family: var(--font-body);
+}
+button, input, select, textarea, optgroup {
+  font-family: inherit;
 }

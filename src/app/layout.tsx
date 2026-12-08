@@ -1,3 +1,4 @@
+import { notoSans } from "./fonts";
 
 import {getLanguage} from "@/lib/i18n/server";
 import LanguageProvider, {T} from "@/components/layout/LanguageProvider";
@@ -31,7 +32,7 @@ export default async function RootLayout({
   const generatedAt=Date.now();
   const highlights=await getHighlights(settings.highlight,generatedAt);
   return (
-    <html lang={language} suppressHydrationWarning>
+    <html lang={language} className={notoSans.variable} suppressHydrationWarning>
       <body 
         suppressHydrationWarning={true}
       >
