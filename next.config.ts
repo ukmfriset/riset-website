@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
+import legacyRedirects from "./src/data/legacy-redirects.json";
 
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   poweredByHeader: false,
+  async redirects() {
+    return legacyRedirects;
+  },
   async headers() {
     return [{source:'/:path*',headers:[
       {key:'X-Content-Type-Options',value:'nosniff'},
