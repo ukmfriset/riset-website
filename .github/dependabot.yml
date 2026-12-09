@@ -1,11 +1,24 @@
 version: 2
+
 updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
+
+    open-pull-requests-limit: 10
+
     groups:
-      # Nama grup bebas, ini akan menggabungkan semua update npm ke dalam 1 PR
-      semua-update-npm:
+      npm-patch-updates:
+        applies-to: version-updates
         patterns:
           - "*"
+        update-types:
+          - "patch"
+
+      npm-minor-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
