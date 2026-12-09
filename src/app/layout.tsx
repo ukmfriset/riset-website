@@ -8,6 +8,7 @@ import {getSettings} from "@/lib/settings";
 import PublicChrome from "@/components/layout/PublicChrome";
 import JsonLd from "@/components/ui/JsonLd";
 import { siteUrl } from "@/lib/site";
+import { buildOrganizationIdentity } from "@/lib/organization-identity.mjs";
 import "./globals.css";
 import "./interaction-focus.css";
 import Navbar from "@/components/layout/Navbar";
@@ -32,17 +33,17 @@ export default async function RootLayout({
   const {generatedAt,highlights}=await getHighlightSnapshot(settings.highlight);
   return (
     <html lang={language} className={notoSans.variable} suppressHydrationWarning>
-      <body 
+      <body
         suppressHydrationWarning={true}
       >
         <LanguageProvider initialLanguage={language}>
         <HighlightProvider settings={settings.highlight} items={highlights} generatedAt={generatedAt}>
         {/* Navigasi Utama Atas */}
-        <PublicChrome analytics><a href="#page-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-white focus:p-3"><T text={"Lewati navigasi"} /></a><Navbar settings={settings} /><JsonLd data={{"@context":"https://schema.org","@type":"WebSite",name:settings.organization,url:siteUrl}} /><JsonLd data={{"@context":"https://schema.org","@type":"Organization",name:settings.organization,url:siteUrl,logo:siteUrl+"/Logo-UKMFRiset.png"}} /></PublicChrome>
-        
+        <PublicChrome analytics><a href="#page-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-white focus:p-3"><T text={"Lewati navigasi"} /></a><Navbar settings={settings} /><JsonLd data={buildOrganizationIdentity(siteUrl, settings)} /></PublicChrome>
+
         {/* Konten Halaman Utama */}
         <div id="page-content" tabIndex={-1}>{children}</div>
-        
+
         {/* Footer 4 Kolom Hitam Premium */}
         <PublicChrome><Footer settings={settings} /><BackToTop /></PublicChrome>
 
