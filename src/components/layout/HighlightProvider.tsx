@@ -16,7 +16,7 @@ export default function HighlightProvider({settings,items,generatedAt,children}:
   },[]);
   const value=useMemo(()=>{
     const recent=items.filter(item=>isRecent(item.day,now,settings.badgeDays));
-    return {settings, announcements:settings.enabled?items.filter(item=>isRecent(item.day,now,settings.announcementDays)).slice(0,settings.limit):[],recentLinks:new Set(recent.map(item=>item.link)),recentKinds:new Set(recent.map(item=>item.kind))};
+    return {settings, announcements:settings.enabled?items.filter(item=>item.kind!=="partnerEvent"&&item.kind!=="partnerRelease"&&isRecent(item.day,now,settings.announcementDays)).slice(0,settings.limit):[],recentLinks:new Set(recent.map(item=>item.link)),recentKinds:new Set(recent.map(item=>item.kind))};
   },[items,now,settings]);
   return <HighlightContext.Provider value={value}>{children}</HighlightContext.Provider>;
 }

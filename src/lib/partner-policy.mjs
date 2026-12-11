@@ -1,0 +1,8 @@
+import {dateDay,jakartaDay} from './highlight-utils.mjs';
+export const partnerCategories = ['Lomba','Seminar','Webinar','Pelatihan','Kegiatan Lainnya'];
+export function partnerPath(kind,slug) { return `/media-partner/${kind==='partnerEvent'?'kegiatan':'rilis'}/${encodeURIComponent(slug)}`; }
+export function validPartnerSlug(slug) { return typeof slug==='string' && slug.length<=200 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug); }
+export function safePartnerUrl(value) { try {const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null;}catch{return null;} }
+export function isPartnerVisible(row,now=Date.now()) {const day=dateDay(row.publishedAt);return ['partnerEvent','partnerRelease'].includes(row.kind)&&validPartnerSlug(row.slug)&&day!==null&&day<=jakartaDay(now)&&typeof row.title==='string'&&!!row.title.trim()&&typeof row.partner==='string'&&!!row.partner.trim();}
+export function canIndexPartner(row,now=Date.now()) {return !row.preview&&isPartnerVisible(row,now)&&row.indexApproved===true&&row.duplicate!==true&&typeof row.body==='string'&&row.body.trim().length>=300&&typeof row.excerpt==='string'&&row.excerpt.trim().length>=60&&!!safePartnerUrl(row.sourceUrl);}
+export function partnerEventStatus(row,now=Date.now()) {const today=jakartaDay(now),end=dateDay(row.eventEnd)??dateDay(row.eventDate),deadline=dateDay(row.deadline);if(end!==null&&end<today)return 'Kegiatan selesai';if(deadline===null)return 'Cek informasi pendaftaran';if(deadline<today)return 'Pendaftaran ditutup';if(deadline-today<=3)return 'Segera ditutup';return 'Pendaftaran dibuka';}

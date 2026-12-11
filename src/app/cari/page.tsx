@@ -1,3 +1,5 @@
+import {getPartners} from "@/sanity/lib/partners";
+import PartnerCards from "@/components/media-partner/PartnerCards";
 
 import {getLanguage} from "@/lib/i18n/server";
 import {translate} from "@/lib/i18n/dictionary.mjs";
@@ -16,6 +18,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Lis
   const params = await searchParams;
   const q = parseList(params).q;
   const data = q ? await listContent('all', params) : null;
+  const partnerResults=q?(await getPartners().catch(error=>{console.error('Partner search unavailable',error);return [];})).filter(r=>[r.title,r.partner,r.excerpt,r.category].join(' ').toLowerCase().includes(q.toLowerCase())):[];
   return (
     <main className={styles.search} style={{paddingTop: "clamp(40px, 4vw, 64px)"}}>
       <section className={styles.wrap} aria-labelledby="search-heading">
@@ -45,13 +48,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<Lis
               </div>
               <span className={styles.arrow} aria-hidden="true">↗</span>
             </Link>)}
-          </div> : <div className={styles.empty}><strong>{t("Tidak ada konten yang ditemukan.")}</strong><p>{t("Coba kata kunci lain atau gunakan judul yang lebih singkat.")}</p></div>}
+          </div> : <div className={styles.empty}><strong>{t(partnerResults.length ? "Tidak ada berita atau karya RISET yang cocok." : "Tidak ada konten yang ditemukan.")}</strong><p>{t("Coba kata kunci lain atau gunakan judul yang lebih singkat.")}</p></div>}
           {data.pages > 1 && <nav aria-label={t("Halaman hasil pencarian")} className={styles.pager}>
             {data.page > 1 && <Link href={listUrl('/cari', q, data.page - 1)}>{t("← Sebelumnya")}</Link>}
             <span>{t("Halaman")}{" "} {data.page} / {data.pages}</span>
             {data.page < data.pages && <Link href={listUrl('/cari', q, data.page + 1)}>{t("Berikutnya →")}</Link>}
           </nav>}
         </> : <div className={styles.empty}>{t("Masukkan kata kunci untuk mulai menjelajahi konten.")}</div>}
+        {q && partnerResults.length>0 && <section style={{marginTop:40}}><h2 className={styles.heading}>{t("Publikasi Mitra")} ({partnerResults.length})</h2><PartnerCards rows={partnerResults.slice(0,6)}/>{partnerResults.length>6&&<p style={{marginTop:16}}><Link href={`/media-partner/kegiatan?q=${encodeURIComponent(q)}`}>{t("Info Lomba & Kegiatan")}</Link>{" · "}<Link href={`/media-partner/kegiatan?archive=1&q=${encodeURIComponent(q)}`}>{t("Arsip kegiatan")}</Link>{" · "}<Link href={`/media-partner/rilis?q=${encodeURIComponent(q)}`}>{t("Rilis Berita Mitra")}</Link></p>}</section>}
       </section>
     </main>
   );

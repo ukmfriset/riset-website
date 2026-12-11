@@ -15,7 +15,7 @@ test('homepage and other card accent offsets are preserved',()=>{
 });
 test('highlight is attached to header and mobile overlay uses matching offset',()=>{
  const nav=read('src/components/layout/Navbar.tsx');
- assert.match(nav,/height: headerHeight, width/);assert.match(nav,/top: headerHeight/);assert.match(nav,/<AnnouncementBar/);assert.equal([...nav.matchAll(/<NewDot\s*\/>/g)].length,4);
+ assert.match(nav,/height: headerHeight, width/);assert.match(nav,/top: headerHeight/);assert.match(nav,/<AnnouncementBar/);assert.equal([...nav.matchAll(/<NewDot\s*\/>/g)].length,6);assert.equal([...nav.matchAll(/hasPartner && <NewDot\s*\/>/g)].length,2);
 });
 test('hero change only overrides primary button text and shared card contains highlight',()=>{
  assert.match(read('src/components/sections/Hero.tsx'),/className="hero-cta hero-cta-primary" style=\{\{color:"#FFFFFF"\}\}/);

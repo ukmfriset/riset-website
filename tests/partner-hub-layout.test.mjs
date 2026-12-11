@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('hub home shows real publication cards directly and keeps compact navigation',()=>{const s=read('src/components/media-partner/Hub.tsx').split('export async function HubHome(){')[1];assert.match(s,/await getPartners\(\)/);assert.match(s,/<PartnerCards rows=\{events.slice\(0,3\)\}/);assert.match(s,/<PartnerCards rows=\{releases.slice\(0,3\)\}/);assert.doesNotMatch(s,/styles.tile/);assert.match(s,/partnerEventStatus\(row\)!=='Kegiatan selesai'/);});
+test('card thumbnails are compact and full posters remain visible in detail',()=>{const css=read('src/components/media-partner/Hub.module.css');assert.match(css,/\.poster img\{object-fit:cover;object-position:center top\}/);assert.match(css,/\.poster\{position:relative;height:200px;flex-shrink:0/);assert.match(css,/\.releasePoster img\{object-fit:cover;object-position:center\}/);assert.match(css,/\.detailPoster img\{max-height:850px;object-fit:contain\}/);});
+test('release gallery is optional and wired through CMS query and detail',()=>{assert.match(read('src/sanity/schemaTypes/partner.ts'),/name:'gallery'/);assert.match(read('src/sanity/lib/partners.ts'),/"gallery":gallery\[defined\(asset->url\)\]/);assert.match(read('src/components/media-partner/PartnerDetail.tsx'),/row.gallery.map/);});
+test('preview assets exist and are marked simulation',()=>{for(const name of ['lomba','seminar','arsip','rilis']){const url=new URL('../public/media-partner-demo/'+name+'.svg',import.meta.url);assert.ok(existsSync(url));assert.match(readFileSync(url,'utf8'),/SIMULASI/);}});
