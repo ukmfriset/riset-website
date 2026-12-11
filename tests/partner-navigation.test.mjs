@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {partnerPageNumbers,relatedPartners} from '../src/lib/partner-navigation.mjs';
+import {pageBounds} from '../src/lib/list-utils.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('numbered pagination includes endpoints and bounded neighbor pages',()=>{assert.deepEqual(partnerPageNumbers(1,1),[1]);assert.deepEqual(partnerPageNumbers(1,2),[1,2]);assert.deepEqual(partnerPageNumbers(10,20),[1,'...',8,9,10,11,12,'...',20]);assert.deepEqual(pageBounds(2,12,9),{page:2,pages:2,start:9,end:18});});
+const now=Date.parse('2026-12-11T00:00:00Z');const event=(slug,extra={})=>({kind:'partnerEvent',slug,title:slug,partner:'Mitra A',category:'Lomba',publishedAt:'2026-12-10',deadline:'2026-12-31',...extra});
+test('related events prioritize category and partner, exclude current and closed events',()=>{const current=event('current');const rows=[current,event('other',{category:'Seminar'}),event('same-category',{partner:'Mitra B'}),event('same-both'),event('closed',{deadline:'2026-12-01'}),event('ended',{eventDate:'2026-12-01'}),event('release',{kind:'partnerRelease'})];assert.deepEqual(relatedPartners(current,rows,now).map(r=>r.slug),['same-both','same-category','other']);});
+test('related releases prefer same partner and never include events',()=>{const current=event('current',{kind:'partnerRelease'});assert.deepEqual(relatedPartners(current,[current,event('event'),event('other',{kind:'partnerRelease',partner:'B'}),event('same',{kind:'partnerRelease'})],now).map(r=>r.slug),['same','other']);});
+test('list navigation retains filters and count derives from current filtered rows',()=>{const s=read('src/components/media-partner/PartnerList.tsx');assert.match(s,/visible.length/);assert.match(s,/rows.length/);assert.match(s,/all.length/);assert.match(s,/s.set\('category',category\)/);assert.match(s,/s.set\('archive','1'\)/);assert.match(s,/aria-current/);});
+test('detail contains related cards and return link; cooperation includes website benefit',()=>{const s=read('src/components/media-partner/PartnerDetail.tsx');assert.match(s,/relatedPartners\(row,await getPartners\(\)\)/);assert.match(s,/PartnerCards rows=\{related\}/);assert.match(s,/Kembali ke Info Lomba & Kegiatan/);assert.match(read('src/components/media-partner/Cooperation.tsx'),/Publikasi di Website UKM-F RISET/);});

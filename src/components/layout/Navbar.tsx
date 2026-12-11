@@ -23,6 +23,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
   const headerHeight=75+(showAnnouncement?ANNOUNCEMENT_HEIGHT:0);
   const hasWork=["artikel","essay","cerpen","puisi"].some(kind=>recentKinds.has(kind));
   const hasNews=recentKinds.has("news");
+  const hasPartner=recentKinds.has("partnerEvent")||recentKinds.has("partnerRelease");
   const active = (href: string) => pathname === href || pathname.startsWith(href + '/');
   useEffect(() => {
     const media = window.matchMedia('(max-width: 1279px)');
@@ -175,7 +176,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <Handshake size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                Media Partner
+                Media Partner {hasPartner && <NewDot />}
               </Link>
               <Link 
                 href="/kontak" aria-current={active("/kontak") ? "page" : undefined} 
@@ -320,7 +321,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <Handshake size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            Media Partner
+            Media Partner {hasPartner && <NewDot />}
           </Link>
           <Link 
             href="/kontak" aria-current={active("/kontak") ? "page" : undefined} 
