@@ -55,6 +55,12 @@
     },
     "skills": {
       "tar": "8.1.5"
+    },
+    "node-html-parser": {
+      "css-select": "7.0.0"
+    },
+    "css-select": {
+      "css-what": "8.1.0"
     }
   },
   "allowScripts": {
