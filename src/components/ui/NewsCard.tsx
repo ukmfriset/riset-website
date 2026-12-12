@@ -6,7 +6,7 @@ import {formatIndonesianDate} from "@/lib/date-formatter";
 import {extractTextFromBlocks} from "@/lib/article";
 
 import Image from "next/image";
-import { BookOpen, Newspaper, PenLine, FileText } from "lucide-react";
+import { BookOpen, Newspaper, PenLine, FileText, Trophy, GraduationCap, Monitor, CalendarDays } from "lucide-react";
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -25,6 +25,10 @@ export interface CardItem {
   content?: unknown; // Digunakan sebagai sumber cadangan untuk excerpt otomatis
   link: string;
   role?: string;
+  partnerStatus?: string;
+  partnerDeadline?: string;
+  poster?: boolean;
+  preview?: boolean;
 }
 
 interface NewsCardProps {
@@ -32,7 +36,8 @@ interface NewsCardProps {
   delay: string;
   isVisible: boolean;
   index: number;
-  variant?: "news" | "work" | "home";
+  headingLevel?: 2 | 3;
+  variant?: "news" | "work" | "home" | "partner";
 }
 
 function getCategoryEmoji(category: string, work: boolean): string {
@@ -47,8 +52,9 @@ function getCategoryEmoji(category: string, work: boolean): string {
 // ✅ Fungsi ekstraksi otomatis teks dari struktur content Sanity jika excerpt kosong
 
 
-export default function NewsCard({ item, delay, isVisible, index, variant = "news" }: NewsCardProps) {
+export default function NewsCard({ item, delay, isVisible, index, headingLevel = 3, variant = "news" }: NewsCardProps) {
   const {t,language}=useLanguage();
+  const Heading = headingLevel === 2 ? "h2" : "h3";
 
   const {recentLinks}=useHighlights();
   const isNew=recentLinks.has(item.link);
@@ -58,7 +64,7 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
   const isHovered = hovered || focused;
   const hasImage = Boolean(item.image && failedImage !== item.image);
   
-  const PlaceholderIcon = variant === "work" ? (item.category.toLowerCase().includes("puisi") ? PenLine : item.category.toLowerCase().includes("essay") ? FileText : BookOpen) : Newspaper;
+  const PlaceholderIcon = variant === "partner" ? (item.category === "Lomba" ? Trophy : item.category === "Seminar" ? GraduationCap : item.category === "Webinar" ? Monitor : item.category === "Pelatihan" ? BookOpen : item.poster ? CalendarDays : Newspaper) : variant === "work" ? (item.category.toLowerCase().includes("puisi") ? PenLine : item.category.toLowerCase().includes("essay") ? FileText : BookOpen) : Newspaper;
   const cardAccent = getAccentColor(index, variant === "home" ? 0 : 1);
   const categoryAccent = getAccentColorByString(item.category);
 
@@ -90,7 +96,8 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
         opacity: focused ? 1 : animatedStyle.opacity,
         transform: isHovered ? 'translateY(-6px)' : animatedStyle.transform,
         transition: isHovered ? 'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease' : animatedStyle.transition,
-        height: '100%'
+        height: '100%',
+        minWidth: 0
       }}
     >
       <div style={{
@@ -107,8 +114,9 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
       }}>
         {hasImage && item.image ? (
           <>
-            <Image fill sizes="(max-width: 768px) 100vw, 400px" src={item.image} onError={() => setFailedImage(item.image)} alt={item.imageAlt || item.title} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: isHovered ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.5s ease' }} />
-            <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to top, ${cardAccent.bg} 60%, transparent 100%)`, mixBlendMode: 'multiply', pointerEvents: 'none', transition: 'opacity 0.3s ease', opacity: isHovered ? 0.8 : 1 }} />
+            <Image fill sizes="(max-width: 768px) 100vw, 400px" src={item.image} unoptimized={item.preview === true} onError={() => setFailedImage(item.image)} alt={item.imageAlt || item.title} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%',
+        minWidth: 0, objectFit: 'cover', objectPosition: item.poster ? 'center top' : 'center', transform: isHovered ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.5s ease' }} />
+            <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to top, ${cardAccent.bg} 60%, transparent 100%)`, mixBlendMode: cardAccent.bg === 'var(--accent-gray-bg)' && (variant === 'home' || variant === 'partner') ? 'normal' : 'multiply', pointerEvents: 'none', transition: 'opacity 0.3s ease', opacity: cardAccent.bg === 'var(--accent-gray-bg)' && (variant === 'home' || variant === 'partner') ? (isHovered ? 0.20 : 0.34) : (isHovered ? 0.8 : 1) }} />
           </>
         ) : (
           <span style={{ fontSize: '48px', opacity: 0.5, filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.1))" }}>
@@ -116,7 +124,7 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
           </span>
         )}
 
-        <div style={{ position: 'absolute', top: '14px', left: '14px', right: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 1 }}>
+        <div style={{ position: 'absolute', top: '14px', left: '14px', right: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: variant === 'partner' ? 'wrap' : 'nowrap', zIndex: 1 }}>
           <span style={{ fontFamily: 'var(--font-heading)', fontSize: '11px', fontWeight: 800, color: categoryAccent.text, backgroundColor: '#ffffff', padding: '6px 14px', borderRadius: '50px', boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}>
             {t(item.category)}
           </span>
@@ -129,9 +137,9 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
 
       <div style={{ padding: '24px 16px 16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', marginBottom: '12px' }}>
-          <h3 lang="id" style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0, lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          <Heading lang="id" style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 800, color: 'var(--color-dark-slate)', margin: 0, lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {item.title}
-          </h3>
+          </Heading>
           <span style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: isHovered ? cardAccent.bg : '#F1F5F9', color: isHovered ? cardAccent.text : '#94A3B8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', fontWeight: 700, flexShrink: 0, transform: isHovered ? 'rotate(45deg)' : 'rotate(0deg)', transition: 'background-color 0.3s ease, color 0.3s ease, transform 0.3s ease' }}>
             ↗
           </span>
@@ -155,6 +163,7 @@ export default function NewsCard({ item, delay, isVisible, index, variant = "new
           </p>
         )}
 
+        {variant === 'partner' && item.partnerStatus && <div style={{display:'flex',flexDirection:'column',gap:6,marginBottom:16,fontSize:12,color:'var(--color-text-muted)'}}><span style={{alignSelf:'flex-start',borderRadius:50,padding:'5px 12px',backgroundColor:'var(--accent-gray-bg)',color:'var(--accent-gray-text)',fontWeight:700}}>{t(item.partnerStatus)}</span>{item.partnerDeadline && <span>{t('Deadline pendaftaran')}: {formatIndonesianDate(item.partnerDeadline,language)}</span>}</div>}
         {/* Bagian Penulis yang diratakan sejajar di bawah dengan marginTop: auto */}
         <div style={{ marginTop: 'auto', paddingTop: '16px', borderTop: '1px solid #F1F5F9', ...(variant === 'home' ? {display: 'flex', flexDirection: 'column', gap: '2px'} as const : {}) }}>
           <span style={{ fontFamily: 'var(--font-body)', fontSize: '12.5px', fontWeight: 700, color: 'var(--color-dark-slate)' }}>

@@ -83,3 +83,14 @@
  .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}.form label,.filterField{min-width:0;font-size:12px;gap:5px}.form label:first-child,.form .submit{grid-column:1/-1}.form input,.filterTrigger{font-size:13px;padding:9px 10px;min-height:44px;box-sizing:border-box;width:100%}.form .submit{min-height:44px;padding:9px 16px;font-size:13px}.filterOption{font-size:12px;min-height:44px}
  .empty{padding:24px 14px;font-size:13px;line-height:1.5;border-radius:16px}.listSummary{margin-top:28px;padding:24px 16px}.summaryInner{gap:12px}.summaryInner h2{font-size:18px;margin-bottom:5px}.summaryInner p{font-size:12px}.summaryBadges{gap:6px}.summaryBadges span{font-size:11px;padding:7px 10px}.homeSection{margin-bottom:24px}.sectionHeading h2{font-size:18px}.sectionHeading .more{font-size:12px}.relatedSection>h2{font-size:20px}.card h2,.card h3{font-size:17px}.card p{font-size:13px}.card{padding:12px;gap:9px;border-radius:24px}
 }
+
+/* V7.3: shared RISET header and pill navigation. */
+.header h1 em{font-family:var(--font-display);font-style:italic;color:var(--accent-gray-text)}
+.header p{font-family:var(--font-body);font-size:16px;max-width:760px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:none}
+.tabs a{border-radius:999px;padding:12px 24px;min-height:44px;box-sizing:border-box;box-shadow:0 4px 12px #0f172a08;transition:background .2s,border-color .2s,box-shadow .2s}
+.tabs a[aria-current=page]{background:var(--accent-gray-bg);color:var(--color-dark-slate);border-color:var(--accent-gray-border);box-shadow:0 6px 14px #0f172a12}
+.tabs a:hover{border-color:var(--accent-gray-border)}
+.tabs a:focus-visible{outline:2px solid var(--accent-gray-text);outline-offset:3px}
+@media(max-width:560px){.header p{font-size:13px}.tabs{gap:6px}.tabs a{font-size:11px;min-height:44px;padding:8px 12px;border-radius:999px;flex:0 1 auto}}
+@media(prefers-reduced-motion:reduce){.tabs a{transition:none}}

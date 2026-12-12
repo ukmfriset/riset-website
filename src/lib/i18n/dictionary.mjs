@@ -86,7 +86,6 @@ export const dictionary = {
   "Kirim Proposal": "Submit Proposal",
   "Halaman tidak ditemukan": "Page not found",
   "BERITA TERKINI": "LATEST NEWS",
-  "Kabar": "Latest",
   "Terbaru": "News",
   "Cari berita": "Search news",
   "Cari berita...": "Search news...",
@@ -354,6 +353,19 @@ export const dictionary = {
   "Anggota KWU": "KWU Member",
   "CO KWU": "KWU Coordinator",
   "Anggota PR": "PR Member",
+  "Kabar Kolaborasi": "Collaboration Updates",
+  "Mari Berkolaborasi": "Let’s Collaborate",
+  "Total Kabar Kolaborasi": "Total Collaboration Updates",
+  "Kabar Kolaborasi Terkait": "Related Collaboration Updates",
+  "Kembali ke Kabar Kolaborasi": "Back to Collaboration Updates",
+  "publikasi kolaborasi": "collaboration publications",
+  "Cari publikasi kolaborasi...": "Search collaboration publications...",
+  "Berbagi kabar, membuka kesempatan, dan memperluas ruang untuk terus membawa #SemangatBerkarya.": "Sharing stories, opening doors, and making more room for #SemangatBerkarya.",
+  "Jelajahi berbagai kesempatan untuk mengasah potensi, menambah pengalaman, dan melangkah lebih jauh dalam berkarya.": "Explore opportunities to sharpen your skills, gain experience, and take your next step in creating.",
+  "Ragam cerita, inspirasi, dan langkah nyata dari para rekan berkarya dalam menyebarkan semangat perubahan.": "Stories, inspiration, and real steps from fellow creators spreading the spirit of change.",
+  "Punya kegiatan yang ingin dikenal lebih luas? Mari sebarkan #SemangatBerkarya bersama UKM-F RISET, tanpa dipungut biaya.": "Have an event you want more people to know about? Share #SemangatBerkarya with UKM-F RISET, free of charge.",
+  "Publikasi Kolaborasi": "Collaboration Publications",
+  "Belum ada publikasi kolaborasi yang tersedia.": "No collaboration publications available yet.",
   "CO PR": "PR Coordinator"
 };
 export function translate(language, text) { const entries = language === "en" ? dictionary : language === "mad" ? madureseDictionary : language === "jv" ? javaneseDictionary : null; return entries && Object.hasOwn(entries, text) ? entries[text] : text; }
