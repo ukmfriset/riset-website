@@ -56,6 +56,6 @@ Perubahan dikembangkan melalui feature branch, diperiksa oleh GitHub Actions dan
 
 ---
 
-Dikembangkan untuk UKM-F RISET Universitas Trunojoyo Madura.
+Dikembangkan untuk UKM-F RISET Fakultas Ilmu Sosial dan Ilmu Budaya Universitas Trunojoyo Madura.
 
 **Made with Love · #SemangatBerkarya**
