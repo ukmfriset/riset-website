@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UKM-F RISET — Official Website
 
-## Getting Started
+**Satu ruang untuk berkarya, berbagi inspirasi, dan membuka kesempatan.**
 
-First, run the development server:
+Website resmi Unit Kegiatan Mahasiswa Fakultas Riset (UKM-F RISET), Fakultas Ilmu Sosial dan Ilmu Budaya, Universitas Trunojoyo Madura. Dikembangkan sebagai pusat informasi, publikasi karya, dokumentasi prestasi, dan kolaborasi mahasiswa dalam semangat **#SemangatBerkarya**.
+
+[![Website](https://img.shields.io/badge/Website-ukmfriset.or.id-FF6600)](https://ukmfriset.or.id) ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white) ![Sanity](https://img.shields.io/badge/Sanity-CMS-F03E2F?logo=sanity&logoColor=white)
+
+## Fitur Utama
+
+| Fitur | Deskripsi |
+| --- | --- |
+| Etalase Karya | Publikasi esai, artikel, cerpen, dan puisi anggota. |
+| Hall of Fame | Dokumentasi prestasi regional, nasional, dan internasional. |
+| Berita | Informasi dan dokumentasi kegiatan resmi organisasi. |
+| Media Partner | Ruang Kolaborasi, Info Lomba & Kegiatan, Kabar Kolaborasi, dan Mari Berkolaborasi. |
+| Profil Organisasi | Informasi organisasi, kepengurusan, dan riwayat ketua umum. |
+| Sanity Studio | Pengelolaan konten melalui CMS, termasuk riwayat organisasi mitra dan galeri dokumentasi. |
+
+## Apa yang Menarik?
+
+- **Design system khas FISIB:** lima warna identitas, siklus aksen card, gradasi, dan desain responsif yang konsisten.
+- **Empat bahasa:** Indonesia, Inggris, Madura (Engghi-Enten), dan Jawa (Krama Lugu), tanpa mengubah bahasa asli publikasi.
+- **Informasi terbaru:** announcement slider dan badge BARU berdasarkan tanggal publikasi.
+- **Publikasi yang mudah dijelajahi:** pencarian, filter kategori, pagination, arsip kegiatan, dan rekomendasi publikasi terkait.
+- **SEO terstruktur:** metadata, sitemap, RSS, structured data, serta kebijakan indexing khusus konten kolaborasi.
+- **Ekosistem terintegrasi:** Shared Content API untuk berbagi data publik organisasi, karya, dan prestasi dengan ORION dan TONGSIS.
+- **Kualitas terjaga:** TypeScript, ESLint, automated tests, production build, dependency audit, dan Pull Request dengan pemeriksaan CI.
+
+## Teknologi
+
+Next.js 16 · React 19 · TypeScript 6 · Tailwind CSS 4 · CSS Modules · Sanity CMS · Node.js 26 · GitHub Actions · Vercel
+
+## Pengembangan Lokal
+
+```bash
+npm ci
+```
+
+Salin `.env.example` menjadi `.env.local`, lalu sesuaikan konfigurasi Sanity dan website. Jangan menyimpan secret atau `.env.local` di repository.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000` untuk website dan `http://localhost:3000/admin` untuk Sanity Studio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Sebelum membuka Pull Request:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run check
+npm audit --audit-level=moderate
+```
 
-## Learn More
+Perubahan dikembangkan melalui feature branch, diperiksa oleh GitHub Actions dan Vercel Preview, kemudian digabungkan ke `main` melalui Squash and Merge.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Dikembangkan untuk UKM-F RISET Universitas Trunojoyo Madura.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Made with Love · #SemangatBerkarya**
