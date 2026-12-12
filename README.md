@@ -4,7 +4,7 @@
 
 Website resmi Unit Kegiatan Mahasiswa Fakultas Riset (UKM-F RISET), Fakultas Ilmu Sosial dan Ilmu Budaya, Universitas Trunojoyo Madura. Dikembangkan sebagai pusat informasi, publikasi karya, dokumentasi prestasi, dan kolaborasi mahasiswa dalam semangat **#SemangatBerkarya**.
 
-[![Website](https://img.shields.io/badge/Website-ukmfriset.or.id-FF6600)](https://ukmfriset.or.id) ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white) ![Sanity](https://img.shields.io/badge/Sanity-CMS-F03E2F?logo=sanity&logoColor=white)
+[![Website](https://img.shields.io/badge/Website-ukmfriset.or.id-FF6600)](https://ukmfriset.or.id) ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white) ![Sanity](https://img.shields.io/badge/Sanity-CMS-F03E2F?logo=sanity&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 ## Fitur Utama
 
@@ -57,5 +57,17 @@ Perubahan dikembangkan melalui feature branch, diperiksa oleh GitHub Actions dan
 ---
 
 Dikembangkan untuk UKM-F RISET Fakultas Ilmu Sosial dan Ilmu Budaya Universitas Trunojoyo Madura.
+
+## Lisensi
+
+Source code website ini dilisensikan di bawah [MIT License](./LICENSE).
+
+Sebagai bagian dari semangat berbagi ilmu, siapa pun dipersilakan mempelajari, menggunakan, dan mengembangkan source code ini sebagai referensi, inspirasi, dan benchmark pengembangan website.
+
+Lisensi ini tidak mencakup logo, identitas organisasi, foto dokumentasi, karya tulis anggota, konten publikasi, maupun aset milik pihak ketiga.
+
+Copyright © 2026 UKMF RISET FISIB UTM.
+
+Semoga setiap baris kode yang kami bagikan dapat memberikan manfaat dan menginspirasi lebih banyak karya.
 
 **Made with Love · #SemangatBerkarya**
