@@ -17,13 +17,10 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const {settings:highlightSettings, announcements, recentKinds}=useHighlights();
+  const {settings:highlightSettings, announcements}=useHighlights();
   const [dismissed,setDismissed]=useState(false);
   const showAnnouncement=!dismissed && announcements.length>0;
   const headerHeight=75+(showAnnouncement?ANNOUNCEMENT_HEIGHT:0);
-  const hasWork=["artikel","essay","cerpen","puisi"].some(kind=>recentKinds.has(kind));
-  const hasNews=recentKinds.has("news");
-  const hasPartner=recentKinds.has("partnerEvent")||recentKinds.has("partnerRelease");
   const active = (href: string) => pathname === href || pathname.startsWith(href + '/');
   useEffect(() => {
     const media = window.matchMedia('(max-width: 1279px)');
@@ -131,7 +128,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <BookOpen size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                {t("Karya")}{" "} {hasWork && <NewDot />}
+                {t("Karya")}
               </Link>
               <Link 
                 href="/prestasi" aria-current={active("/prestasi") ? "page" : undefined} 
@@ -161,7 +158,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <Newspaper size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                {t("Berita")}{" "} {hasNews && <NewDot />}
+                {t("Berita")}
               </Link>
               <Link 
                 href="/media-partner" aria-current={active("/media-partner") ? "page" : undefined} 
@@ -176,7 +173,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
                 }}
               >
                 <Handshake size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                Media Partner {hasPartner && <NewDot />}
+                Media Partner
               </Link>
               <Link 
                 href="/kontak" aria-current={active("/kontak") ? "page" : undefined} 
@@ -291,7 +288,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <BookOpen size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            {t("Karya")}{" "} {hasWork && <NewDot />}
+            {t("Karya")}
           </Link>
           <Link 
             href="/prestasi" aria-current={active("/prestasi") ? "page" : undefined} 
@@ -311,7 +308,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <Newspaper size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            {t("Berita")}{" "} {hasNews && <NewDot />}
+            {t("Berita")}
           </Link>
           <Link 
             href="/media-partner" aria-current={active("/media-partner") ? "page" : undefined} 
@@ -321,7 +318,7 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
             onMouseLeave={(e) => e.currentTarget.style.color = '#0F172A'}
           >
             <Handshake size={17} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-            Media Partner {hasPartner && <NewDot />}
+            Media Partner
           </Link>
           <Link 
             href="/kontak" aria-current={active("/kontak") ? "page" : undefined} 
@@ -367,7 +364,6 @@ export default function Navbar({settings}: {settings?: import("@/lib/settings").
   );
 }
 
-function NewDot(){const {t}=useLanguage();return <><span aria-hidden="true" style={{width:8,height:8,borderRadius:"50%",background:"var(--color-brand-orange)",display:"inline-block",flexShrink:0}}/><span className="sr-only">{t(", ada publikasi baru")}</span></>;}
 
 // Styles
 const navLinkStyle = {

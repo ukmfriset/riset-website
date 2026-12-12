@@ -3,7 +3,7 @@ import {cache} from 'react';
 import {client} from '@/sanity/client';
 import {isPartnerVisible,validPartnerSlug,type PartnerRow,type PartnerKind} from '@/lib/partner-policy.mjs';
 import {jakartaDay,dateDay,isRecent} from '@/lib/highlight-utils.mjs';
-const projection=`{"kind":_type,"slug":slug.current,title,"partner":partner->name,"logo":partner->logo.asset->url,publishedAt,category,body,excerpt,"image":image.asset->url,"imageAlt":image.alt,"gallery":gallery[defined(asset->url)]{"key":_key,"url":asset->url,alt,caption},sourceUrl,registrationUrl,deadline,eventDate,eventEnd,fee,contact,author,seoTitle,seoDescription,indexApproved,duplicate,"updated":_updatedAt}`;
+const projection=`{"kind":_type,"slug":slug.current,title,"partner":partner->name,"logo":partner->logo.asset->url,publishedAt,category,body,excerpt,"image":image.asset->url,"imageAlt":image.alt,"gallery":gallery[defined(asset->url)]{"key":_key,"url":asset->url,alt,caption},sourceName,sourceUrl,registrationUrl,deadline,eventDate,eventEnd,fee,contact,author,seoTitle,seoDescription,indexApproved,duplicate,"updated":_updatedAt}`;
 const opts={next:{revalidate:60,tags:['content','partners']}};
 const today=()=>new Date(jakartaDay(Date.now())*86400000).toISOString().slice(0,10);
 const filter=`*[_type in ["partnerEvent","partnerRelease"] && defined(slug.current) && publishedAt <= $today && !(_id in path("drafts.**"))]`;

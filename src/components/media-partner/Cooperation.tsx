@@ -4,6 +4,7 @@ import {useLanguage} from "@/components/layout/LanguageProvider";
 
 import {getAccentColor} from "@/lib/accent-cycle";
 import styles from "./Hub.module.css";
+import {HubHeader,HubNav} from './PartnerHeader';
 import Link from 'next/link';
 import { FaCheckCircle, FaTimesCircle, FaInstagram, FaDownload, FaPaperPlane } from "react-icons/fa";
 
@@ -35,28 +36,11 @@ export default function MediaPartnerPage() {
   return (
     <main style={{ width: '100%', minHeight: '100vh', backgroundColor: '#FAFAFA', paddingBottom: '120px' }}>
 
-      {/* HEADER MEDIA PARTNER */}
-      <section style={{
-        background: 'linear-gradient(to bottom, var(--accent-gray-bg) 0%, #FAFAFA 100%)',
-        padding: 'clamp(40px, 4vw, 64px) 20px 32px',
-        textAlign: 'center'
-      }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center' }}>
-          <span style={{ display: 'inline-block', background: '#ffffff', color: 'var(--accent-gray-text)', padding: '6px 16px', borderRadius: '50px', fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: '800', letterSpacing: '2px', border: '1px solid var(--accent-gray-border)' }}>
-            MEDIA PARTNER
-          </span>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: '800', color: 'var(--color-dark-slate)', margin: 0, lineHeight: 1.1 }}>
-            {t("Mari")}{" "} <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-gray-text)' }}>{t("Bekerjasama")}</span>
-          </h1>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-text-muted)', margin: 0, maxWidth: '600px' }}>
-            {t("Kirim dan promosikan kegiatan/acara kamu di UKMF Riset secara mudah, gampang dan tidak dipungut biaya apapun (GRATIS).")}
-          </p>
-        </div>
-      </section>
+      <HubHeader title="Mari Berkolaborasi" description="Punya kegiatan yang ingin dikenal lebih luas? Mari sebarkan #SemangatBerkarya bersama UKM-F RISET, tanpa dipungut biaya."/>
 
-      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 20px', display: 'flex', flexDirection: 'column', gap: '40px' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px', display: 'flex', flexDirection: 'column', gap: '40px' }}>
 
-        <nav className={styles.tabs} aria-label="Media Partner"><Link href="/media-partner/kegiatan">{t("Info Lomba & Kegiatan")}</Link><Link href="/media-partner/rilis">{t("Rilis Berita Mitra")}</Link><Link href="/media-partner/kerjasama" aria-current="page">{t("Pengajuan Kerja Sama")}</Link></nav>
+        <HubNav active="/media-partner/kerjasama"/>
         {/* KEUNTUNGAN & KEWAJIBAN */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
           <div className={styles.cooperationCard} style={{ backgroundColor: '#ffffff', padding: '40px', borderRadius: '32px', border: '1px solid #E2E8F0', borderTopColor: accents[0].border, borderTopWidth: 4 }}>

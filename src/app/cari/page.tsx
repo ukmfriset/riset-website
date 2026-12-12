@@ -55,7 +55,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Lis
             {data.page < data.pages && <Link href={listUrl('/cari', q, data.page + 1)}>{t("Berikutnya →")}</Link>}
           </nav>}
         </> : <div className={styles.empty}>{t("Masukkan kata kunci untuk mulai menjelajahi konten.")}</div>}
-        {q && partnerResults.length>0 && <section style={{marginTop:40}}><h2 className={styles.heading}>{t("Publikasi Mitra")} ({partnerResults.length})</h2><PartnerCards rows={partnerResults.slice(0,6)}/>{partnerResults.length>6&&<p style={{marginTop:16}}><Link href={`/media-partner/kegiatan?q=${encodeURIComponent(q)}`}>{t("Info Lomba & Kegiatan")}</Link>{" · "}<Link href={`/media-partner/kegiatan?archive=1&q=${encodeURIComponent(q)}`}>{t("Arsip kegiatan")}</Link>{" · "}<Link href={`/media-partner/rilis?q=${encodeURIComponent(q)}`}>{t("Rilis Berita Mitra")}</Link></p>}</section>}
+        {q && partnerResults.length>0 && <section style={{marginTop:40}}><h2 className={styles.heading}>{t("Publikasi Kolaborasi")} ({partnerResults.length})</h2><PartnerCards rows={partnerResults.slice(0,6)}/>{partnerResults.length>6&&<p style={{marginTop:16}}><Link href={`/media-partner/kegiatan?q=${encodeURIComponent(q)}`}>{t("Info Lomba & Kegiatan")}</Link>{" · "}<Link href={`/media-partner/kegiatan?archive=1&q=${encodeURIComponent(q)}`}>{t("Arsip kegiatan")}</Link>{" · "}<Link href={`/media-partner/rilis?q=${encodeURIComponent(q)}`}>{t("Kabar Kolaborasi")}</Link></p>}</section>}
       </section>
     </main>
   );
