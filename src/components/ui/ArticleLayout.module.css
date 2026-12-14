@@ -69,3 +69,38 @@
     gap: 40px;
   }
 }
+
+/* V7.4: responsive typography and editorial media, scoped to publication details. */
+.hero { padding: clamp(44px, 5vw, 88px) 24px clamp(28px, 3.5vw, 48px); }
+.title {
+  font-family: var(--font-heading);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--color-dark-slate);
+  margin: 0 0 20px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.title[data-title-tier="medium"] { font-size: 52px; }
+.title[data-title-tier="long"] { font-size: 44px; }
+.title[data-title-tier="extra-long"] { font-size: 36px; }
+.heroMedia { box-sizing: border-box; width: 100%; max-width: 1000px; margin: 0 auto 60px; padding: 0 24px; }
+.photoFrame { border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(15,23,42,.12); }
+.photoFrame img { display: block; width: 100%; height: 450px; object-fit: cover; object-position: center; }
+@media (max-width: 1024px) {
+  .title { font-size: 48px; }
+  .title[data-title-tier="medium"] { font-size: 40px; }
+  .title[data-title-tier="long"] { font-size: 34px; }
+  .title[data-title-tier="extra-long"] { font-size: 30px; }
+}
+@media (max-width: 768px) {
+  .hero { padding: 40px 16px 28px; }
+  .title { font-size: 32px; margin-bottom: 16px; }
+  .title[data-title-tier="medium"] { font-size: 28px; }
+  .title[data-title-tier="long"] { font-size: 25px; }
+  .title[data-title-tier="extra-long"] { font-size: 22px; }
+  .heroMedia { padding-inline: 16px; margin-bottom: 36px; }
+  .photoFrame img { height: 250px; }
+}

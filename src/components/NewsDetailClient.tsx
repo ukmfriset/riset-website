@@ -1,4 +1,5 @@
 "use client";
+import ArticleTitle from "@/components/ui/ArticleTitle";
 import detailStyles from "./ui/ArticleLayout.module.css";
 import {useLanguage} from "@/components/layout/LanguageProvider";
 
@@ -75,9 +76,9 @@ export default function NewsDetailClient({ article }: { article: Article | null 
 
       {/* ─── Hero Section ─── */}
       <section
+        className={detailStyles.hero}
         style={{
           background: `linear-gradient(180deg, ${categoryAccent.bg} 0%, #ffffff 100%)`,
-          padding: mobileView ? "80px 16px 40px" : "120px 24px 60px",
           position: "relative",
           overflow: "hidden",
         }}
@@ -111,7 +112,7 @@ export default function NewsDetailClient({ article }: { article: Article | null 
           }}
         >
           {/* Breadcrumb */}
-          <nav style={{ marginBottom: "24px" }}>
+          <nav style={{ marginBottom: "16px" }}>
             <Link
               href="/berita"
               style={{
@@ -144,27 +145,14 @@ export default function NewsDetailClient({ article }: { article: Article | null 
               letterSpacing: "1.5px",
               textTransform: "uppercase",
               border: `1px solid ${categoryAccent.border}`,
-              marginBottom: "20px",
+              marginBottom: "14px",
             }}
           >
             {t(article.category)}
           </span>
 
           {/* Title */}
-          <h1 lang="id"
-            style={{
-              fontFamily: "var(--font-heading)",
-              fontSize: mobileView ? "1.75rem" : "clamp(2rem, 5vw, 3.2rem)",
-              lineHeight: "1.15",
-              fontWeight: 800,
-              color: "var(--color-dark-slate)",
-              margin: "0 0 24px",
-              letterSpacing: "-0.02em",
-              overflowWrap: "anywhere",
-            }}
-          >
-            {article.title}
-          </h1>
+          <ArticleTitle title={article.title}/>
 
           {/* Meta Info */}
           <div
@@ -200,26 +188,18 @@ export default function NewsDetailClient({ article }: { article: Article | null 
 
       {/* ─── Hero Image ─── */}
       <section
+        className={detailStyles.heroMedia}
         style={{
-          maxWidth: 1000,
-          margin: "0 auto 60px",
-          padding: mobileView ? "0 16px" : "0 24px",
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? "translateY(0)" : "translateY(20px)",
           transition: "opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s",
         }}
       >
         {article.image && article.image.trim() !== "" ? (
-          <div style={{ borderRadius: "24px", overflow: "hidden", boxShadow: "0 20px 60px rgba(15, 23, 42, 0.12)" }}>
+          <div className={detailStyles.photoFrame}>
             <Image width={1000} height={450} sizes="(max-width: 768px) 100vw, 1000px"
               src={article.image}
               alt={article.imageAlt || article.title}
-              style={{
-                width: "100%",
-                height: mobileView ? "250px" : "450px",
-                objectFit: "cover",
-                display: "block",
-              }}
             />
           </div>
         ) : (
