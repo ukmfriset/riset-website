@@ -1,3 +1,4 @@
+import ArticleTitle from "@/components/ui/ArticleTitle";
 import type {Metadata} from 'next';
 import type {CSSProperties} from 'react';
 import {getAccentColorByString} from '@/lib/accent-cycle';
@@ -29,14 +30,14 @@ export default async function PartnerDetail({kind,slug}:{kind:PartnerKind;slug:s
  const related=relatedPartners(row,await getPartners());
  const back=events?'/media-partner/kegiatan':'/media-partner/rilis';
  return <main className={`${detailStyles.page} ${styles.detailPage}`} style={{'--detail-bg':accent.bg,'--detail-text':accent.text,'--detail-border':accent.border} as CSSProperties}>
-  <header className={styles.detailHeader}><div className={styles.detailHeaderInner}>
-   <nav className={styles.detailBreadcrumb}><Link href={back}><ArrowLeft size={16} aria-hidden="true"/>{t(events?'Info Lomba & Kegiatan':'Kabar Kolaborasi')}</Link><span aria-hidden="true">/</span><span>{t(category)}</span></nav>
+  <header className={`${styles.detailHeader} ${detailStyles.hero}`}><div className={styles.detailHeaderInner}>
+   <nav className={styles.detailBreadcrumb}><Link href={back}><ArrowLeft size={16} aria-hidden="true"/>{t(events?'Info Lomba & Kegiatan':'Kabar Kolaborasi')}</Link>{events&&<><span aria-hidden="true">/</span><span>{t(category)}</span></>}</nav>
    <span className={styles.detailBadge}>{t(category)}</span>
-   <h1 lang="id">{row.title}</h1>
+   <ArticleTitle title={row.title}/>
    <div className={styles.detailMeta}>{row.logo&&<Image src={row.logo} alt="" width={36} height={36} className={styles.logo}/>}<strong lang="id">{row.partner}</strong><span>· {date(row.publishedAt)}</span>{row.author&&<span lang="id">· {row.author}</span>}</div>
    {row.preview&&<p className={styles.notice}>{t('Data simulasi lokal — bukan publikasi nyata.')}</p>}
   </div></header>
-  <section className={styles.detailVisual}><PartnerDetailImage image={row.image} alt={row.imageAlt||row.title} preview={row.preview} events={events} category={category} label={t(category)}/></section>
+  <section className={detailStyles.heroMedia}><PartnerDetailImage image={row.image} alt={row.imageAlt||row.title} preview={row.preview} events={events} category={category} label={t(category)}/></section>
   <div className={`${detailStyles.grid} ${styles.detailGrid}`}>
    <article className={detailStyles.article}>
     <p className={styles.notice}>{t('Informasi disediakan oleh organisasi mitra, bukan berita resmi UKM-F RISET.')}</p>

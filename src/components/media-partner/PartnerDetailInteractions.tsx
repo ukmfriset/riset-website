@@ -7,10 +7,11 @@ import {useArticleInteractions} from '@/hooks/useArticleInteractions';
 import {useLanguage} from '@/components/layout/LanguageProvider';
 import ActionButton from '@/components/ui/ArticleActionButton';
 import styles from './Hub.module.css';
+import detailStyles from '@/components/ui/ArticleLayout.module.css';
 export function PartnerDetailImage({image,alt,preview,events,category,label}:{image?:string;alt:string;preview?:boolean;events:boolean;category:string;label:string}){
  const [failed,setFailed]=useState<string>();
  const Icon=!events?Newspaper:category==='Lomba'?Trophy:category==='Seminar'?GraduationCap:category==='Webinar'?Monitor:category==='Pelatihan'?BookOpen:CalendarDays;
- return image?.trim()&&failed!==image?<div className={`${styles.detailImage} ${events?styles.detailPoster:styles.detailPhoto}`}><Image src={image} alt={alt} width={1000} height={events?1250:625} sizes="(max-width:768px) 95vw, 1000px" unoptimized={preview===true} onError={()=>setFailed(image)}/></div>:<div className={styles.detailFallback}><Icon size={72} strokeWidth={1.5} aria-hidden="true"/><strong>{label}</strong></div>;
+ return image?.trim()&&failed!==image?<div className={events ? `${styles.detailImage} ${styles.detailPoster}` : detailStyles.photoFrame}><Image src={image} alt={alt} width={1000} height={events?1250:450} sizes={events?"(max-width:768px) 95vw, 680px":"(max-width:768px) 100vw, 1000px"} unoptimized={preview===true} onError={()=>setFailed(image)}/></div>:<div className={styles.detailFallback}><Icon size={72} strokeWidth={1.5} aria-hidden="true"/><strong>{label}</strong></div>;
 }
 export function PartnerShare({title}:{title:string}){
  const {t}=useLanguage();
